@@ -1,14 +1,14 @@
 export const meta = {
-  name: 'oh394-confirmation-unique',
-  description: 'Lot 394-397 : une seule passe de confirmation (2 verificateurs par siman, aucun arbitre) apres les corrections du coordinateur',
+  name: 'oh398-confirmation-unique',
+  description: 'Lot 398-401 : une seule passe de confirmation (2 verificateurs par siman, aucun arbitre) apres les corrections du coordinateur',
   phases: [{ title: 'Verifier', detail: 'deux lentilles par siman : la source, la halakha et la coherence' }],
 }
 
 const SP = '/tmp/claude-0/-home-user-Daat-ai/7d493fdf-7647-52e4-bf6b-12b6742d003b/scratchpad'
-const WT = `${SP}/wt-e8`
-const MEM = `${SP}/oh366/memoire-e8`
+const WT = `${SP}/wt-e9`
+const MEM = `${SP}/oh366/memoire-e9`
 const SIMANIM = (args && args.simanim) || []
-const HEB = { 393: 'שצ״ג', 394: 'שצ״ד', 395: 'שצ״ה', 396: 'שצ״ו', 397: 'שצ״ז', 398: 'שצ״ח' }
+const HEB = { 397: 'שצ״ז', 398: 'שצ״ח', 399: 'שצ״ט', 400: 'ת׳', 401: 'ת״א' }
 const SECTION = (n) => n <= 395 ? 'Hilkhot Erouvin' : `Hilkhot Te'houmin (le site range 396-407 sous la section « techumin » du
 catalogue ; dans l'index de Sefaria, הלכות תחומין va de 396 a 407 ; le siman 396 ouvre הלכות תחומין, le 395 clot הלכות עירובין)`
 
@@ -29,7 +29,7 @@ quatre niveaux, en francais, hebreu et anglais). Deux numerotations : niveaux 1-
 CAHIER DES CHARGES : docs/brief-orah-haim-366.md (sections 0-ter et 2 a 9). Pour lire la source sans la retaper :
 python3 scripts/sefaria-extrait.py (seif SAH ${n} K · seif SA ${n} K · seif MB ${n} K · extrait … · compte …) ; pour un autre ouvrage,
 l'API de Sefaria (https://www.sefaria.org/api/texts/REF?context=0&pad=0).
-REGLES QUE LA PAGE DOIT TENIR (protocole allege, lecons des lots 382-393) :
+REGLES QUE LA PAGE DOIT TENIR (protocole allege, lecons des lots 382-397) :
 - Chaque affirmation nomme son seif (ou ס״ק, ou folio) et ce passage la porte.
 - Un cas dispute s'expose en detail a un seul endroit (niveau 2, et un tableau du niveau 3) ; ailleurs, une forme courte et sure
   (« les commentateurs divergent ») avec un renvoi — jamais un sous-ensemble des voix, ni la solution d'un seul commentateur.
@@ -42,7 +42,7 @@ REGLES QUE LA PAGE DOIT TENIR (protocole allege, lecons des lots 382-393) :
   se rend tel qu'il est ecrit ; une reference d'une glose du Rama (« (טור) ») cite le passage dont la glose reprend la formule, ou tous.
 - Pas de liste fermee ni de promesse d'exhaustivite ; le chapeau de la section 2 du niveau 4 ne promet rien d'exhaustif.
 - Un renvoi (« niveau 2, section 5 ») mene a une section qui porte ce qu'il annonce.
-- Une precision ajoutee dans une langue l'est dans les trois. Pages hebraiques : « סימן שצ״ד · 394 », jamais le chiffre seul.
+- Une precision ajoutee dans une langue l'est dans les trois. Pages hebraiques : « סימן שצ״ח · 398 », jamais le chiffre seul.
 ${GRAVITE}
 Machine partagee : lance une porte a la fois.`
 
