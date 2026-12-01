@@ -358,3 +358,75 @@
     if (suivant && Number(suivant[1]) > Number(jour)) ev('daat_yomi_next_day', { jour: jour });
   });
 })();
+
+// ── Barre de langues flottante (.lang-switcher-float) : ne rien recouvrir ────
+// Fixée en haut à droite (à gauche en hébreu), elle recouvrait sur 7 000 pages
+// ce que la page met au même endroit. Mesuré le 1er décembre 2026 dans Chromium :
+// le bouton « Imprimer / PDF » de TOUS les niveaux 4 de Yoré Déa, dans les trois
+// langues et à toutes les largeurs ; la barre de langues de l'en-tête des niveaux 4
+// de Chabbat ; « ♥ Soutenir », « Accueil » et le logo ailleurs. On la replace ici,
+// une fois pour toutes, plutôt que dans chacune des 7 000 pages :
+//   1. si la page porte déjà sa propre barre de langues VISIBLE, la flottante fait
+//      doublon : on la cache ;
+//   2. sinon, on la descend juste sous ce qu'elle recouvrirait (bouton, lien,
+//      champ), page en haut — et on recommence au redimensionnement.
+(function () {
+  var NOMS = /^(FR|HE|EN|Français|English|עברית|Hébreu|Hebrew)$/i;
+  function visible(e) {
+    if (!e.getClientRects().length) return false;
+    var s = getComputedStyle(e);
+    return s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) > 0;
+  }
+  // Visible ET dans la largeur de l'écran : sur téléphone, l'en-tête du niveau 4
+  // déborde, et sa barre de langues est rendue HORS de l'écran.
+  function dansLEcran(e) {
+    var r = e.getBoundingClientRect();
+    return visible(e) && r.left >= 0 && r.right <= (window.innerWidth || document.documentElement.clientWidth);
+  }
+  function autreBarreVisible(L) {
+    var n = 0, liens = document.querySelectorAll('a[href]');
+    for (var i = 0; i < liens.length && n < 2; i++) {
+      var a = liens[i];
+      if (!L.contains(a) && NOMS.test((a.textContent || '').trim()) && dansLEcran(a)) n++;
+    }
+    return n >= 2;
+  }
+  function obstacles(L) {
+    var lr = L.getBoundingClientRect(), y = window.scrollY || 0, out = [];
+    var els = document.querySelectorAll('a[href],button,[onclick],input,select,textarea,.logo');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (L.contains(e) || !visible(e)) continue;
+      var r = e.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      // Position de l'élément page en haut (la barre, elle, est fixe).
+      var top = r.top + y, bottom = r.bottom + y;
+      var pos = getComputedStyle(e).position;
+      if (pos === 'fixed' || pos === 'sticky') { top = r.top; bottom = r.bottom; }
+      if (r.right > lr.left + 1 && r.left < lr.right - 1 && bottom > lr.top + 1 && top < lr.bottom - 1) out.push(bottom);
+    }
+    return out;
+  }
+  function placer() {
+    var L = document.querySelector('.lang-switcher-float');
+    if (!L) return;
+    L.style.display = '';
+    L.style.top = '';
+    if (autreBarreVisible(L)) { L.style.display = 'none'; return; }
+    for (var tour = 0; tour < 6; tour++) {
+      var bas = obstacles(L);
+      if (!bas.length) return;
+      L.style.top = Math.ceil(Math.max.apply(null, bas) + 8) + 'px';
+    }
+  }
+  var attente = null;
+  function plusTard() { if (attente) clearTimeout(attente); attente = setTimeout(placer, 150); }
+  function demarrer() {
+    placer();
+    window.addEventListener('resize', plusTard);
+    window.addEventListener('load', placer);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placer);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
+  else demarrer();
+})();
