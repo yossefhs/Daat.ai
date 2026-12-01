@@ -2,10 +2,10 @@
   "meta": {
     "version": "2.1",
     "description": "Index auto-généré des simanim disponibles sur disque (sections shabbat, eruvin, techumin, oh-quotidien, yoreh-deah, nida). Régénéré au build par scripts/generate-simanim-index.js — les titres existants (title/titleHe/titleEn) sont fusionnés, jamais perdus.",
-    "lastUpdated": "2026-11-29",
+    "lastUpdated": "2026-12-01",
     "counts": {
-      "total": 549,
-      "complet": 549,
+      "total": 553,
+      "complet": 553,
       "daatHarav": 0,
       "partiel": 0
     },
@@ -24,8 +24,8 @@
       },
       "techumin": {
         "counts": {
-          "total": 6,
-          "complet": 6
+          "total": 10,
+          "complet": 10
         }
       },
       "oh-quotidien": {
@@ -2608,6 +2608,70 @@
       },
       "status": "complet",
       "path": "sources/shabbat/siman-401/index.html"
+    },
+    {
+      "num": 402,
+      "numHe": "ת״ב",
+      "title": "Le fossé d'eau entre deux te'houmim",
+      "titleHe": "דין חריץ מים בין שני תחומין",
+      "titleEn": "A ditch of water between two techumin",
+      "section": "techumin",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-402/index.html"
+    },
+    {
+      "num": 403,
+      "numHe": "ת״ג",
+      "title": "La vallée entourée de cloisons pendant le Chabbat",
+      "titleHe": "דין בקעה שהקיפוה עכו״ם",
+      "titleEn": "The valley enclosed with partitions on Shabbos",
+      "section": "techumin",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-403/index.html"
+    },
+    {
+      "num": 404,
+      "numHe": "ת״ד",
+      "title": "Les te'houmin au-dessus de dix tefa'him, et celui qui arrive en bateau le Chabbat",
+      "titleHe": "אם יש תחומין למעלה מי׳ טפחים",
+      "titleEn": "Techumin above ten tefachim, and one who arrives by ship on Shabbos",
+      "section": "techumin",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-404/index.html"
+    },
+    {
+      "num": 405,
+      "numHe": "ת״ה",
+      "title": "Celui qui sort hors du te'houm, et celui qu'on y ramène",
+      "titleHe": "דין היוצא חוץ לתחום",
+      "titleEn": "One who goes out of the techum, and one who is brought back",
+      "section": "techumin",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-405/index.html"
     },
     {
       "num": 1,
