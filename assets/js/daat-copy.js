@@ -371,7 +371,6 @@
 //   2. sinon, on la descend juste sous ce qu'elle recouvrirait (bouton, lien,
 //      champ), page en haut — et on recommence au redimensionnement.
 (function () {
-  var NOMS = /^(FR|HE|EN|Français|English|עברית|Hébreu|Hebrew)$/i;
   function visible(e) {
     if (!e.getClientRects().length) return false;
     var s = getComputedStyle(e);
@@ -383,13 +382,22 @@
     var r = e.getBoundingClientRect();
     return visible(e) && r.left >= 0 && r.right <= (window.innerWidth || document.documentElement.clientWidth);
   }
+  // La flottante ne fait doublon que si CHAQUE langue qu'elle propose a, ailleurs
+  // dans la page, un lien de même nom ENTIÈREMENT dans l'écran. Deux liens ne
+  // suffisent pas : un en-tête qui montre FR et HE mais coupe EN au bord laisserait
+  // l'anglais inaccessible (relevé par la relecture de la PR #295).
   function autreBarreVisible(L) {
-    var n = 0, liens = document.querySelectorAll('a[href]');
-    for (var i = 0; i < liens.length && n < 2; i++) {
-      var a = liens[i];
-      if (!L.contains(a) && NOMS.test((a.textContent || '').trim()) && dansLEcran(a)) n++;
+    var propres = L.querySelectorAll('a[href]'), liens = document.querySelectorAll('a[href]');
+    if (!propres.length) return false;
+    for (var i = 0; i < propres.length; i++) {
+      var nom = (propres[i].textContent || '').trim().toLowerCase(), trouve = false;
+      for (var j = 0; j < liens.length && !trouve; j++) {
+        var a = liens[j];
+        if (!L.contains(a) && (a.textContent || '').trim().toLowerCase() === nom && dansLEcran(a)) trouve = true;
+      }
+      if (!trouve) return false;
     }
-    return n >= 2;
+    return true;
   }
   function obstacles(L) {
     var lr = L.getBoundingClientRect(), y = window.scrollY || 0, out = [];
