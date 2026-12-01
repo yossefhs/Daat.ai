@@ -295,6 +295,7 @@ def page(lang, num, numHe, subj):
 </div>
 <style>@media print {{ .print-btn {{ display:none !important; }} }}</style>
   <script src="/assets/js/siman-nav.js" defer></script>
+  <script src="/assets/js/daat-copy.js" defer></script>
 </body>
 </html>
 """
