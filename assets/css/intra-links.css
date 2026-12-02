@@ -74,3 +74,32 @@ a.intra-ref:focus-visible::after {
     background-color: var(--intra-flash);
   }
 }
+
+/* ── En-tête des pages d'étude sur téléphone ──────────────────────────────
+ * Les niveaux 4 posent sur une ligne de 70 px le logo et le menu (Accueil,
+ * section, siman, « Chitah de l'Admour », FR · HE · EN). Sur téléphone, le menu
+ * sortait de l'écran : de 84 à 186 px selon la langue, les boutons de langue
+ * compris (mesuré le 2 décembre 2026, 360 et 390 px). Le menu passe sous le
+ * logo et revient à la ligne. Ciblé sur l'en-tête « logo + menu » de la page :
+ * sans :has() (navigateurs anciens), rien ne change. Grand écran : inchangé.
+ */
+@media (max-width: 768px) {
+  body > header:has(> .logo):has(> nav) {
+    height: auto;
+    min-height: 70px;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  body > header:has(> .logo) > nav {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px 16px;
+    width: 100%;
+  }
+  body > header:has(> .logo) > nav a {
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+}
