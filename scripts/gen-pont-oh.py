@@ -58,7 +58,7 @@ def textes(suf, N, he, suj):
         return dict(
             title=f"Siman {he} · Niveau 4 — page-passerelle : {suj} | {{SEC}}",
             desc=(f"Niveau 4 (Daat HaRav) du Siman {he} — page-passerelle : ce siman ne figure pas dans le Choulhan Aroukh de "
-                  f"l'Admour HaZaken tel qu'il nous est parvenu. Pour l'étudier : niveaux 1 à 3 (Mehaber et Rama). Sujet : {suj}."),
+                  f"l'Admour HaZaken tel qu'il nous est parvenu. Pour l'étudier : niveaux 1 à 3 (Choulhan Aroukh, Orah Haïm {N}). Sujet : {suj}."),
             og=f"Siman {he} · Niveau 4 — page-passerelle",
             tw=f"Siman {he} : ce siman ne figure pas dans le Choulhan Aroukh de l'Admour HaZaken ; l'étudier aux niveaux 1 à 3.",
             lrt='Page-passerelle (niveau 4)',
@@ -68,7 +68,7 @@ def textes(suf, N, he, suj):
             main=f'''
   <div class="intro-block">
     <p><strong>🌉 Page-passerelle.</strong> Le Choulhan Aroukh de l'Admour HaZaken ne couvre pas tout Orah Haïm : ce siman n'y figure pas, dans le texte tel qu'il nous est parvenu. Fidèlement à la règle du site, cette page ne reconstruit aucun texte du Rav et ne lui attribue aucune position.</p>
-    <p>Pour étudier ce siman — {suj} —, voir les niveaux 1 à 3 : le texte du Mehaber et du Rama, sa traduction, les commentateurs et la synthèse.</p>
+    <p>Pour étudier ce siman — {suj} —, voir les niveaux 1 à 3 : le texte du Choulhan Aroukh, sa traduction, les commentateurs et la synthèse.</p>
     <p style="margin-top:14px;"><a href="../../../chitah-admour-hazaken.html" style="color:var(--habad);font-weight:600;">→ Lire la préface générale sur la chitah de l'Admour HaZaken</a></p>
   </div>
 
@@ -77,7 +77,7 @@ def textes(suf, N, he, suj):
     <h2 class="section-title-fr" id="etudier-ce-siman">Étudier ce siman</h2>
     <div class="section-divider"></div>
     <ul>
-      <li><a href="/oh/{N}/base">Niveau 1 — Base</a> : le texte du Mehaber et du Rama, traduit et expliqué.</li>
+      <li><a href="/oh/{N}/base">Niveau 1 — Base</a> : le texte du Choulhan Aroukh, traduit et expliqué.</li>
       <li><a href="/oh/{N}/lamdan">Niveau 2 — Lamdan</a> : la sougya, les Richonim et les A'haronim.</li>
       <li><a href="/oh/{N}/synthese">Niveau 3 — Synthèse</a> : la synthèse, pour la révision.</li>
     </ul>
@@ -88,7 +88,7 @@ def textes(suf, N, he, suj):
         return dict(
             title=f"סימן {he} · רמה 4 — דף מעבר: {suj} | דעת",
             desc=(f"רמה 4 (דעת הרב) של סימן {he} — דף מעבר: סימן זה אינו מופיע בשולחן ערוך אדמו״ר הזקן כפי שהגיע לידינו. "
-                  f"ללימודו: רמות 1 עד 3 (המחבר והרמ״א). הנושא: {suj}."),
+                  f"ללימודו: רמות 1 עד 3 (שולחן ערוך אורח חיים סימן {he}). הנושא: {suj}."),
             og=f"סימן {he} · רמה 4 — דף מעבר",
             tw=f"סימן {he}: סימן זה אינו מופיע בשולחן ערוך אדמו״ר הזקן; ללמוד אותו ברמות 1 עד 3.",
             lrt='דף מעבר (רמה 4)',
@@ -97,7 +97,7 @@ def textes(suf, N, he, suj):
             main=f'''
   <div class="intro-block">
     <p><strong>🌉 דף מעבר.</strong> שולחן ערוך אדמו״ר הזקן אינו מקיף את כל אורח חיים: סימן זה אינו מופיע בו, בטקסט כפי שהגיע לידינו. בנאמנות לכלל האתר, עמוד זה אינו משחזר שום טקסט של הרב ואינו מייחס לו שום שיטה.</p>
-    <p>ללימוד סימן זה — {suj} — ראה רמות 1 עד 3: לשון המחבר והרמ״א, ביאורה, המפרשים והסיכום.</p>
+    <p>ללימוד סימן זה — {suj} — ראה רמות 1 עד 3: לשון השולחן ערוך, ביאורה, המפרשים והסיכום.</p>
     <p style="margin-top:14px;"><a href="../../../chitah-admour-hazaken-he.html" style="color:var(--habad);font-weight:600;">← קרא את ההקדמה הכללית על שיטת אדמו״ר הזקן</a></p>
   </div>
 
@@ -106,7 +106,7 @@ def textes(suf, N, he, suj):
     <h2 class="section-title-he" id="ללמוד-את-הסימן">ללמוד את הסימן</h2>
     <div class="section-divider"></div>
     <ul>
-      <li><a href="/oh/{N}/base/he">רמה 1 — בסיס</a>: לשון המחבר והרמ״א, מבוארת.</li>
+      <li><a href="/oh/{N}/base/he">רמה 1 — בסיס</a>: לשון השולחן ערוך, מבוארת.</li>
       <li><a href="/oh/{N}/lamdan/he">רמה 2 — למדן</a>: הסוגיה, הראשונים והאחרונים.</li>
       <li><a href="/oh/{N}/synthese/he">רמה 3 — סיכום</a>: הסיכום, לחזרה.</li>
     </ul>
@@ -116,7 +116,7 @@ def textes(suf, N, he, suj):
     return dict(
         title=f"Siman {he} · Level 4 — bridge page: {suj} | {{SEC}}",
         desc=(f"Level 4 (Daat HaRav) of Siman {he} — bridge page: this siman does not appear in the Shulchan Aruch HaRav as it "
-              f"has come down to us. To study it: Levels 1 to 3 (Mechaber and Rema). Subject: {suj}."),
+              f"has come down to us. To study it: Levels 1 to 3 (Shulchan Aruch, Orach Chayim {N}). Subject: {suj}."),
         og=f"Siman {he} · Level 4 — bridge page",
         tw=f"Siman {he}: this siman does not appear in the Shulchan Aruch HaRav; study it at Levels 1 to 3.",
         lrt='Bridge page (Level 4)',
@@ -126,7 +126,7 @@ def textes(suf, N, he, suj):
         main=f'''
   <div class="intro-block">
     <p><strong>🌉 Bridge page.</strong> The Shulchan Aruch HaRav does not cover all of Orach Chayim: this siman does not appear in it, in the text as it has come down to us. True to the site's rule, this page reconstructs no text of the Rav and attributes no position to him.</p>
-    <p>To study this siman — {suj} — see Levels 1 to 3: the text of the Mechaber and the Rema, its translation, the commentators and the synthesis.</p>
+    <p>To study this siman — {suj} — see Levels 1 to 3: the text of the Shulchan Aruch, its translation, the commentators and the synthesis.</p>
     <p style="margin-top:14px;"><a href="../../../chitah-admour-hazaken-en.html" style="color:var(--habad);font-weight:600;">→ Read the general preface on the shitah of the Alter Rebbe</a></p>
   </div>
 
@@ -135,7 +135,7 @@ def textes(suf, N, he, suj):
     <h2 class="section-title-fr" id="studying-this-siman">Studying this siman</h2>
     <div class="section-divider"></div>
     <ul>
-      <li><a href="/oh/{N}/base/en">Level 1 — Base</a>: the text of the Mechaber and the Rema, translated and explained.</li>
+      <li><a href="/oh/{N}/base/en">Level 1 — Base</a>: the text of the Shulchan Aruch, translated and explained.</li>
       <li><a href="/oh/{N}/lamdan/en">Level 2 — Lamdan</a>: the sugya, the Rishonim and the Acharonim.</li>
       <li><a href="/oh/{N}/synthese/en">Level 3 — Synthesis</a>: the synthesis, for review.</li>
     </ul>
