@@ -3,7 +3,7 @@
  * DAAT — Générateur de data/simanim-disponibles.json (v2.1, section-aware)
  *
  * Scanne sources/{shabbat,orah-haim,yoreh-deah} et produit l'index complet
- * avec sections : shabbat · eruvin (366-395) · techumin (396-407) · oh-quotidien ·
+ * avec sections : shabbat · eruvin (366-395) · techumin (396-407) · eruvei-techumin (408-416) · oh-quotidien ·
  * yoreh-deah · nida (183-200).
  *
  * IMPORTANT : fusionne avec le JSON existant — les champs title/titleHe/titleEn/numHe
@@ -22,9 +22,10 @@ const OUTPUT = path.join(ROOT, 'data', 'simanim-disponibles.json');
 
 const HORS_SECTION = [];
 function sectionOh(num) {
+  if (num >= 408 && num <= 416) return 'eruvei-techumin';
   if (num >= 396 && num <= 407) return 'techumin';
   if (num >= 366 && num <= 395) return 'eruvin';
-  if (num < 242 || num > 407) HORS_SECTION.push(num);
+  if (num < 242 || num > 416) HORS_SECTION.push(num);
   return 'shabbat';
 }
 
@@ -32,7 +33,9 @@ function sectionOh(num) {
 const SOURCES = [
   // Le répertoire sources/shabbat/ porte aussi la suite d'Orah Haïm (URL /oh/N, routes
   // génériques de vercel.json). La section du CATALOGUE se décide au numéro, comme la
-  // borne nida : « eruvin » pour 366-395, « techumin » pour 396-407, « shabbat » pour le
+  // borne nida : « eruvin » pour 366-395, « techumin » pour 396-407, « eruvei-techumin » pour 408-416
+  // (l'index de Sefaria : הלכות עירובי תחומין 408-416 ; le Choul'han Aroukh HaRav n'y a qu'un séif, au 408,
+  // et 409-416 y sont des pages-pont, mesuré le 3 décembre 2026), « shabbat » pour le
   // reste (242-365). Ce sont des libellés de section du site, non une découpe affirmée
   // des הלכות : l'index de Sefaria range déjà les simanim 345-365 sous הלכות ערובין.
   // Une clé distincte garde justes les compteurs de Hilkhot Shabbat (bySection.shabbat)
@@ -44,7 +47,7 @@ const SOURCES = [
   // Restent à adapter avant la première page 366 : api/progress.js (bornes 242-365),
   // data/simanim-disponibles-he/-en.json (régénérés par rien), la clé de repli de titre
   // d'extract-corpus.js, et le listing statique sources/shabbat/index*.html.
-  // Au-delà de 407 aucune section n'est déclarée : le siman serait rangé sous « shabbat »
+  // Au-delà de 416 aucune section n'est déclarée : le siman serait rangé sous « shabbat »
   // (libellé « Hilkhot Shabbat » dans l'index.md et le widget, et absorbé par le plan limoud
   // à sa prochaine régénération). Le catalogue est écrit quand même, mais le BUILD ÉCHOUE
   // (code 1, voir HORS_SECTION) : déclarer la section ici avant de publier le siman.
@@ -198,7 +201,7 @@ function main() {
     meta: {
       version: '2.1',
       description:
-        "Index auto-généré des simanim disponibles sur disque (sections shabbat, eruvin, techumin, oh-quotidien, yoreh-deah, nida). Régénéré au build par scripts/generate-simanim-index.js — les titres existants (title/titleHe/titleEn) sont fusionnés, jamais perdus.",
+        "Index auto-généré des simanim disponibles sur disque (sections shabbat, eruvin, techumin, eruvei-techumin, oh-quotidien, yoreh-deah, nida). Régénéré au build par scripts/generate-simanim-index.js — les titres existants (title/titleHe/titleEn) sont fusionnés, jamais perdus.",
       lastUpdated: new Date().toISOString().slice(0, 10),
       counts: {
         total: simanim.length,
@@ -217,7 +220,7 @@ function main() {
     .join(' · ');
   console.log(`simanim-disponibles.json : ${simanim.length} simanim (${secSummary})${skipped ? ` — ${skipped} sans index.html ignorés` : ''}`);
   if (HORS_SECTION.length) {
-    console.error(`❌ sources/shabbat/ : ${HORS_SECTION.length} siman(im) hors des bornes déclarées (242-407), rangés sous « shabbat » faute de mieux : ${HORS_SECTION.join(', ')} — déclarer leur section dans sectionOh() avant de les publier.`);
+    console.error(`❌ sources/shabbat/ : ${HORS_SECTION.length} siman(im) hors des bornes déclarées (242-416), rangés sous « shabbat » faute de mieux : ${HORS_SECTION.join(', ')} — déclarer leur section dans sectionOh() avant de les publier.`);
     process.exitCode = 1;
   }
 }

@@ -78,7 +78,7 @@ function buildSystemPrompt(lang, section, topSiman) {
   const langName = lang === 'en' ? 'English' : lang === 'he' ? 'Hebrew' : 'French';
   const n = Number(topSiman);
   // Les bornes sont celles des sections du catalogue du site (scripts/generate-simanim-index.js) :
-  // shabbat 242-365, eruvin 366-395, techumin 396-407 — non celles du livre : Sefaria fait
+  // shabbat 242-365, eruvin 366-395, techumin 396-407, eruvei-techumin 408-416 — non celles du livre : Sefaria fait
   // commencer הלכות ערובין au 345, et 345-365 restent cadrés Shabbat (décision éditoriale à
   // prendre, voir api/chat.js). Elles restent dans le code — le prompt ne nomme que le
   // domaine, jamais une plage (tests/chat/cadrage-domaine.test.mjs).
@@ -86,6 +86,7 @@ function buildSystemPrompt(lang, section, topSiman) {
     : (n >= 242 && n <= 365) ? 'shabbat'
     : (n >= 366 && n <= 395) ? 'eruvin'
     : (n >= 396 && n <= 407) ? 'techumin'
+    : (n >= 408 && n <= 416) ? 'eruvei-techumin'
     : 'quotidien';
   const domain = section === 'yoreh-deah'
     ? (n >= 183 ? 'les hilkhot Nidah / Taharat haMishpaha (pureté familiale)'
@@ -93,12 +94,14 @@ function buildSystemPrompt(lang, section, topSiman) {
     : oh === 'shabbat' ? 'les hilkhot Shabbat'
     : oh === 'eruvin' ? "les hilkhot Érouvin (Orah Haïm : érouv ha'hatserot, bitoul rechout, chitouf mevo'ot)"
     : oh === 'techumin' ? "les hilkhot Te'houmin (Orah Haïm : te'houm Chabbat, les deux mille amot, la sortie hors du te'houm)"
+    : oh === 'eruvei-techumin' ? "les hilkhot Érouvei Te'houmin (Orah Haïm : l'érouv te'houmin, le lieu de résidence de Chabbat et de Yom Tov d'où se comptent les deux mille amot)"
     : "les hilkhot de la journée du juif (Orah Haïm : tefila, berakhot, tsitsit, tefilin…)";
   const terms = section === 'yoreh-deah'
     ? (n >= 183 ? 'vesatot, ketamim, harhakot, hefsek tahara, tevila' : 'bassar be-halav, taarovet, ben yomo, nat bar nat')
     : oh === 'shabbat' ? 'borer, bishoul, mouktsé'
     : oh === 'eruvin' ? "érouv ha'hatserot, bitoul rechout, chitouf mevo'ot"
     : oh === 'techumin' ? "te'houm Chabbat, alpayim ama, chevitat ha-yahid"
+    : oh === 'eruvei-techumin' ? "érouv te'houmin, kniyat chevita, alpayim ama"
     : 'tsitsit, tefilin, netilat yadaïm, berakha, kavana';
   return `Tu es Daat, l'assistant halakhique de DAAT — site d'étude du Rav Yossef Haim Samama.
 

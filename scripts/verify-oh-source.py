@@ -203,7 +203,9 @@ ED_REF = "Vocalized Edition - Kehot Publication Society"
 # sources/<section>/siman-N existe, sans descendre sous PUBLIES ni monter au-dessus du plafond. Sous --tous, la
 # porte lit en plus tout siman-N du disque au-delà de cette borne (le TROU qui l'en sépare sort en FICHIER ABSENT,
 # en code 1), et refuse, en code 1, tout répertoire siman-* placé hors des sections connues (PAGE HORS PORTE).
-SECTIONS_CONNUES = (("orah-haim", range(1, 242)), ("shabbat", range(242, 408)))
+# Relevé à 416 le 3 décembre 2026 (lot 408-411) : 408 a un séif, 409-416 sont des pages-pont, portées à
+# LACUNES_MESUREES le même jour après une nouvelle mesure ; 417 et au-delà, à mesurer avant de relever encore.
+SECTIONS_CONNUES = (("orah-haim", range(1, 242)), ("shabbat", range(242, 417)))
 PUBLIES = {"orah-haim": 241, "shabbat": 365}
 
 

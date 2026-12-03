@@ -322,13 +322,14 @@ RAISONS: dict[tuple[str, int], str] = {}
 # MESURE DU 20 OCTOBRE 2026, au-dela de 365 (Orah Haim 366 et suivants vivront
 # sous sources/shabbat, URL /oh/N) : 366-407 (Erouvin, Tehoumin) — 42 simanim
 # SERVIS par le Choul'han Aroukh HaRav, 0 vide : rien a ajouter ici. 408 a un
-# seul seif. 409-416 sont VIDES (he vide, ref juste) : les ajouter a la liste
-# ci-dessous LE JOUR OU LEURS PAGES-PONT EXISTENT, apres une nouvelle mesure
-# sur Sefaria (les deux API), comme les 63 ci-dessous.
+# seul seif. 409-416 sont VIDES (he vide, ref juste). REMESURE LE 3 DECEMBRE 2026
+# avant leurs pages-pont (lot 408-411) : 408 un seif au Choul'han Aroukh HaRav
+# (4 au Mehaber), 409-416 vides, 417 vide aussi (hors de cette liste tant qu'aucune
+# page 417 n'existe). 409-416 sont ajoutes ci-dessous.
 _HARAV = "Shulchan Arukh HaRav, Orach Chayim"
 LACUNES_MESUREES = (
     {(_HARAV, n) for n in [*range(132, 155), 157, *range(169, 174), 175, 176,
-                           *range(208, 212), *range(216, 242), 304, 322]}
+                           *range(208, 212), *range(216, 242), 304, 322, *range(409, 417)]}
     | {("Shulchan Arukh, Yoreh De'ah", 169)})
 
 

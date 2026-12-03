@@ -481,8 +481,8 @@ async function serveCorpusAnswer({ req, res, cs, section, lastUserText, userId, 
   // Shabbat (242-365 dans le Choul'han Aroukh), Yoreh De'ah Issour ve-Heter et
   // Nidah (183-200 dans le Choul'han Aroukh). Les bornes ci-dessous sont celles
   // du LIVRE, pas du périmètre indexé — lequel est calculé (corpusPerimeter) et
-  // jamais recopié ici, ni dans le prompt. EXCEPTION : 366-395 et 396-407 sont les
-  // sections « eruvin » et « techumin » du CATALOGUE du site (servies sous /oh/ comme
+  // jamais recopié ici, ni dans le prompt. EXCEPTION : 366-395, 396-407 et 408-416 sont les
+  // sections « eruvin », « techumin » et « eruvei-techumin » du CATALOGUE du site (servies sous /oh/ comme
   // Chabbat), non des bornes du livre — l'index de Sefaria fait commencer הלכות ערובין
   // au siman 345 (Te'houmin y est bien 396-407). Les simanim 345-365 (mavoï, le'hi,
   // koré…) restent donc cadrés « hilkhot Shabbat » : les faire entrer dans le cadrage
@@ -511,6 +511,10 @@ async function serveCorpusAnswer({ req, res, cs, section, lastUserText, userId, 
       : topNum >= 396 && topNum <= 407
       ? { d: "les hilkhot Te'houmin (Orah Haïm : te'houm Chabbat, les deux mille amot, la sortie hors du te'houm)",
           t: "te'houm Chabbat, alpayim ama, chevitat ha-yahid",
+          p: 'le principe halakhique' }
+      : topNum >= 408 && topNum <= 416
+      ? { d: "les hilkhot Érouvei Te'houmin (Orah Haïm : l'érouv te'houmin, le lieu de résidence de Chabbat et de Yom Tov d'où se comptent les deux mille amot)",
+          t: "érouv te'houmin, kniyat chevita, alpayim ama",
           p: 'le principe halakhique' }
       : { d: "les hilkhot de la journée du juif (Orah Haïm : netilat yadaïm, tsitsit, tefilin, birkot hachahar, keriat chema, tefila, berakhot, birkat hamazon…)",
           t: 'tsitsit, tefilin, netilat yadaïm, berakha, kavana',
