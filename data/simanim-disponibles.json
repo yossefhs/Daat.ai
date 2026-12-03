@@ -2,10 +2,10 @@
   "meta": {
     "version": "2.1",
     "description": "Index auto-généré des simanim disponibles sur disque (sections shabbat, eruvin, techumin, oh-quotidien, yoreh-deah, nida). Régénéré au build par scripts/generate-simanim-index.js — les titres existants (title/titleHe/titleEn) sont fusionnés, jamais perdus.",
-    "lastUpdated": "2026-12-01",
+    "lastUpdated": "2026-12-03",
     "counts": {
-      "total": 553,
-      "complet": 553,
+      "total": 555,
+      "complet": 555,
       "daatHarav": 0,
       "partiel": 0
     },
@@ -24,8 +24,8 @@
       },
       "techumin": {
         "counts": {
-          "total": 10,
-          "complet": 10
+          "total": 12,
+          "complet": 12
         }
       },
       "oh-quotidien": {
@@ -2672,6 +2672,38 @@
       },
       "status": "complet",
       "path": "sources/shabbat/siman-405/index.html"
+    },
+    {
+      "num": 406,
+      "numHe": "ת״ו",
+      "title": "Celui qui est sorti hors du te'houm non délibérément, et qui doit se soulager",
+      "titleHe": "מי שיצא חוץ לתחום שלא לדעת",
+      "titleEn": "One who went out of the techum not deliberately, and needs to relieve himself",
+      "section": "techumin",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-406/index.html"
+    },
+    {
+      "num": 407,
+      "numHe": "ת״ז",
+      "title": "Celui qui est sorti avec permission, et ceux qui sortent pour sauver",
+      "titleHe": "מי הם שיכולין לילך חוץ לתחום",
+      "titleEn": "One who went out with permission, and those who go out to rescue",
+      "section": "techumin",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-407/index.html"
     },
     {
       "num": 1,
