@@ -229,6 +229,7 @@ def page(lang, num, numHe, subj):
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#1A1F3A">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/intra-links.css">
 </head>
 <body>
   <script src="/assets/js/dedicace-banner.js" defer></script>
