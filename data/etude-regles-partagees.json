@@ -1,0 +1,95 @@
+{
+  "sources": {
+    "temporaire": [
+      "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.310.3",
+      "Choul’han Aroukh Harav 310:7"
+    ],
+    "cendres": [
+      "Choul’han Aroukh Harav 310:17–19"
+    ],
+    "bassis": [
+      "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.309.4",
+      "Choul’han Aroukh Harav 310:18"
+    ]
+  },
+  "protectedSimanim": [
+    309,
+    310
+  ],
+  "fragments": {
+    "temporaire-fr": "Si un objet était apte à l’usage à <em>bein hachmachot</em>, puis est devenu impropre et redevient apte pendant Chabbat, il retrouve son statut permis (Choul’han Aroukh 310:3 ; Admour Hazaken 310:7).",
+    "temporaire-court-fr": "Un objet apte à bein hachmachot, devenu impropre puis rétabli, retrouve son statut permis.",
+    "cendres-fr": "Des cendres déjà formées avant Chabbat et propres à un usage permis peuvent être déplacées. Celles provenant d’un feu allumé pendant Chabbat sont interdites comme <em>nolad</em> (Admour Hazaken 310:17–19).",
+    "cendres-court-fr": "cendre issue d’un feu allumé pendant Chabbat",
+    "bassis-fr": "Un support devenu <em>bassis</em> d’un objet interdit seul à <em>bein hachmachot</em> garde ce statut même si l’objet interdit est retiré en cours de Chabbat (Rama 309:4 ; Admour Hazaken 310:18).",
+    "temporaire-en": "An item fit for use at <em>bein hashmashos</em> that later becomes unfit and then fit again during Shabbat returns to its permitted status (Shulchan Aruch 310:3; Alter Rebbe 310:7).",
+    "temporaire-court-en": "An item fit at bein hashmashos, unfit later, and then restored returns to its permitted status.",
+    "cendres-en": "Ash already formed before Shabbat and fit for permitted use may be moved. Ash from a fire kindled on Shabbat is forbidden as <em>nolad</em> (Alter Rebbe 310:17–19).",
+    "cendres-court-en": "ash from a fire kindled on Shabbat",
+    "bassis-en": "A support that became a <em>basis</em> solely for a forbidden object at <em>bein hashmashos</em> retains that status even if the forbidden object is removed during Shabbat (Rama 309:4; Alter Rebbe 310:18).",
+    "temporaire-he": "דבר שהיה ראוי בבין השמשות, אחר כך נפסל וחזר להיות ראוי בשבת, חוזר להיתרו (שולחן ערוך ש״י:ג; אדמו״ר הזקן ש״י:ז).",
+    "temporaire-court-he": "דבר שהיה ראוי בבין השמשות, נפסל וחזר להיות ראוי בשבת, חוזר להיתרו.",
+    "cendres-he": "אפר שנתהווה מבעוד יום וראוי לשימוש מותר, מותר בטלטול. אפר מאש שהוסקה בשבת אסור משום <em>נולד</em> (אדמו״ר הזקן ש״י:יז–יט).",
+    "cendres-court-he": "אפר מאש שהוסקה בשבת",
+    "bassis-he": "כלי שנעשה <em>בסיס לדבר האסור בלבד</em> בבין השמשות נשאר במעמדו גם אם האיסור הוסר במהלך השבת (רמ״א ש״ט:ד; אדמו״ר הזקן ש״י:יח)."
+  },
+  "pages": {
+    "sources/shabbat/siman-309/niveau-3-synthese.html": {
+      "bassis-fr": 3
+    },
+    "sources/shabbat/siman-309/niveau-3-synthese-en.html": {
+      "bassis-en": 3
+    },
+    "sources/shabbat/siman-309/niveau-3-synthese-he.html": {
+      "bassis-he": 3
+    },
+    "sources/shabbat/siman-310/niveau-1-base.html": {
+      "cendres-court-fr": 1,
+      "cendres-fr": 1,
+      "temporaire-court-fr": 1,
+      "temporaire-fr": 1
+    },
+    "sources/shabbat/siman-310/niveau-2-lamdan.html": {
+      "temporaire-court-he": 1,
+      "temporaire-he": 1
+    },
+    "sources/shabbat/siman-310/niveau-3-synthese.html": {
+      "cendres-court-fr": 2,
+      "cendres-fr": 2,
+      "temporaire-court-fr": 3,
+      "temporaire-fr": 1
+    },
+    "sources/shabbat/siman-310/niveau-1-base-en.html": {
+      "cendres-court-en": 1,
+      "cendres-en": 1,
+      "temporaire-court-en": 1,
+      "temporaire-en": 1
+    },
+    "sources/shabbat/siman-310/niveau-2-lamdan-en.html": {
+      "temporaire-court-he": 1,
+      "temporaire-he": 1
+    },
+    "sources/shabbat/siman-310/niveau-3-synthese-en.html": {
+      "cendres-court-en": 2,
+      "cendres-en": 2,
+      "temporaire-court-en": 3,
+      "temporaire-en": 1
+    },
+    "sources/shabbat/siman-310/niveau-1-base-he.html": {
+      "cendres-court-he": 2,
+      "cendres-he": 1,
+      "temporaire-court-he": 2,
+      "temporaire-he": 1
+    },
+    "sources/shabbat/siman-310/niveau-2-lamdan-he.html": {
+      "temporaire-court-he": 1,
+      "temporaire-he": 1
+    },
+    "sources/shabbat/siman-310/niveau-3-synthese-he.html": {
+      "cendres-court-he": 2,
+      "cendres-he": 2,
+      "temporaire-court-he": 3,
+      "temporaire-he": 1
+    }
+  }
+}

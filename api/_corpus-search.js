@@ -923,6 +923,14 @@ export function profileSignature(text) {
   return (niveau || minhag || langue) ? `${niveau}|${minhag}|${langue}` : '';
 }
 
+// Écarte les demandes généralistes du raccourci corpus-first, sans toucher
+// à la recherche large. Un marqueur halakhique explicite garde la priorité.
+function demandeGeneraliste(question) {
+  const q = question.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (/\b(?:halakh\w*|ch?abbat|shabbos|shabbat|mouktse|muktzeh|cach[èe]re?s?|casher|kasher|kosher|brach[ao]t?|berakha|benediction|pessah|yom\s*tov)\b|(?:הלכה|שבת|כשר|כשרות|מוקצה|ברכה|פסח)/u.test(q)) return false;
+  return /\b(?:capitale\s+(?:de|du|des|d['’])|capital\s+(?:of|city)|recette(?:s)?\s+(?:de|du|des|d['’]|pour)\b|(?:recipe|recipes)\s+(?:for|to|of)\b|(?:forfaits?|abonnements?)\s+(?:telephoniques?|mobiles?|de\s+telephone)\b|(?:mobile|cell(?:\s+phone)?|phone)\s+plans?\b)/u.test(q);
+}
+
 export function searchCorpus(question, opts = {}) {
   loadAndIndex();
   const limit = opts.limit || 3;
@@ -932,7 +940,9 @@ export function searchCorpus(question, opts = {}) {
   // corpus (rétro-compatible). Les anciens chunks sans champ `section` ne sont
   // jamais exclus, pour éviter toute régression silencieuse.
   const section = opts.section || null;
-  const tokens = tokenize(stripProfileBlock(question));
+  const texte = stripProfileBlock(question);
+  if (strict && demandeGeneraliste(texte)) return { results: [], keyTokens: [], totalChunks: _N };
+  const tokens = tokenize(texte);
   if (tokens.length === 0) return { results: [], keyTokens: [], totalChunks: _N };
 
   // Key tokens = les 2 tokens originaux de plus haute IDF, choisis UNIQUEMENT
