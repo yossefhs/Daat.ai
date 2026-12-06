@@ -245,3 +245,14 @@ Trajectoire : **436 → 158 → 42 → 320 → 12 → 8**. Chaque baisse est une
 ### Sa portée
 
 8 écarts subsistent dans 4 pages, et les quatre examinés sont légitimes — récapitulations reprenant le séif 1 en fin de page, citations de guemara non filtrées. C'est un **plancher de bruit**, pas une liste d'erreurs : un décalage nouvellement introduit ressortirait au-dessus.
+
+### Règles d’étude partagées (premier périmètre : simanim 309–310)
+
+Modifier la formulation et ses références dans `data/etude-regles-partagees.json`. Lancer
+`npm run regles:sync` pour répercuter le texte dans les emplacements balisés, puis
+`npm run regles:check` pour contrôler toutes les éditions protégées. Les builds normal
+et Vercel font ce contrôle avant de reconstruire le corpus du chat. Ne pas retoucher
+directement une phrase entre deux marqueurs. Si un emplacement est ajouté, déplacé
+ou supprimé à dessein, mettre à jour sa déclaration dans le fichier JSON.
+Le générateur historique de squelettes ignore ces deux simanim afin de ne pas
+écraser leurs pages relues.

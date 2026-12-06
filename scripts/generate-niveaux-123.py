@@ -32,6 +32,8 @@ SOURCES_DIR = ROOT / 'sources' / 'shabbat'
 
 # Skip placeholders (non développés par l'Admour)
 SKIP = {304, 322}
+# Le générateur de squelettes ne doit pas écraser les pages relues.
+PROTECTED = set(json.loads((ROOT / 'data' / 'etude-regles-partagees.json').read_text(encoding='utf-8'))['protectedSimanim'])
 
 # ============================================================
 # SEFARIA FETCHING
@@ -973,6 +975,9 @@ Pour aller plus loin : <strong>Niveau 4 — Daat HaRav</strong> (chitah de l'Adm
 # ============================================================
 
 def generate_siman(n):
+    if n in PROTECTED:
+        print(f'  ⊘ skip {n} (pages relues protégées)')
+        return False
     if n in SKIP:
         print(f'  ⊘ skip {n} (placeholder)')
         return False
@@ -1011,13 +1016,15 @@ def main():
     parser.add_argument('--all', action='store_true')
     args = parser.parse_args()
 
+    if args.siman in PROTECTED:
+        parser.error(f'Siman {args.siman} protégé : modifier les sources relues, puis lancer npm run regles:sync.')
     if args.siman:
         targets = [args.siman]
     elif args.range:
         a, b = map(int, args.range.split('-'))
         targets = list(range(a, b + 1))
     elif args.all:
-        targets = [n for n in range(248, 366) if n not in SKIP]
+        targets = [n for n in range(248, 366) if n not in SKIP and n not in PROTECTED]
     else:
         parser.print_help()
         sys.exit(1)
