@@ -34,6 +34,7 @@ SOURCES_DIR = ROOT / 'sources' / 'shabbat'
 SKIP = {304, 322}
 # Le générateur de squelettes ne doit pas écraser les pages relues.
 PROTECTED = set(json.loads((ROOT / 'data' / 'etude-regles-partagees.json').read_text(encoding='utf-8'))['protectedSimanim'])
+LAMDAN_LOCALISES = {int(n) for n in json.loads((ROOT / 'data' / 'lamdan-titres-localises.json').read_text(encoding='utf-8'))}
 
 # ============================================================
 # SEFARIA FETCHING
@@ -1002,7 +1003,8 @@ def generate_siman(n):
     n3 = build_n3(siman, sf)
 
     (siman_dir / 'niveau-1-base.html').write_text(n1, encoding='utf-8')
-    (siman_dir / 'niveau-2-lamdan.html').write_text(n2, encoding='utf-8')
+    if n not in LAMDAN_LOCALISES:
+        (siman_dir / 'niveau-2-lamdan.html').write_text(n2, encoding='utf-8')
     (siman_dir / 'niveau-3-synthese.html').write_text(n3, encoding='utf-8')
 
     update_siman_json(n)

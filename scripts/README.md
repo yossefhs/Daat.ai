@@ -256,3 +256,23 @@ directement une phrase entre deux marqueurs. Si un emplacement est ajouté, dép
 ou supprimé à dessein, mettre à jour sa déclaration dans le fichier JSON.
 Le générateur historique de squelettes ignore ces deux simanim afin de ne pas
 écraser leurs pages relues.
+
+### Veilleur structurel (sans IA)
+
+`python3 scripts/veilleur-structure.py --reference-dir /chemin/exports --json`
+compare les pages Base avec les exports hébreux Sefaria (`Orach_Chayim.json`,
+`Yoreh_De'ah.json`) et recherche les séries de titres hébreux dans les éditions
+FR/EN. Sans exports, le script utilise les références versionnées et affiche
+la couverture partielle. Aucun texte ou registre n'est modifié. La comparaison
+porte sur la présence du texte dans les blocs de citation, pas sur le fond
+halakhique ni sur la qualité de la traduction. Une absence d'égalité est un
+candidat, pas un séif absent. Les cas courts sont regroupés par référence.
+L'action GitHub dédiée tourne à chaque changement pertinent sur main et
+chaque dimanche. Le résumé donne des compteurs ; le JSON détaillé est attaché
+pendant 30 jours uniquement dans les dépôts privés, ou produit localement.
+
+`data/lamdan-titres-localises.json` contient les intitulés FR/EN relus du
+lot pilote, avec les identifiants des sections conservés.
+`python3 scripts/synchroniser-titres-lamdan.py --write` actualise les titres
+et le sommaire sans traduire ni modifier le corps hébreu.
+Sans `--write`, la commande vérifie la synchronisation.
