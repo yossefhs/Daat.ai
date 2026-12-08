@@ -31,12 +31,12 @@ if (!latestSiman) {
 console.log(`Dernier siman : ${latestSiman.num} — ${latestSiman.title}`);
 console.log(`Section : ${latestSiman.section}`);
 
-// Noms de section pour l'affichage
+// Noms de section pour l'affichage (vérifiés sur les pages /oh/N/ en production)
 const SECTION_NAMES = {
   'shabbat': { fr: 'Hilkhot Shabbat', he: 'הלכות שבת', en: 'Hilchos Shabbat' },
   'eruvin': { fr: 'Hilkhot Érouvin', he: 'הלכות עירובין', en: 'Hilchos Eruvin' },
   'techumin': { fr: 'Hilkhot Techoumin', he: 'הלכות תחומין', en: 'Hilchos Techumin' },
-  'eruvei-techumin': { fr: 'Hilkhot Érouvei Techoumin', he: 'הלכות עירובי תחומין', en: 'Hilchos Eruvei Techumin' }
+  'eruvei-techumin': { fr: 'Hilkhot Érouvei Te\'houmin', he: 'הלכות עירובי תחומין', en: 'Hilchos Eruvei Techumin' }
 };
 
 function generateBanner(lang) {
@@ -47,6 +47,9 @@ function generateBanner(lang) {
   const simanLabel = isHebrew ? 'סימן' : 'Siman';
   const seeLabel = isHebrew ? 'ראה סימן ←' : isEnglish ? 'see siman →' : 'voir le siman →';
   
+  // Badge : chiffres arabes en FR/EN, lettres hébraïques en HE
+  const simanNum = isHebrew ? latestSiman.numHe : latestSiman.num;
+  
   const title = isHebrew ? latestSiman.titleHe : isEnglish ? latestSiman.titleEn : latestSiman.title;
   const sectionName = SECTION_NAMES[latestSiman.section]?.[lang] || SECTION_NAMES[latestSiman.section]?.fr;
   
@@ -54,7 +57,7 @@ function generateBanner(lang) {
   const dirAttr = isHebrew ? ' dir="rtl"' : '';
   
   return `      <a href="${href}" style="display:block;text-decoration:none;margin:0 0 28px;padding:16px 20px;border:1px solid #C5A55A;border-radius:4px;background:#FAF6EE;color:inherit;"${dirAttr}>
-        <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#C5A55A;margin-bottom:6px;">${newLabel} · ${simanLabel} ${latestSiman.numHe}</div>
+        <div style="font-family:'Inter',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#C5A55A;margin-bottom:6px;">${newLabel} · ${simanLabel} ${simanNum}</div>
         <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:#1A1F3A;margin:0 0 4px;">${escapeHtml(title)}</div>
         <div style="font-size:13px;color:var(--text-muted);">${sectionName} · ${seeLabel}</div>
       </a>`;
