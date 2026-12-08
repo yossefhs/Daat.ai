@@ -929,6 +929,41 @@
       "permanent": false
     },
     {
+      "source": "/shabbat",
+      "destination": "/oh/",
+      "permanent": true
+    },
+    {
+      "source": "/shabbat/",
+      "destination": "/oh/",
+      "permanent": true
+    },
+    {
+      "source": "/shabbat/:rest*",
+      "destination": "/oh/:rest*",
+      "permanent": true
+    },
+    {
+      "source": "/yoreh-deah",
+      "destination": "/yd/",
+      "permanent": true
+    },
+    {
+      "source": "/yoreh-deah/",
+      "destination": "/yd/",
+      "permanent": true
+    },
+    {
+      "source": "/yoreh-deah/:rest*",
+      "destination": "/yd/:rest*",
+      "permanent": true
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/favicon.svg",
+      "permanent": false
+    },
+    {
       "source": "/sources/yoreh-deah/siman-:n(\\d+)/index.html",
       "destination": "/yd/:n/",
       "permanent": true
