@@ -211,6 +211,8 @@
     }
     .conv-item:hover .conv-item-del { opacity: 1; }
     .conv-item-del:hover { color: var(--red); background: rgba(192,57,43,0.15); }
+    /* Liens repris dans le panneau ☰ sur téléphone (voir @media 600px). */
+    .sidebar-liens-mobile { display: none; }
     .sidebar-footer {
       padding: 12px 16px; border-top: 1px solid rgba(255,255,255,0.06);
       font-size: 11px; color: rgba(255,255,255,0.85); text-align: center;
@@ -490,6 +492,30 @@
       .avatar { width: 30px; height: 30px; font-size: 13px; }
       .header-btn { padding: 6px 10px; font-size: 11px; }
       #simanim-btn { display: none; }
+      /* En-tête sur téléphone : 7 à 9 éléments pour ~600 px de contenu, sur un
+         écran de 360-390 px — « ♥ Soutenir », « ← Accueil » sortaient de l'écran
+         (mesuré le 2 décembre 2026). L'en-tête garde ☰, le logo (qui mène à
+         l'accueil), ♥ Soutenir et la connexion ; langues, Communauté, Accueil,
+         FAQ et À propos passent dans le panneau ☰. Rien n'est retiré. */
+      .header-actions > .lang-picker,
+      .header-actions > .lang-switcher,
+      .header-actions > a:not(.header-btn-soutenir) { display: none; }
+      .header-actions { gap: 6px; }
+      .sidebar-liens-mobile {
+        display: flex; flex-direction: column; gap: 2px;
+        padding: 10px 12px; border-top: 1px solid rgba(255,255,255,0.08);
+      }
+      .sidebar-liens-mobile > a {
+        color: rgba(255,255,255,0.85); text-decoration: none; font-size: 13px;
+        padding: 8px 6px; border-radius: 4px;
+      }
+      .sidebar-liens-mobile > a:hover { color: var(--gold); }
+      .sidebar-langues { display: flex; gap: 6px; padding: 4px 6px 8px; }
+      .sidebar-langues > a {
+        color: rgba(255,255,255,0.85); text-decoration: none; font-size: 11px;
+        letter-spacing: 1px; padding: 5px 9px; border: 1px solid rgba(255,255,255,0.15); border-radius: 2px;
+      }
+      .sidebar-langues > a.active { background: var(--gold); color: var(--navy); border-color: var(--gold); font-weight: 600; }
     }
   </style>
   <!-- PWA / app installable -->
@@ -550,6 +576,13 @@
     </div>
     <div class="sidebar-section-label">History</div>
     <div class="conv-list" id="conv-list"></div>
+    <nav class="sidebar-liens-mobile" aria-label="Menu">
+      <div class="sidebar-langues"><a href="chat.html" hreflang="fr" aria-label="Français">FR</a><a href="chat-he.html" hreflang="he" aria-label="עברית">HE</a><a href="chat-en.html" class="active" hreflang="en" aria-label="English">EN</a></div>
+      <a href="communaute-en.html">Community</a>
+      <a href="faq-en.html">FAQ</a>
+      <a href="about-en.html">About</a>
+      <a href="index-en.html">← Home</a>
+    </nav>
     <div class="sidebar-footer">דעת · Daat Torah</div>
   </aside>
   <div class="sidebar-overlay" id="sidebar-overlay"></div>
