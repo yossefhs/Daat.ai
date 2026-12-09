@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Écrit audit/oh-398-401/ : decisions-N.md (copies), questions-rav.md (doutes des rédacteurs et des arbitres, non triés),
+"""Écrit audit/oh-402-405/ : decisions-N.md (copies), questions-rav.md (doutes des rédacteurs et des arbitres, non triés),
 mineures-reportees.md (remarques mineures de la passe 3 et des confirmations). LISEZMOI.md s'écrit à part."""
 import json, pathlib, shutil
-M = pathlib.Path('/tmp/claude-0/-home-user-Daat-ai/7d493fdf-7647-52e4-bf6b-12b6742d003b/scratchpad/oh366/memoire-e9')
-D = pathlib.Path('/home/user/Daat.ai/audit/oh-398-401'); D.mkdir(exist_ok=True)
-SIM = (398, 399, 400, 401)
+M = pathlib.Path('/tmp/claude-0/-home-user-Daat-ai/7d493fdf-7647-52e4-bf6b-12b6742d003b/scratchpad/oh366/memoire-e10')
+D = pathlib.Path('/home/user/Daat.ai/audit/oh-402-405'); D.mkdir(exist_ok=True)
+SIM = (402, 403, 404, 405)
 for n in SIM: shutil.copy(M / f'decisions-{n}.md', D / f'decisions-{n}.md')
 dm = json.load(open(M / 'doutes-et-mineures.json'))
 ROLE = {'N1': 'rédacteur N1', 'N2': 'rédacteur N2', 'N3-index': 'rédacteur N3 et index', 'N4': 'rédacteur N4'}
-q = ['# Orah Haïm 398-401 — doutes laissés au Rav', '',
-     "Établi le 28 novembre 2026. Les doutes ci-dessous sont donnés **tels que les ont notés** les rédacteurs (à l'écriture) et les",
+q = ['# Orah Haïm 402-405 — doutes laissés au Rav', '',
+     "Établi le 1er décembre 2026. Les doutes ci-dessous sont donnés **tels que les ont notés** les rédacteurs (à l'écriture) et les",
      "arbitres (passes 1 et 2), avec leur origine, **sans tri**. Plusieurs ont été clos ensuite par une correction — voir `decisions-N.md` ;",
      "sur chacun, la page **ne tranche pas**.", '']
 for n in SIM:
@@ -23,11 +23,11 @@ for n in SIM:
         k += 1; q.append(f"{k}. **{d['ou']}** (arbitre, passe {t}) — {d['question']}")
     q.append('')
 (D / 'questions-rav.md').write_text('\n'.join(q))
-m = ['# Orah Haïm 398-401 — remarques mineures reportées', '',
-     "Relevées par la passe 3 de la vérification allégée et par les confirmations c1 (398-401), c2 (398-400) et c3 (398). Par règle de",
+m = ['# Orah Haïm 402-405 — remarques mineures reportées', '',
+     "Relevées par la dernière passe de la vérification allégée (passe 2 pour 402 et 403, passe 3 pour 404 et 405) et par les confirmations. Par règle de",
      "ces passes, elles n'ont PAS été appliquées avant publication : la page publiée est exactement celle qui a été vérifiée. Elles",
      "forment un lot de correction ultérieur, à vérifier à part. Une même remarque peut revenir d'une passe à l'autre.", '']
-src = [('passe 3', [(n, g) for n, g in dm['mineures']])]
+src = [('dernière passe', [(n, g) for n, g in dm['mineures']])]
 for c in ('c1', 'c2', 'c3'):
     p = M / f'confirmation-{c}.json'
     if p.exists():

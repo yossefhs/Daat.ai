@@ -245,3 +245,34 @@ Trajectoire : **436 → 158 → 42 → 320 → 12 → 8**. Chaque baisse est une
 ### Sa portée
 
 8 écarts subsistent dans 4 pages, et les quatre examinés sont légitimes — récapitulations reprenant le séif 1 en fin de page, citations de guemara non filtrées. C'est un **plancher de bruit**, pas une liste d'erreurs : un décalage nouvellement introduit ressortirait au-dessus.
+
+### Règles d’étude partagées (premier périmètre : simanim 309–310)
+
+Modifier la formulation et ses références dans `data/etude-regles-partagees.json`. Lancer
+`npm run regles:sync` pour répercuter le texte dans les emplacements balisés, puis
+`npm run regles:check` pour contrôler toutes les éditions protégées. Les builds normal
+et Vercel font ce contrôle avant de reconstruire le corpus du chat. Ne pas retoucher
+directement une phrase entre deux marqueurs. Si un emplacement est ajouté, déplacé
+ou supprimé à dessein, mettre à jour sa déclaration dans le fichier JSON.
+Le générateur historique de squelettes ignore ces deux simanim afin de ne pas
+écraser leurs pages relues.
+
+### Veilleur structurel (sans IA)
+
+`python3 scripts/veilleur-structure.py --reference-dir /chemin/exports --json`
+compare les pages Base avec les exports hébreux Sefaria (`Orach_Chayim.json`,
+`Yoreh_De'ah.json`) et recherche les séries de titres hébreux dans les éditions
+FR/EN. Sans exports, le script utilise les références versionnées et affiche
+la couverture partielle. Aucun texte ou registre n'est modifié. La comparaison
+porte sur la présence du texte dans les blocs de citation, pas sur le fond
+halakhique ni sur la qualité de la traduction. Une absence d'égalité est un
+candidat, pas un séif absent. Les cas courts sont regroupés par référence.
+L'action GitHub dédiée tourne à chaque changement pertinent sur main et
+chaque dimanche. Le résumé donne des compteurs ; le JSON détaillé est attaché
+pendant 30 jours uniquement dans les dépôts privés, ou produit localement.
+
+`data/lamdan-titres-localises.json` contient les intitulés FR/EN relus du
+lot pilote, avec les identifiants des sections conservés.
+`python3 scripts/synchroniser-titres-lamdan.py --write` actualise les titres
+et le sommaire sans traduire ni modifier le corps hébreu.
+Sans `--write`, la commande vérifie la synchronisation.

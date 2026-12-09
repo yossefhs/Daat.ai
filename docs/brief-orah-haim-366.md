@@ -1,4 +1,4 @@
-# Cahier des charges — production d'Orah Haïm 366 et suivants (Hilkhot Érouvin 366-395, Hilkhot Te'houmin 396-407)
+# Cahier des charges — production d'Orah Haïm 366 et suivants (Hilkhot Érouvin 366-395, Hilkhot Te'houmin 396-407, Hilkhot Érouvei Te'houmin 408-416)
 
 Ce fichier est le brief remis à chaque agent qui écrit un siman 366+ de A à Z, sur le modèle
 de Hilkhot Chabbat : 15 fichiers par siman, niveau 4 sur le Choul'han Aroukh HaRav.
@@ -135,6 +135,46 @@ sur quatre au séif ד ; au 375, la margelle haute de dix de la citerne), et une
     commandements, למעשה, dans les trois langues ; corriger un endroit, c'est relire tous les autres.
 
 ---
+
+## 0-quater. HILKHOT ÉROUVEI TE'HOUMIN, 408-416 (décisions du 3 décembre 2026)
+
+**Section.** L'index de Sefaria range 408-416 sous הלכות עירובי תחומין (« Laws of Eruv Techumin »). Section du
+catalogue : `eruvei-techumin`, déclarée le 3 décembre 2026 dans `generate-simanim-index.js` et chez ses
+consommateurs. Libellés, à employer partout à l'identique : FR « Hilkhot Érouvei Te'houmin » · HE « הלכות עירובי
+תחומין » · EN « Hilchos Eruvei Techumin ». Répertoire et URL : comme 366-407 (`sources/shabbat/siman-N/`, `/oh/N/`).
+
+**Mesure (Sefaria, 3 décembre 2026 ; les deux API pour le Choul'han Aroukh HaRav).**
+
+| Siman | Mehaber | SA HaRav | MB (ס״ק) | Biour Halakha | Kountress Aharon |
+|---|---|---|---|---|---|
+| 408 | 4 | **1** (« וּבוֹ סְעִיף אֶחָד ») | 31 | 2 | aucune entrée |
+| 409 | 13 | **0** | 74 | 8 | — |
+| 410 | 3 | **0** | 9 | 2 | — |
+| 411 | 1 | **0** | 4 | 1 | — |
+| 412-416 | 1 · 1 · 2 · 4 · 5 | **0** | à mesurer | à mesurer | — |
+
+Mishna Beroura : première entrée « (א) » sur 408-411,
+aucune פתיחה non numérotée (mesuré) ; re-mesurer 412-416.
+
+**408 — niveau 4 sur UN séif.** Le chapeau du Rav dit lui-même « וּבוֹ סְעִיף אֶחָד » : le siman du Rav a un séif,
+le Mehaber en a quatre. Le niveau 4 se construit comme 366-407 (CSS figé, un bloc `seif-details`), et la section 2
+compare ce séif aux quatre du Mehaber sans jamais écrire que le Rav « omet » ou « écarte » ce qu'il n'écrit pas :
+écrire ce qu'il écrit, et nommer ce que le Mehaber ajoute.
+
+**409-416 — niveau 4 = page-pont (🌉).** L'Admour HaZaken n'a pas de texte à ces simanim dans le Choul'han Aroukh
+HaRav tel qu'il nous est parvenu (Sefaria : `he` vide, ref juste ; v3 : « We have no text »). Portés à
+`LACUNES_MESUREES` (`verifier-alignement.py`) et à `NO_LEVELS` (`audit-simanim.py`) le 3 décembre 2026 ; la portée
+de `verify-oh-source.py` est relevée à 416. Décision de l'utilisateur : page SOBRE, **renvoi aux seuls niveaux 1-3**,
+sans Siddour, sans citation reconstruite, sans position prêtée au Rav. Elle est **générée** par
+`scripts/gen-pont-oh.py --date AAAA-MM-JJ N` une fois l'index et les niveaux 1-3 écrits (le sujet est lu dans le
+`<title>` de l'index) ; il n'y a pas de rédacteur de niveau 4. Conséquences pour les autres fichiers d'un siman-pont :
+- **index** : la carte du niveau 4 dit « page-passerelle » (FR), « דף מעבר » (HE), « bridge page » (EN), et ne promet
+  aucun texte du Rav ; l'entête (description, og, twitter, JSON-LD) n'attribue rien au Rav pour ce siman ;
+- **niveaux 1-3** : aucune phrase ne prête au Choul'han Aroukh HaRav une position sur ce siman ; le niveau 3 n'a pas
+  de tableau « Mehaber / SA HaRav » : à la place de la section 5 du gabarit (405), un paragraphe d'une ligne renvoie
+  à la page-pont (« le Choulhan Aroukh de l'Admour HaZaken ne porte pas ce siman : niveau 4, page-passerelle ») ;
+- le Rav PEUT être cité quand il traite du même sujet AILLEURS (par exemple SAH 408:1 sur l'érouv te'houmin), avec son
+  adresse exacte — jamais comme s'il avait écrit ce siman-ci.
 
 ## 0. AVANT DE COMMENCER — ce que le coordinateur doit avoir décidé et fait
 

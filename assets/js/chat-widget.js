@@ -251,10 +251,11 @@
     'shabbat': 'Orah Haïm — Hilkhot Shabbat', 'yoreh-deah': "Yoreh De'ah", 'orah-haim': 'Orah Haïm — étude quotidienne',
   };
   // /oh/N et sources/shabbat/siman-N portent aussi la suite d'Orah Haïm : la section se lit au
-  // NUMÉRO, avec les bornes des sections « eruvin » et « techumin » du catalogue
+  // NUMÉRO, avec les bornes des sections « eruvin », « techumin » et « eruvei-techumin » du catalogue
   // (scripts/generate-simanim-index.js). Libellé de section du site, non découpe des הלכות.
   function sectionNameFor(key, siman) {
     if (key === 'oh' || key === 'shabbat') {
+      if (siman >= 408 && siman <= 416) return "Orah Haïm — Hilkhot Érouvei Te'houmin";
       if (siman >= 396 && siman <= 407) return "Orah Haïm — Hilkhot Te'houmin";
       if (siman >= 366 && siman <= 395) return 'Orah Haïm — Hilkhot Érouvin';
     }

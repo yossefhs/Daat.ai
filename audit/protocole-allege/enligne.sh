@@ -9,7 +9,7 @@ done
 echo "déploiement vu : $(date -u +%H:%M:%S) (essai $i)"
 ok=0; ko=0
 chk() { url=$1; f=$2; a=$(curl -sL --max-time 30 "https://daattorah.com$url" | md5sum | cut -c1-32); b=$(md5sum < "$f" | cut -c1-32); if [ "$a" = "$b" ]; then ok=$((ok+1)); else ko=$((ko+1)); echo "DIFFÉRENT $url ($f)"; fi; }
-for n in 397 398 399 400 401; do
+for n in 401 402 403 404 405; do
   for L in "" he en; do
     s=${L:+-$L}; u=${L:+/$L}
     chk "/oh/$n$u" sources/shabbat/siman-$n/index$s.html
@@ -24,9 +24,9 @@ chk /oh/he sources/shabbat/index-he.html
 chk /oh/en sources/shabbat/index-en.html
 chk /llms.txt llms.txt
 chk /assets/js/siman-nav.js assets/js/siman-nav.js
-chk /assets/img/og/siman-398.png assets/img/og/siman-398.png
+chk /assets/img/og/siman-402.png assets/img/og/siman-402.png
 chk /sitemap.xml sitemap.xml
-chk /oh/398/index.md sources/shabbat/siman-398/index.md
+chk /oh/402/index.md sources/shabbat/siman-402/index.md
 chk /index-he.html index-he.html
 chk /index-en.html index-en.html
 chk / index.html

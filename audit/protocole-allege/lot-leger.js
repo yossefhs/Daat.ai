@@ -1,6 +1,6 @@
 export const meta = {
-  name: 'oh402-production-legere',
-  description: 'Lot 402-405 : production allegee (un redacteur par niveau, pas de passe de verification pendant l ecriture, niveau 2 court) puis verification allegee (2 verificateurs par passe, 3 passes au plus)',
+  name: 'oh406-production-legere',
+  description: 'Lot 406-407 : production allegee (un redacteur par niveau, pas de passe de verification pendant l ecriture, niveau 2 court) puis verification allegee (2 verificateurs par passe, 3 passes au plus)',
   phases: [
     { title: 'Ecrire', detail: 'niveau 1 et niveau 4 en parallele, puis niveau 2, puis niveau 3 et index' },
     { title: 'Verifier', detail: 'deux lentilles par passe ; un arbitre sur les objections graves, sauf a la derniere passe' },
@@ -8,13 +8,13 @@ export const meta = {
 }
 
 // Réécrit le 26 novembre 2026 : l'original (lot-leger-e8.js) a été perdu avec l'espace de travail de la session.
-// Même structure que les lots 382-401 ; copie de référence dans audit/protocole-allege/ du dépôt.
+// Même structure que les lots 382-405 ; copie de référence dans audit/protocole-allege/ du dépôt.
 const SP = '/tmp/claude-0/-home-user-Daat-ai/7d493fdf-7647-52e4-bf6b-12b6742d003b/scratchpad'
-const WT = `${SP}/wt-e10`
-const MEM = `${SP}/oh366/memoire-e10`
+const WT = `${SP}/wt-e11`
+const MEM = `${SP}/oh366/memoire-e11`
 const SIMANIM = (args && args.simanim) || []
 const TOURS = Math.min((args && args.tours) || 3, 3)
-const HEB = { 401: 'ת״א', 402: 'ת״ב', 403: 'ת״ג', 404: 'ת״ד', 405: 'ת״ה', 406: 'ת״ו', 407: 'ת״ז' }
+const HEB = { 401: 'ת״א', 402: 'ת״ב', 403: 'ת״ג', 404: 'ת״ד', 405: 'ת״ה', 406: 'ת״ו', 407: 'ת״ז', 408: 'ת״ח' }
 const SECTION = (n) => n <= 395 ? 'Hilkhot Erouvin' : `Hilkhot Te'houmin — le site range 396-407 sous la section « techumin » du
 catalogue ; dans l'index de Sefaria, הלכות תחומין va de 396 a 407. Tes pages disent partout (meta, keywords, heros, fil d'Ariane, section
 « place dans… ») « Hilkhot Te'houmin » / « הלכות תחומין » / « Hilchos Techumin »`
@@ -35,7 +35,7 @@ de sources/shabbat/siman-${n}/ (catalogue, siman-nav.js, data/, pages des autres
 Ton siman : Orah Haim ${n} (${HEB[n]}), ${SECTION(n)}, sous sources/shabbat/siman-${n}/ (URL /oh/${n}/).
 CAHIER DES CHARGES : docs/brief-orah-haim-366.md — lis les sections 0-ter (gabarit arrete et QUINZE DEFAUTS a eviter), 2-3 (fichiers,
 charpente), et celle de ton niveau (4 index, 5 niveau 1, 6 niveau 2, 7 niveau 3, 8 niveau 4), puis 9 (conventions). Modele de FORME :
-sources/shabbat/siman-399/ ou siman-398/ (publies, verifies, Hilkhot Te'houmin) ; siman-401/ ou siman-400/ pour un seif unique du Mehaber ; CSS du
+sources/shabbat/siman-405/ ou siman-399/ (publies, verifies, Hilkhot Te'houmin) ; siman-404/ ou siman-401/ pour un seif unique du Mehaber ; CSS du
 niveau 4 copie a l'octet de siman-365 (verify-oh-source gele la feuille ; n'y ajoute AUCUNE classe : n'emploie que celles que la feuille
 definit). Aucun mot d'hebreu retape : python3 scripts/sefaria-extrait.py (seif SAH ${n} K · seif SA ${n} K · seif MB ${n} K · extrait …
 · compte …). Deux numerotations : niveaux 1-3 sur le Mehaber, niveau 4 sur le Choul'han Aroukh HaRav — nomme toujours l'ouvrage avec un
@@ -49,12 +49,12 @@ PRODUCTION ALLEGEE (decision de l'utilisateur, 29-30 octobre 2026, pour economis
 - Une citation ne s'arrete pas juste avant une clause qui la limite (« אלא אם כן… », « אבל… »).
 - Pas de « hidoush » que la comparaison des deux textes ne montre pas ; aucun objet moderne attribue a la source.
 - Un doute que la source ne tranche pas va dans « doutes », avec la question exacte a poser au Rav ; la page ne tranche pas.
-LECONS DES LOTS 382-401 (objections relevees jusqu'a la derniere passe ; evite-les d'emblee) :
+LECONS DES LOTS 382-405 (objections relevees jusqu'a la derniere passe ; evite-les d'emblee) :
 - La forme courte vaut AUSSI au niveau 4 (sections 2 a 4) et dans les tableaux du niveau 3 : n'y cite jamais la solution d'UN seul
   commentateur sur un cas que d'autres discutent ; ecris « les commentateurs divergent » + renvoi.
 - Une reserve d'un commentateur se rapporte EXACTEMENT au cas qu'il vise ; un renvoi groupe doit etre exact pour chaque seif nomme.
 - Une note, une precision ou un crochet ajoute dans une langue l'est dans les trois.
-- Pages hebraiques : jamais « סימן 402 » en chiffres seuls ; ecris « סימן ת״ב · 402 » (scripts/heb-nums.py).
+- Pages hebraiques : jamais « סימן 406 » en chiffres seuls ; ecris « סימן ת״ו · 406 » (scripts/heb-nums.py).
 - Le chapeau de la section 2 du niveau 4 ne PROMET RIEN d'exhaustif : « la page en nomme parfois la source ; elle ne releve ni toutes les
   sources ni toutes les divergences ».
 - Une divergence s'attribue a CEUX QUI DIVERGENT, non a ceux qui la rapportent. Un cas que le niveau 2 ou 3 dit dispute est signale comme
@@ -80,6 +80,15 @@ LECONS DES LOTS 382-401 (objections relevees jusqu'a la derniere passe ; evite-l
   y est enoncee (concepts, tableau, synthese, titre de bloc).
 - Si tu construis une page par un script (corps + build dans la memoire), toute correction ulterieure doit aller dans la SOURCE du
   script ; ecris le chemin du script et de ses sources en tete de decisions-N.md.
+- Traduis un texte du RAV selon la structure de SON seif : si une phrase suivante traite a part un cas (« ואפלו המחזיר עצמו »), la
+  precedente ne le vise pas. Les mots disputes du MEHABER se traduisent litteralement. « La regle est la meme » ne s'ecrit que si elle
+  l'est sur tous les points ; ne fais jamais dire au Mehaber ce que dit le Rav sur un point dispute.
+- Une divergence porte sur un cas precis : dis lequel (« des fruits sortis DELIBEREMENT puis amenes dans une ville entouree ») ; sans sa
+  condition, elle s'etend a un cas ou tous s'accordent.
+- Ne rends jamais des mots disputes par la lecture d'un seul commentateur, dans aucune langue (« for his OWN need » ; « celui qui les a
+  ramenes » pour une formule dont l'antecedent est discute).
+- Reserves et conditions valent aussi dans l'ENTETE de chacun des quatre niveaux (description, og:description, twitter:description),
+  pas seulement dans l'index : la rigueur des douze mil sans « selon ceux qui la tiennent de la Torah » etait fausse en og:description.
 - Navigation : laisse le lien « suivant » en nav-spacer (le coordinateur le pose a la publication) ; le lien « precedent » mene au siman
   ${n - 1}.
 ${GRAVITE}
@@ -154,7 +163,7 @@ de rendre.`, { label: `ecrire:${n}:N4`, phase: 'Ecrire', schema: ECRIT }),
   const n2 = await agent(`${c}\n\nTA TACHE : le NIVEAU 2 (niveau-2-lamdan.html, -he, -en), COURT : la sougya (guemara d'Erouvin et ses
 commentateurs), les Richonim et A'haronim que le Tour, le Beit Yossef, la Michna Beroura et le Biour Halakha font parler sur chaque cas
 dispute — chacun cite par son texte (sefaria-extrait / API Sefaria), sans phrase qui rassemble des voix ; au plus une dizaine de sections,
-recapitulatif compris (section 6 du cahier ; gabarit de forme : siman-399, en plus court). Ce que les niveaux 1 et 4 ont deja ecrit :
+recapitulatif compris (section 6 du cahier ; gabarit de forme : siman-405, en plus court). Ce que les niveaux 1 et 4 ont deja ecrit :
 N1 ${JSON.stringify((n1 && n1.contenu) || '')} ; N4 ${JSON.stringify((n4 && n4.contenu) || '')}. Lance verifier-citations.py et
 verifier-troncatures.py avant de rendre.`, { label: `ecrire:${n}:N2`, phase: 'Ecrire', schema: ECRIT })
   const n3 = await agent(`${c}\n\nTA TACHE : le NIVEAU 3 (niveau-3-synthese.html, -he, -en) et l'INDEX (index.html, -he, -en), sections 7

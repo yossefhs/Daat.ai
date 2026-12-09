@@ -1,0 +1,63 @@
+name: Veilleur structurel (sans IA)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sources/**'
+      - 'scripts/veilleur-structure.py'
+      - 'scripts/synchroniser-titres-lamdan.py'
+      - 'scripts/.cache-sefaria-alignement/**'
+      - 'data/reference/**'
+      - 'data/lamdan-titres-localises.json'
+      - 'tests/audit/**'
+      - '.github/workflows/veilleur-structure.yml'
+  schedule:
+    - cron: '15 4 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rapport:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tests
+        run: |
+          python3 -m unittest discover -s tests/audit -p 'test_*.py'
+          python3 scripts/synchroniser-titres-lamdan.py
+      - name: Sources de comparaison
+        run: |
+          mkdir -p "${RUNNER_TEMP}/daat-refs"
+          base='https://storage.googleapis.com/sefaria-export/json/Halakhah/Shulchan%20Arukh'
+          for pair in "Orach_Chayim|Orach%20Chayim" "Yoreh_De'ah|Yoreh%20De%27ah"; do
+            file=${pair%%|*}
+            title=${pair#*|}
+            dst="${RUNNER_TEMP}/daat-refs/${file}.json"
+            if curl --fail --silent --show-error --retry 2 --max-time 45 "$base/Shulchan%20Arukh%2C%20$title/Hebrew/merged.json" --output "$dst.tmp"; then
+              mv "$dst.tmp" "$dst"
+            else
+              echo "::warning::Export de $file indisponible, utilisation des références locales."
+            fi
+          done
+      - name: Rapport en lecture seule
+        run: |
+          python3 scripts/veilleur-structure.py --reference-dir "${RUNNER_TEMP}/daat-refs" --json > rapport-veilleur.json
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          r = json.load(open("rapport-veilleur.json"))
+          print("### Couverture du veilleur structurel")
+          for k, n in (r["mesures"] | r["signaux"]).items():
+              print(f"- {k.replace('_', ' ')} : {n}")
+          print("\nLes écarts sont des candidats, pas des verdicts. Le détail est réservé aux dépôts privés ou à un lancement local.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: ${{ github.event.repository.private == true }}
+        with:
+          name: rapport-veilleur-structure
+          path: rapport-veilleur.json
+          retention-days: 30

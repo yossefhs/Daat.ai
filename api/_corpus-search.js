@@ -816,8 +816,9 @@ const GATE_MIN_DF = parseInt(process.env.GATE_MIN_DF || '3', 10);
 // porte aucun marqueur de Shabbat. 1 = garde-fou désactivé, 0 = exclusion pure.
 const SHABBAT_PENALTY = parseFloat(process.env.CORPUS_SHABBAT_PENALTY || '0.35');
 // Étendue du « domaine Chabbat » que vise ce déclassement : Hilkhot Shabbat (242-365)
-// ET la suite servie sous /oh/ — sections « eruvin » (366-395) et « techumin »
-// (396-407) du catalogue —, dont les lois ne s'appliquent elles aussi qu'à Chabbat.
+// ET la suite servie sous /oh/ — sections « eruvin » (366-395), « techumin » (396-407)
+// et « eruvei-techumin » (408-416) du catalogue —, dont les lois ne s'appliquent elles
+// aussi qu'à Chabbat (et, pour l'érouv te'houmin, à Yom Tov).
 // Une question du quotidien ne doit pas plus être servie par un siman d'érouv que
 // par un siman de borer. L'inverse vaut aussi : étendre la borne SANS les mots de
 // l'érouv et du te'houm aurait déclassé, sur « Can I carry with an eruv to go to shul
@@ -826,7 +827,7 @@ const SHABBAT_PENALTY = parseFloat(process.env.CORPUS_SHABBAT_PENALTY || '0.35')
 // famille du quotidien). D'où les graphies ajoutées à SHABBAT_MARKERS et תחום à
 // SHABBAT_MARKERS_HE, dans le même changement.
 const SHABBAT_DOMAIN_MIN = 242;
-const SHABBAT_DOMAIN_MAX = 407;
+const SHABBAT_DOMAIN_MAX = 416;
 
 // Mots qui situent une question à Shabbat. Volontairement LARGE (mieux vaut
 // laisser passer une question du quotidien vers Shabbat que l'inverse).
@@ -841,7 +842,7 @@ const SHABBAT_MARKERS = new Set([
   // tombait sur le siman 45 au lieu du 319.
   'shabbath','shabbes','chabbes','shabath','chabos','shabbatot','chabbatoth',
   'shabes','sabbath',
-  // Érouvin et Te'houmin (sections « eruvin » et « techumin », 366-407, servies sous
+  // Érouvin, Te'houmin et Érouvei Te'houmin (sections « eruvin », « techumin », « eruvei-techumin », 366-416, servies sous
   // /oh/ avec Chabbat) : graphies du tokeniseur (« érouv » → erouv, « te'houm » → tehoum).
   'eruv','eiruv','eruvin','eiruvin','erouvin','eirouvin',
   'tehoum','tehoumin','techum','techumin','techoum','tehum','tehumin','tchoum',
@@ -922,6 +923,14 @@ export function profileSignature(text) {
   return (niveau || minhag || langue) ? `${niveau}|${minhag}|${langue}` : '';
 }
 
+// Écarte les demandes généralistes du raccourci corpus-first, sans toucher
+// à la recherche large. Un marqueur halakhique explicite garde la priorité.
+function demandeGeneraliste(question) {
+  const q = question.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (/\b(?:halakh\w*|ch?abbat|shabbos|shabbat|mouktse|muktzeh|cach[èe]re?s?|casher|kasher|kosher|brach[ao]t?|berakha|benediction|pessah|yom\s*tov)\b|(?:הלכה|שבת|כשר|כשרות|מוקצה|ברכה|פסח)/u.test(q)) return false;
+  return /\b(?:capitale\s+(?:de|du|des|d['’])|capital\s+(?:of|city)|recette(?:s)?\s+(?:de|du|des|d['’]|pour)\b|(?:recipe|recipes)\s+(?:for|to|of)\b|(?:forfaits?|abonnements?)\s+(?:telephoniques?|mobiles?|de\s+telephone)\b|(?:mobile|cell(?:\s+phone)?|phone)\s+plans?\b)/u.test(q);
+}
+
 export function searchCorpus(question, opts = {}) {
   loadAndIndex();
   const limit = opts.limit || 3;
@@ -931,7 +940,9 @@ export function searchCorpus(question, opts = {}) {
   // corpus (rétro-compatible). Les anciens chunks sans champ `section` ne sont
   // jamais exclus, pour éviter toute régression silencieuse.
   const section = opts.section || null;
-  const tokens = tokenize(stripProfileBlock(question));
+  const texte = stripProfileBlock(question);
+  if (strict && demandeGeneraliste(texte)) return { results: [], keyTokens: [], totalChunks: _N };
+  const tokens = tokenize(texte);
   if (tokens.length === 0) return { results: [], keyTokens: [], totalChunks: _N };
 
   // Key tokens = les 2 tokens originaux de plus haute IDF, choisis UNIQUEMENT

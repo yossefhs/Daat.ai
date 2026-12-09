@@ -13,7 +13,8 @@ import re, sys, pathlib
 racine = pathlib.Path(sys.argv[1])
 NIVEAUX = {'niveau-1-base': 'base', 'niveau-2-lamdan': 'lamdan', 'niveau-3-synthese': 'synthese', 'niveau-4-daat-harav': 'daat-harav'}
 HE_NUM = {389: 'שפ״ט', 390: 'ש״צ', 391: 'שצ״א', 392: 'שצ״ב', 393: 'שצ״ג', 394: 'שצ״ד', 395: 'שצ״ה', 396: 'שצ״ו',
-          397: 'שצ״ז', 398: 'שצ״ח', 399: 'שצ״ט', 400: 'ת׳', 401: 'ת״א'}
+          397: 'שצ״ז', 398: 'שצ״ח', 399: 'שצ״ט', 400: 'ת׳', 401: 'ת״א',
+          402: 'ת״ב', 403: 'ת״ג', 404: 'ת״ד', 405: 'ת״ה'}
 
 
 def titre(m, suf):
