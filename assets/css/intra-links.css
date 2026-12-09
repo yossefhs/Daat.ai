@@ -87,6 +87,9 @@ a.intra-ref:focus-visible::after {
   body > header:has(> .logo):has(> nav) {
     height: auto;
     min-height: 70px;
+    /* Dans un <body> en colonne flex (pages 404), sans cela l'en-tête est
+       comprimé à 70 px et le menu passe sous le bandeau, illisible. */
+    flex-shrink: 0;
     flex-wrap: wrap;
     row-gap: 8px;
     padding-top: 12px;
