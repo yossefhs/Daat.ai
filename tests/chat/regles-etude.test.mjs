@@ -36,3 +36,24 @@ test('une ancienne formulation recopiée hors des blocs est rejetée', () => {
   const old = '<p>Une fois quelque chose est mouktsé à <em>une</em> portion du Shabbat</p>';
   assert.throws(() => synchroniser(slot('a')+old,expected,fragments,file), /réintroduite/);
 });
+
+test('la cartographie 312 affiche les dix séifim en ordre dans les trois langues', () => {
+  const root = new URL('../../', import.meta.url);
+  const labels = {
+    fr: ['Trace encore visible', 'Caillou', 'Motte', 'tesson lisse', 'humides encore attachées', 'Soin', 'bouchon', 'Champ labouré', 'Siège temporaire'],
+    en: ['trace remains visible', 'Pebble', 'clod', 'smooth shard', 'still attached', 'Treatment', 'plug', 'Plowed field', 'Temporary seat'],
+    he: ['רישומן ניכר', 'צרור שעלו', 'רגב אדמה', 'חרס חלק', 'המחוברים', 'משמוש בצרור', 'ברזא', 'שדה ניר', 'צידוד אבנים'],
+  };
+  for (const [lang, checks] of Object.entries(labels)) {
+    const page = `sources/shabbat/siman-312/niveau-1-base${lang==='fr'?'':'-'+lang}.html`;
+    const html = readFileSync(new URL(page,root), 'utf8');
+    const marker = `<!-- daat-regle:cartographie-312-${lang} -->`;
+    const [, rest] = html.split(marker);
+    assert.ok(rest, lang);
+    const map = rest.split('<!-- /daat-regle -->')[0];
+    const rows = [...map.matchAll(/<tr data-seif="(\d+)">([^\n]+)<\/tr>/g)];
+    assert.deepEqual(rows.map(r=>Number(r[1])), [1,2,3,4,5,6,7,8,9,10], lang);
+    for (const [i, term] of checks.entries()) assert.ok(rows[i+1][2].includes(term), `${lang} §${i+2}`);
+    assert.doesNotMatch(map, /yom kipp(?:ur|our)|יום כיפור/i);
+  }
+});
