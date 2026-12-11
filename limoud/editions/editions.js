@@ -4,9 +4,9 @@ const formatDate = date => new Intl.DateTimeFormat('fr-FR', {dateStyle:'full', t
 const normalize = text => text.toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 let archive = [];
 let selected;
-function itemUrl(item) { return '?date='+item.date; }
+function itemUrl(item) { return '/limoud/editions/'+item.date+'.html'; }
 function selectEdition() {
-  const date = new URLSearchParams(location.search).get('date');
+  const date = document.body.dataset.editionDate || new URLSearchParams(location.search).get('date');
   selected = date ? archive.find(item => item.date === date) : archive.find(item => item.date <= today);
   byId('feature').hidden = !selected;
   byId('empty').textContent = date && !selected ? 'Cette édition est introuvable. Choisissez une date dans les archives.' : '';
@@ -17,6 +17,7 @@ function selectEdition() {
   byId('title').textContent = item.title;
   byId('ref').textContent = 'Jour '+item.day+'/272 · Siman '+item.siman+' · Sé’ifim '+item.seifim;
   byId('study').href = '/limoud/jour-'+String(item.day).padStart(3,'0')+'.html';
+  byId('edition-link').href = itemUrl(item);
   byId('download').href = byId('enlarge').href = item.day+'.png';
   byId('poster').src = item.day+'.webp';
   byId('poster').alt = 'Affiche du '+formatDate(item.date)+' — '+item.title;
@@ -41,6 +42,16 @@ function renderCards() {
   byId('empty').textContent = matches.length ? '' : 'Aucune édition pour cette recherche.';
 }
 byId('search').addEventListener('input',renderCards);
+byId('edition-link').addEventListener('click',async event => {
+  if (!selected || !navigator.clipboard || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  try {
+    await navigator.clipboard.writeText(new URL(itemUrl(selected),location.origin).href);
+    byId('feedback').textContent = 'Lien avec l’affiche copié.';
+  } catch {
+    location.assign(itemUrl(selected));
+  }
+});
 byId('share').addEventListener('click',async () => {
   try {
     await navigator.clipboard.writeText(selected.text);

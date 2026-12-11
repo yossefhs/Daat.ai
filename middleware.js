@@ -24,12 +24,25 @@
 //
 // Documentation : https://vercel.com/docs/functions/edge-middleware
 
+// Compatibilité avec les anciens liens ?date=… : même édition, URL unique.
+import editionsDaatYomi from './limoud/editions/editions.json' with { type: 'json' };
+const datesDaatYomi = new Set(editionsDaatYomi.map(e => e.date));
+const editionRoot = '/limoud/editions';
+
 export const config = {
   // Capture /admin et /admin/* (avec ou sans barre finale)
-  matcher: ['/admin', '/admin/:path*'],
+  matcher: ['/admin', '/admin/:path*', '/limoud/editions', '/limoud/editions/', '/limoud/editions/index.html'],
 };
 
 export default async function middleware(req) {
+  const url = new URL(req.url);
+  if ([editionRoot, editionRoot+'/', editionRoot+'/index.html'].includes(url.pathname)) {
+    const date = url.searchParams.get('date');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || !datesDaatYomi.has(date)) return;
+    const dest = new URL(editionRoot+'/'+date+'.html', url);
+    return Response.redirect(dest, 302);
+  }
+
   // 1. Session par courriel d'une adresse administratrice : on laisse passer.
   if (await sessionAdmin(req)) return;
 
@@ -71,7 +84,6 @@ export default async function middleware(req) {
 
   // Aucune identification : la page de connexion par courriel, qui explique
   // quoi faire et propose aussi le mot de passe. `?motdepasse` demande la fenêtre.
-  const url = new URL(req.url);
   if (!authHeader && !url.searchParams.has('motdepasse')) {
     const connexion = new URL('/connexion-admin.html', url);
     connexion.searchParams.set('retour', url.pathname + url.search);
