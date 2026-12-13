@@ -83,6 +83,11 @@ def main() -> None:
             continue
         if rel.parts and rel.parts[0].startswith("."):
             continue
+        # Pages jour du Daat Yomi : simple navigation vers les siman (contenu mince),
+        # servies en « noindex, follow » par l'en-tête X-Robots-Tag de vercel.json.
+        if rel.parts[0] == "limoud" and path.name.startswith("jour-"):
+            skipped_noindex += 1
+            continue
         html = path.read_text(encoding="utf-8", errors="ignore")
         if NOINDEX_RE.search(html):
             skipped_noindex += 1
