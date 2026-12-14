@@ -88,3 +88,36 @@ test('la cartographie 313 suit le Mé’haber et distingue attache et verrou qui
     assert.doesNotMatch(synth, synthChecks[lang][1]);
   }
 });
+
+test('la cartographie 314 attribue les douze cas à leurs sé’ifim', () => {
+  const root = new URL('../../', import.meta.url);
+  const cases = {
+    fr: [/recollée/, /lie/, /ancien trou/, /Bonde coincée/, /myrte/, /Sommet/, /coffres/, /dattes et de figues/, /rôti sur la broche/, /fixées au sol/, /trou d’un tonneau/, /bois fixé ou détaché/],
+    en: [/Pitch-repaired/, /lees/, /old hole/, /Stuck barrel tap/, /myrtle/, /stopper/, /chest closures/, /dates and dried figs/, /food to a spit/, /attached to the ground/, /hole of a barrel/, /attached or detached wood/],
+    he: [/שדובקה בזפת/, /השמרים/, /נקב ישן/, /ברז שאי אפשר/, /עלה הדס/, /המגופה/, /פותחות קשיחות/, /תמרים וגרוגרות/, /השפוד/, /חותמות שבקרקע/, /סתימת נקב/, /מחובר או תלוש/],
+  };
+  const phrases = {
+    fr: [/quarante séa/, /interdit de l’agrandir/, /déjà coupé/, /rupture des serrures de coffres/, /boîtes cerclées/],
+    en: [/forty se’ah/, /may not be widened/, /ample cut myrtle/, /breaking chest locks/, /Banded boxes/],
+    he: [/ארבעים סאה/, /אסור להרחיב/, /הרבה הדסים קטומים/, /שבירת פותחות של תיבות/, /חישוקי קופסאות ריבה/],
+  };
+  for (const [lang, labels] of Object.entries(cases)) {
+    const suffix = lang === 'fr' ? '' : '-'+lang;
+    const read = level => readFileSync(new URL(`sources/shabbat/siman-314/${level}${suffix}.html`,root),'utf8');
+    const html = read('niveau-1-base');
+    const map = html.split(`<!-- daat-regle:cartographie-314-${lang} -->`)[1]?.split('<!-- /daat-regle -->')[0];
+    assert.ok(map, lang);
+    const rows = [...map.matchAll(/<tr data-seif="(\d+)">([^\n]+)<\/tr>/g)];
+    assert.deepEqual(rows.map(r=>Number(r[1])), Array.from({length:12},(_,i)=>i+1),lang);
+    for (const [i,re] of labels.entries()) assert.match(rows[i][2],re,`${lang} §${i+1}`);
+    const [size, widen, myrtle, lock, old] = phrases[lang];
+    const seif1 = html.split('class="text-source"')[1].split('</div>')[0];
+    const seif5 = html.split('class="text-source"')[5].split('</ul>')[0];
+    assert.match(seif1,size); assert.match(seif1,widen); assert.match(seif5,myrtle);
+    const sourceNote = html.split(`<!-- daat-regle:serrures-314-${lang} -->`)[1]?.split('<!-- /daat-regle -->')[0];
+    assert.ok(sourceNote); assert.match(sourceNote,lock);
+    assert.doesNotMatch(html,old);
+    const synth = read('niveau-3-synthese');
+    assert.equal(synth.split(`<!-- daat-regle:emballage-314-${lang} -->`).length-1,2);
+  }
+});
