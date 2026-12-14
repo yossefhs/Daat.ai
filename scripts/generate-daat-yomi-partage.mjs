@@ -73,12 +73,24 @@ export async function generePartage(root) {
 
   for (const e of editions) {
     const poster = await readFile(join(dir,e.day+'.png'));
-    await readFile(join(dir,e.day+'.webp')); // Le visiteur doit aussi voir son aperçu dans l’archive.
-    const pipeline = sharp(poster).resize(size,size,{fit:'contain',background:'#142135'}).flatten({background:'#142135'});
+    const preview = await readFile(join(dir,e.day+'.webp')); // Le visiteur doit aussi voir son aperçu dans l’archive.
+    const genereJpeg = async source => {
+      const pipeline = sharp(source).resize(size,size,{fit:'contain',background:'#142135'}).flatten({background:'#142135'});
+      let image;
+      for (const quality of [82,72,62]) {
+        image = await pipeline.clone().jpeg({quality,mozjpeg:true}).toBuffer();
+        if (image.length <= 250_000) break;
+      }
+      return image;
+    };
     let image;
-    for (const quality of [82,72,62]) {
-      image = await pipeline.clone().jpeg({quality,mozjpeg:true}).toBuffer();
-      if (image.length <= 250_000) break;
+    try {
+      image = await genereJpeg(poster);
+    } catch (error) {
+      // Le PNG publié reste l’original de l’édition. Si libspng ne peut pas le
+      // décoder, la miniature WebP fidèle permet encore de générer le JPEG OG.
+      console.warn('PNG illisible par Sharp pour le jour '+e.day+' ; repli sur le WebP : '+error.message);
+      image = await genereJpeg(preview);
     }
     if (image.length > 250_000) throw new Error('Vignette de partage trop lourde pour le jour '+e.day);
     const hash = createHash('sha256').update(image).digest('hex').slice(0,12);
