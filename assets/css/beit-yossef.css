@@ -1,0 +1,169 @@
+/* ===================================================================
+   DAAT — Parcours « Beit Yossef : le mahalakh du Mehaber » et dictionnaire
+   des maîtres (/beit-yossef, /maitres). Pages générées par
+   scripts/gen-beit-yossef.py et scripts/gen-maitres.py.
+   =================================================================== */
+:root {
+  --navy: #1A1F3A; --gold: #C5A55A; --gold-light: #D4B97A;
+  --cream: #FAF6EE; --cream-dark: #F0EAD8;
+  --text: #1A1F3A; --text-mid: #3D4266; --text-muted: #6B7090;
+  --white: #FFFFFF; --border: #E4DDD0;
+  --by: #7A2E3A; --by-deep: #54202A; --by-soft: #A14B58; --by-tint: rgba(122, 46, 58, 0.06);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; background: var(--cream); color: var(--text); line-height: 1.7; }
+html[lang="he"] body { font-family: 'Frank Ruhl Libre', serif; font-size: 20px; }
+
+.skip-link { position: absolute; top: -40px; left: 0; background: var(--navy); color: var(--gold); padding: 8px 16px; z-index: 9999; text-decoration: none; font-family: 'Inter', sans-serif; font-size: 13px; }
+.skip-link:focus { top: 0; }
+
+.by-header { background: var(--navy); padding: 0 40px; display: flex; align-items: center; justify-content: space-between; min-height: 70px; border-bottom: 2px solid var(--gold); flex-wrap: wrap; gap: 8px; }
+.by-logo { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
+.by-logo-he { font-family: 'Frank Ruhl Libre', serif; font-size: 26px; font-weight: 700; color: var(--gold); }
+.by-logo-en { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; color: #fff; letter-spacing: 3px; }
+.by-nav { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.by-nav a { font-family: 'Inter', sans-serif; font-size: 13px; color: rgba(255,255,255,0.9); text-decoration: none; letter-spacing: 0.5px; }
+.by-nav a:hover { color: var(--gold); }
+.by-langs { display: flex; gap: 6px; align-items: center; }
+.by-langs a { font-size: 11px; padding: 3px 7px; border-radius: 2px; letter-spacing: 1px; border: 1px solid rgba(255,255,255,0.2); }
+.by-langs a.active { color: var(--gold); border-color: var(--gold); }
+
+.by-crumb { background: var(--navy); padding: 12px 40px; border-bottom: 1px solid rgba(197,165,90,0.15); }
+.by-crumb-inner { max-width: 1100px; margin: 0 auto; }
+.by-crumb a, .by-crumb span { font-family: 'Inter', sans-serif; font-size: 12px; color: rgba(255,255,255,0.85); text-decoration: none; }
+.by-crumb a:hover { color: var(--gold); }
+.by-crumb .sep { margin: 0 8px; }
+.by-crumb .current { color: var(--gold); }
+
+.by-hero { background: linear-gradient(135deg, var(--by-deep) 0%, var(--by) 60%, var(--by-soft) 100%); padding: 56px 40px; border-bottom: 3px solid var(--gold); }
+.by-hero-inner { max-width: 1100px; margin: 0 auto; }
+.by-hero-meta { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 14px; }
+html[lang="he"] .by-hero-meta { letter-spacing: 1px; font-size: 13px; }
+.by-hero-he { font-family: 'Frank Ruhl Libre', serif; font-size: 46px; font-weight: 900; color: var(--gold-light); direction: rtl; margin-bottom: 8px; line-height: 1.25; }
+.by-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 500; color: #fff; margin-bottom: 12px; line-height: 1.25; }
+html[lang="he"] .by-hero h1 { font-family: 'Frank Ruhl Libre', serif; }
+.by-hero-sub { font-size: 19px; color: rgba(255,255,255,0.86); font-style: italic; max-width: 820px; }
+html[lang="he"] .by-hero-sub { font-style: normal; }
+
+.by-main { max-width: 900px; margin: 0 auto; padding: 52px 40px; }
+.by-section { margin-bottom: 52px; }
+.by-section h2 { font-size: 29px; font-weight: 600; color: var(--navy); padding-bottom: 10px; border-bottom: 2px solid var(--gold); margin-bottom: 18px; line-height: 1.3; }
+.by-section h3 { font-size: 22px; font-weight: 600; color: var(--by-deep); margin: 26px 0 8px; }
+.by-section p { margin-top: 14px; color: var(--text-mid); }
+.by-section p strong, .by-section li strong { color: var(--navy); }
+.by-section ul, .by-section ol { margin: 14px 28px 0; color: var(--text-mid); }
+html[dir="rtl"] .by-section ul, html[dir="rtl"] .by-section ol { margin: 14px 28px 0; }
+.by-section li { margin-top: 6px; }
+.by-section a { color: var(--by); }
+.by-hb { font-family: 'Frank Ruhl Libre', serif; direction: rtl; unicode-bidi: isolate; }
+
+/* La chaîne de transmission (introduction) */
+.by-chain { list-style: none; margin: 22px 0 0; padding: 0; }
+.by-chain li { position: relative; background: var(--white); border: 1px solid var(--border); border-inline-start: 4px solid var(--gold); padding: 16px 22px; margin: 0 0 26px; }
+.by-chain li::after { content: "↓"; position: absolute; bottom: -27px; inset-inline-start: 26px; color: var(--gold); font-size: 20px; line-height: 1; }
+.by-chain li:last-child { margin-bottom: 0; border-inline-start-color: var(--by); }
+.by-chain li:last-child::after { content: none; }
+.by-chain-date { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); }
+.by-chain-name { font-size: 22px; font-weight: 700; color: var(--navy); }
+.by-chain-name .by-hb { color: var(--by); font-weight: 700; margin-inline-start: 8px; }
+.by-chain-desc { color: var(--text-mid); margin-top: 4px; }
+
+/* Le mahalakh : les étapes du raisonnement */
+.by-steps { counter-reset: etape; list-style: none; margin: 22px 0 0; padding: 0; }
+.by-steps li { counter-increment: etape; position: relative; background: var(--white); border: 1px solid var(--border); padding: 18px 22px; padding-inline-start: 74px; margin: 0 0 14px; }
+.by-steps li::before { content: counter(etape); position: absolute; inset-inline-start: 20px; top: 18px; width: 36px; height: 36px; border-radius: 50%; background: var(--by); color: #fff; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+.by-steps li.by-step-final { border: 2px solid var(--gold); background: #FFFDF6; }
+.by-steps li.by-step-final::before { background: var(--navy); color: var(--gold); }
+.by-step-label { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--by); }
+html[lang="he"] .by-step-label { font-size: 13px; letter-spacing: 0; }
+.by-step-title { font-size: 21px; font-weight: 700; color: var(--navy); line-height: 1.35; }
+.by-step-body { color: var(--text-mid); margin-top: 6px; }
+.by-step-src { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+html[lang="he"] .by-step-src { font-size: 14px; }
+
+/* Un passage du Beit Yossef : texte source, traduction, explication */
+.by-passage { background: var(--white); border: 1px solid var(--border); margin: 0 0 30px; }
+.by-passage-head { background: var(--by-tint); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; justify-content: space-between; }
+.by-passage-head h3 { margin: 0; font-size: 21px; color: var(--by-deep); }
+.by-tag { font-family: 'Inter', sans-serif; font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 9px; border-radius: 2px; border: 1px solid var(--by-soft); color: var(--by); white-space: nowrap; }
+html[lang="he"] .by-tag { font-size: 12.5px; letter-spacing: 0; }
+.by-tag.by-tag-halakha { background: var(--navy); border-color: var(--navy); color: var(--gold-light); }
+.by-he { font-family: 'Frank Ruhl Libre', serif; direction: rtl; text-align: right; font-size: 22px; line-height: 1.95; color: var(--navy); padding: 22px 24px; background: #FFFDF8; border-bottom: 1px dashed var(--border); }
+.by-he small { font-size: 0.86em; color: var(--text-mid); }
+.by-src { font-family: 'Inter', sans-serif; font-size: 11.5px; color: var(--text-muted); padding: 8px 24px 0; }
+.by-src a { color: var(--text-muted); }
+.by-trad, .by-expl { padding: 18px 24px; }
+.by-trad { border-bottom: 1px dashed var(--border); }
+.by-trad p, .by-expl p { margin-top: 10px; color: var(--text-mid); }
+.by-trad p:first-of-type, .by-expl p:first-of-type { margin-top: 6px; }
+.by-block-label { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--by); font-weight: 600; }
+html[lang="he"] .by-block-label { font-size: 14px; letter-spacing: 0; }
+.by-expl { background: var(--cream); }
+
+details.by-tur { background: var(--white); border: 1px solid var(--border); margin-top: 18px; }
+details.by-tur > summary { cursor: pointer; padding: 14px 24px; font-weight: 700; color: var(--by-deep); font-size: 19px; }
+details.by-tur .by-he { border-top: 1px dashed var(--border); border-bottom: none; font-size: 20px; }
+
+/* Du Beit Yossef au Choul'han Aroukh */
+.by-table-wrap { overflow-x: auto; margin-top: 18px; }
+.by-table { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--border); }
+.by-table th { background: var(--navy); color: var(--gold-light); font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding: 10px 14px; text-align: start; font-weight: 600; }
+html[lang="he"] .by-table th { font-size: 14px; letter-spacing: 0; }
+.by-table td { padding: 14px; border-top: 1px solid var(--border); vertical-align: top; color: var(--text-mid); font-size: 17.5px; }
+.by-table td.by-td-he { font-family: 'Frank Ruhl Libre', serif; direction: rtl; text-align: right; font-size: 19px; color: var(--navy); min-width: 200px; line-height: 1.8; }
+.by-psak { background: #FFFDF6; border: 2px solid var(--gold); padding: 6px 0 0; margin-top: 18px; }
+.by-psak .by-he { background: transparent; }
+.by-psak .by-trad { border-bottom: none; }
+
+.by-retenir { background: var(--navy); color: #fff; padding: 26px 30px; border-inline-start: 4px solid var(--gold); }
+.by-retenir h2 { color: var(--gold-light); border-bottom-color: rgba(197,165,90,0.4); }
+.by-retenir ul { color: rgba(255,255,255,0.9); }
+.by-retenir li strong { color: var(--gold-light); }
+
+.by-note { font-size: 16px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 14px; margin-top: 24px; }
+
+.by-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-top: 20px; }
+.by-card { display: block; background: var(--white); border: 1px solid var(--border); border-top: 3px solid var(--by); padding: 18px 20px; text-decoration: none; color: var(--text-mid); transition: box-shadow 0.15s; }
+.by-card:hover { box-shadow: 0 4px 16px rgba(26,31,58,0.12); }
+.by-card-num { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--by); }
+.by-card-title { display: block; font-size: 21px; font-weight: 700; color: var(--navy); line-height: 1.3; margin-top: 2px; }
+.by-card-desc { display: block; font-size: 16.5px; margin-top: 6px; }
+.by-card.by-card-soon { border-top-color: var(--border); opacity: 0.75; }
+
+.by-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.by-btn { display: inline-block; background: var(--by); color: #fff !important; padding: 11px 22px; text-decoration: none; border-radius: 2px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; }
+.by-btn:hover { background: var(--by-deep); }
+.by-btn.by-btn-ghost { background: transparent; color: var(--by) !important; border: 1px solid var(--by); }
+html[lang="he"] .by-btn { font-size: 15px; }
+
+.by-footer { background: var(--navy); border-top: 2px solid var(--gold); padding: 28px 40px; text-align: center; margin-top: 40px; }
+.by-footer p { font-family: 'Inter', sans-serif; font-size: 12px; color: rgba(255,255,255,0.85); }
+.by-footer a { color: var(--gold); text-decoration: none; }
+
+/* Dictionnaire des maîtres */
+.mt-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.mt-toc a { font-family: 'Inter', sans-serif; font-size: 12.5px; text-decoration: none; color: var(--by); border: 1px solid var(--border); background: var(--white); padding: 4px 10px; border-radius: 2px; }
+html[lang="he"] .mt-toc a { font-family: 'Frank Ruhl Libre', serif; font-size: 16px; }
+.mt-toc a:hover { border-color: var(--by); }
+.mt-fiche { background: var(--white); border: 1px solid var(--border); border-inline-start: 4px solid var(--gold); padding: 20px 24px; margin-top: 18px; scroll-margin-top: 20px; }
+.mt-fiche:target { border-inline-start-color: var(--by); box-shadow: 0 0 0 2px var(--gold); }
+.mt-fiche h3 { margin: 0; font-size: 23px; color: var(--navy); }
+.mt-meta { font-family: 'Inter', sans-serif; font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+html[lang="he"] .mt-meta { font-family: 'Frank Ruhl Libre', serif; font-size: 16px; }
+.mt-oeuvres { margin-top: 10px; font-size: 17px; color: var(--text-mid); }
+.mt-oeuvres strong { color: var(--by-deep); }
+
+@media (max-width: 768px) {
+  body { font-size: 18px; }
+  .by-header, .by-crumb, .by-hero, .by-main, .by-footer { padding-left: 18px; padding-right: 18px; }
+  .by-header { padding-top: 10px; padding-bottom: 10px; }
+  .by-hero { padding-top: 38px; padding-bottom: 38px; }
+  .by-hero-he { font-size: 34px; }
+  .by-hero h1 { font-size: 26px; }
+  .by-section h2 { font-size: 24px; }
+  .by-he { font-size: 20px; padding: 18px 16px; }
+  .by-trad, .by-expl { padding: 16px; }
+  .by-passage-head { padding: 12px 16px; }
+  .by-steps li { padding-inline-start: 62px; }
+  .by-steps li::before { inset-inline-start: 14px; }
+}
