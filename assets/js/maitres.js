@@ -132,6 +132,10 @@
         } else {
           var g = idx.groupesLatins ? 2 : 1;
           nom = m[g + 1]; debut = m.index + (m[g] || '').length; id = idx.hebreu[cleHebraique(nom)];
+          // Un sigle est aussi un NOMBRE : « סימן מ״ב » est le siman 42, « (מנחות מ״ב.) » un daf — pas la Michna Beroura.
+          if (/(?:סימן|סי[׳']|דף|פרק|פ[׳']|סעיף|ס״ק|אות|כלל|שנת|עמוד|או״ח|יו״ד|חו״מ|אה״ע|אורח חיים|יורה דעה|שוע״ר|שו״ע|ערוך|הרב)\s+[ושכלבדמה]{0,3}$/.test(texte.slice(0, debut))) continue;
+          if (nom === 'מ״ב' && !/^\s+(?:ס״ק|סק|[א-ת]{1,3}״[א-ת]|[א-ת]׳)/.test(texte.slice(debut + nom.length))) continue;
+          if (/^[״"]?[.:]/.test(texte.slice(debut + nom.length)) && /^[א-ת]״[א-ת]$/.test(nom)) continue;
         }
         if (!id || deja[id]) continue;
         deja[id] = true;
