@@ -193,22 +193,25 @@ def page_siman(c, lang, src):
         out.append('<div class="by-expl"><div class="by-block-label">%s</div>%s</div>' % (L['expl'][lang], R(p['expl'])))
         out.append('</article>')
     out.append(ligne_source(lang, 'BY', n, None, ed_by) + '</section>')
-    # 5. le psak
-    ps = c['psak']
+    # 5. le psak — un ou plusieurs séifim (« psak » est un objet, ou une liste d'objets)
+    pss = c['psak'] if isinstance(c['psak'], list) else [c['psak']]
     _, ed_sa, _ = src.segs('SA')
-    sf = ps['seif']
-    out.append('<section class="by-section"><h2>%s</h2><p>%s</p><div class="by-psak">' % (L['h_psak'][lang], L['p_psak'][lang]))
-    out.append('<div class="by-trad" style="padding-bottom:0;border:none"><div class="by-block-label">%s</div></div>' % (
-        L['psak_label'][lang] % ((hn, he_ord(sf)) if lang == 'he' else (n, sf))))
-    out.append('<div class="by-he by-extrait" lang="he" data-ouvrage="SA" data-siman="%d" data-seg="%d">%s</div>' % (
-        n, sf, src.extrait('SA', sf, ps['debut'], ps['fin'])))
-    out.append('<div class="by-trad"><div class="by-block-label">%s</div>%s</div></div>' % (L['trad'][lang], ps['trad'][lang]))
+    out.append('<section class="by-section"><h2>%s</h2><p>%s</p>' % (L['h_psak'][lang], L['p_psak'][lang]))
+    for ps in pss:
+        sf = ps['seif']
+        out.append('<div class="by-psak"><div class="by-trad" style="padding-bottom:0;border:none"><div class="by-block-label">%s</div></div>' % (
+            L['psak_label'][lang] % ((hn, he_ord(sf)) if lang == 'he' else (n, sf))))
+        out.append('<div class="by-he by-extrait" lang="he" data-ouvrage="SA" data-siman="%d" data-seg="%d">%s</div>' % (
+            n, sf, src.extrait('SA', sf, ps['debut'], ps['fin'])))
+        out.append('<div class="by-trad"><div class="by-block-label">%s</div>%s</div></div>' % (L['trad'][lang], ps['trad'][lang]))
     out.append('<div class="by-table-wrap"><table class="by-table"><thead><tr><th>%s</th><th>%s</th></tr></thead><tbody>' % (
         L['th_sa'][lang], L['th_or'][lang]))
     for r in c['table']:
+        sf = r.get('seif', pss[0]['seif'])
         out.append('<tr><td class="by-td-he by-extrait" lang="he" data-ouvrage="SA" data-siman="%d" data-seg="%d">%s</td><td>%s</td></tr>' % (
             n, sf, src.extrait('SA', sf, r['sa'][0], r['sa'][1]), R(r['origine'])))
-    out.append('</tbody></table></div>' + ligne_source(lang, 'SA', n, sf, ed_sa) + R(c['apres_table']) + '</section>')
+    out.append('</tbody></table></div>' + ligne_source(lang, 'SA', n, pss[0]['seif'] if len(pss) == 1 else None, ed_sa)
+               + R(c['apres_table']) + '</section>')
     # 6. à retenir
     out.append('<section class="by-section by-retenir"><h2>%s</h2><ul>%s</ul></section>' % (
         L['h_retenir'][lang], ''.join('<li>%s</li>' % x for x in c['retenir'][lang])))

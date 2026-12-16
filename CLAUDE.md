@@ -749,7 +749,7 @@ garde son compte de 15 fichiers par siman) :
 - **`/beit-yossef`** — « le mahalakh du Mehaber » : comment le Beit Yossef conduit du Tour à la décision du
   Choul'han Aroukh. `beit-yossef/index{,-he,-en}.html` est l'introduction (Roch → Tour → Beit Yossef →
   Choul'han Aroukh → Rama) et le catalogue ; `beit-yossef/siman-N{,-he,-en}.html` est l'étude d'un siman
-  (`/beit-yossef/242`). Premier siman : 242. **Ce qui s'écrit à la main** vit dans `data/beit-yossef/`
+  (`/beit-yossef/242`). Simanim : 242, 243 (`psak` et `table` acceptent plusieurs séifim : `psak` en liste, `seif` sur chaque ligne de `table`). **Ce qui s'écrit à la main** vit dans `data/beit-yossef/`
   (`introduction.json`, `siman-N.json` : traductions, explications, étapes). **L'hébreu source ne s'y écrit
   jamais** : `scripts/gen-beit-yossef.py` le tire de Sefaria à la génération, et une citation dans la prose
   s'écrit `[[BY 5|premiers mots|derniers mots]]` (aussi `TUR`, `SA`) — le générateur rend la sous-chaîne
