@@ -5,12 +5,13 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "npm run regles:check && node scripts/generate-simanim-index.js && node scripts/generate-section-listings.js && node scripts/generate-latest-siman-banner.js && node scripts/extract-corpus.js && npm run build:js",
-    "vercel-build": "npm run regles:check && node scripts/generate-simanim-index.js && node scripts/generate-section-listings.js && node scripts/generate-latest-siman-banner.js && node scripts/extract-corpus.js && npm run build:js",
+    "build": "npm run regles:check && node scripts/generate-simanim-index.js && node scripts/generate-section-listings.js && node scripts/generate-latest-siman-banner.js && node scripts/extract-corpus.js && npm run build:js && npm run limoud:partage",
+    "vercel-build": "npm run regles:check && node scripts/generate-simanim-index.js && node scripts/generate-section-listings.js && node scripts/generate-latest-siman-banner.js && node scripts/extract-corpus.js && npm run build:js && npm run limoud:partage",
     "build:js": "terser assets/js/chat-widget.js -c passes=2 -m --comments=false -o assets/js/chat-widget.min.js",
     "test": "node --test \"tests/chat/*.test.mjs\" \"tests/admin/*.test.mjs\"",
     "regles:check": "node scripts/synchroniser-regles-etude.mjs --check",
-    "regles:sync": "node scripts/synchroniser-regles-etude.mjs --write"
+    "regles:sync": "node scripts/synchroniser-regles-etude.mjs --write",
+    "limoud:partage": "node scripts/generate-daat-yomi-partage.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.91.1",
@@ -25,6 +26,7 @@
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
+    "sharp": "0.34.5",
     "terser": "^5.48.0"
   }
 }

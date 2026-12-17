@@ -843,6 +843,7 @@ ${header}
   <div class="page-tag">Daat Yomi</div>
   <h1 class="page-title">${t.title}</h1>
   <p class="page-sub">${t.sub}</p>
+  ${lang === "fr" ? '<p><a href="/limoud/editions/">Voir les affiches et les textes WhatsApp du Daat Yomi</a></p>' : ""}
   <div class="meta-strip">
     <span>${t.start}</span>
     <span>${t.end}</span>
