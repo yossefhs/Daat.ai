@@ -128,7 +128,15 @@ class Sources:
         f = [o for o in SE.trouver(src, fin) if o[0] >= a and o[1] >= d[0][1]]
         if not f:
             sys.exit('REPÈRE DE FIN INTROUVABLE : « %s » après « %s » dans %s %s:%s' % (fin, debut, ouvrage, self.siman, seg))
-        s = src[a:f[0][1]]
+        e = f[0][1]
+        # le repère s'arrête à la dernière lettre : reprendre le geresh d'abréviation qui la suit (« מות' »), puis le
+        # crochet ou la parenthèse que l'extrait a ouvert et que la source referme aussitôt (« [כל בו] »)
+        while e < len(src) and src[e] in "'׳":
+            e += 1
+        for o, c in (('[', ']'), ('(', ')')):
+            if e < len(src) and src[e] == c and src[a:e].count(o) > src[a:e].count(c):
+                e += 1
+        s = src[a:e]
         if gloses:
             dans = src[:a].count('<small>') > src[:a].count('</small>')
             s = re.sub(r'</?b>|<br\s*/?>', ' ', s)
