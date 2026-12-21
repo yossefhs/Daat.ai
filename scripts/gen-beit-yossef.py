@@ -117,7 +117,9 @@ class Sources:
             sys.exit('SEGMENT ABSENT : %s %s:%s (la source en a %d)' % (ouvrage, self.siman, seg, len(segs)))
         return segs[seg - 1]
 
-    def extrait(self, ouvrage, seg, debut, fin):
+    def extrait(self, ouvrage, seg, debut, fin, gloses=False):
+        """gloses=True : garde les <small> de la source (les gloses du Rama dans le Choul'han Aroukh), rééquilibrés si
+        l'extrait commence ou finit à l'intérieur d'une glose — pour qu'elles ne se confondent pas avec le Mehaber."""
         src = self.texte(ouvrage, seg)
         d = SE.trouver(src, debut)
         if not d:
@@ -127,6 +129,14 @@ class Sources:
         if not f:
             sys.exit('REPÈRE DE FIN INTROUVABLE : « %s » après « %s » dans %s %s:%s' % (fin, debut, ouvrage, self.siman, seg))
         s = src[a:f[0][1]]
+        if gloses:
+            dans = src[:a].count('<small>') > src[:a].count('</small>')
+            s = re.sub(r'</?b>|<br\s*/?>', ' ', s)
+            if dans:
+                s = '<small>' + s
+            if s.count('<small>') > s.count('</small>'):
+                s += '</small>'
+            return re.sub(r'\s+', ' ', s).strip()
         return re.sub(r'</?(?:b|small|br)\s*/?>', ' ', s).strip()
 
 
@@ -202,7 +212,7 @@ def page_siman(c, lang, src):
         out.append('<div class="by-psak"><div class="by-trad" style="padding-bottom:0;border:none"><div class="by-block-label">%s</div></div>' % (
             L['psak_label'][lang] % ((hn, he_ord(sf)) if lang == 'he' else (n, sf))))
         out.append('<div class="by-he by-extrait" lang="he" data-ouvrage="SA" data-siman="%d" data-seg="%d">%s</div>' % (
-            n, sf, src.extrait('SA', sf, ps['debut'], ps['fin'])))
+            n, sf, src.extrait('SA', sf, ps['debut'], ps['fin'], gloses=True)))
         out.append('<div class="by-trad"><div class="by-block-label">%s</div>%s</div></div>' % (L['trad'][lang], ps['trad'][lang]))
     out.append('<div class="by-table-wrap"><table class="by-table"><thead><tr><th>%s</th><th>%s</th></tr></thead><tbody>' % (
         L['th_sa'][lang], L['th_or'][lang]))
