@@ -1,0 +1,26 @@
+{
+  "maxPagesPerSite": 10000,
+  "slowMs": 3000,
+  "delayMs": 50,
+  "sites": [
+    {
+      "name": "daattorah.com",
+      "url": "https://daattorah.com/",
+      "sitemap": "https://daattorah.com/sitemap.xml",
+      "endpoints": [
+        {
+          "name": "Liste des simanim (JSON)",
+          "url": "https://daattorah.com/data/simanim-disponibles.json"
+        }
+      ]
+    },
+    {
+      "name": "ravabichid.org",
+      "url": "https://www.ravabichid.org/",
+      "sitemap": "https://www.ravabichid.org/sitemap.xml",
+      "endpoints": []
+    }
+  ],
+  "concurrency": 8,
+  "externalLinksPerDay": 300
+}
