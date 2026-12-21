@@ -187,6 +187,54 @@
       "destination": "/soutenir-en.html"
     },
     {
+      "source": "/beit-yossef",
+      "destination": "/beit-yossef/index.html"
+    },
+    {
+      "source": "/beit-yossef/",
+      "destination": "/beit-yossef/index.html"
+    },
+    {
+      "source": "/beit-yossef/he",
+      "destination": "/beit-yossef/index-he.html"
+    },
+    {
+      "source": "/beit-yossef/en",
+      "destination": "/beit-yossef/index-en.html"
+    },
+    {
+      "source": "/maitres",
+      "destination": "/maitres/index.html"
+    },
+    {
+      "source": "/maitres/",
+      "destination": "/maitres/index.html"
+    },
+    {
+      "source": "/maitres/he",
+      "destination": "/maitres/index-he.html"
+    },
+    {
+      "source": "/maitres/en",
+      "destination": "/maitres/index-en.html"
+    },
+    {
+      "source": "/beit-yossef/:n(\\d+)",
+      "destination": "/beit-yossef/siman-:n.html"
+    },
+    {
+      "source": "/beit-yossef/:n(\\d+)/",
+      "destination": "/beit-yossef/siman-:n.html"
+    },
+    {
+      "source": "/beit-yossef/:n(\\d+)/he",
+      "destination": "/beit-yossef/siman-:n-he.html"
+    },
+    {
+      "source": "/beit-yossef/:n(\\d+)/en",
+      "destination": "/beit-yossef/siman-:n-en.html"
+    },
+    {
       "source": "/chitah-admour-hazaken",
       "destination": "/chitah-admour-hazaken.html"
     },
