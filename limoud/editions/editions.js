@@ -54,14 +54,10 @@ byId('edition-link').addEventListener('click',async event => {
 });
 byId('share').addEventListener('click',async () => {
   try {
-    await navigator.clipboard.writeText(selected.text);
-    byId('feedback').textContent = 'Texte WhatsApp copié.';
+    await navigator.clipboard.writeText(new URL(itemUrl(selected),location.origin).href);
+    byId('feedback').textContent = 'Lien du jour copié.';
   } catch {
-    document.querySelector('details').open = true;
-    const range = document.createRange();
-    range.selectNodeContents(byId('message'));
-    const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
-    byId('feedback').textContent = 'Le texte est sélectionné. Utilisez la commande Copier.';
+    if (selected) location.assign(itemUrl(selected));
   }
 });
 async function loadEditions() {
@@ -90,3 +86,4 @@ async function showToday() {
 }
 loadEditions().catch(() => byId('empty').textContent = 'Les éditions sont indisponibles. Le calendrier des études reste accessible.');
 showToday().catch(() => {});
+

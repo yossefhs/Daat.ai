@@ -119,5 +119,15 @@ test('la cartographie 314 attribue les douze cas à leurs sé’ifim', () => {
     assert.doesNotMatch(html,old);
     const synth = read('niveau-3-synthese');
     assert.equal(synth.split(`<!-- daat-regle:emballage-314-${lang} -->`).length-1,2);
+    const tree = synth.split(`<!-- daat-audit:arbre-jarre-314-${lang} -->`)[1]?.split('<!-- /daat-audit -->')[0];
+    assert.ok(tree, lang);
+    const branches = [...tree.matchAll(/<li class="schema-step" data-jar-check="([^"]+)">([^\n]+)<\/li>/g)];
+    assert.deepEqual(branches.map(x=>x[1]), ['intact','capacity','opening','repaired'], lang);
+    const branchChecks = {
+      fr: [/intacte.+interdit.+petit ustensile/, /40 séa.+ohel/, /ouverture bien formée/, /recollée à la poix.+sans viser/],
+      en: [/intact barrel.+forbids.+small utensil/, /40 se’ah.+ohel/, /well-formed opening/, /repaired with pitch.+without aiming/],
+      he: [/חבית שלמה.+אוסר.+כלי קטן/, /ארבעים סאה.+כאוהל/, /פתח נאה/, /דובקו בזפת.+בלי להתכוון/],
+    };
+    branchChecks[lang].forEach((expected,i)=>assert.match(branches[i][2], expected, `${lang} ${branches[i][1]}`));
   }
 });

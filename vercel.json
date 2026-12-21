@@ -1250,6 +1250,26 @@
       "source": "/oh/siman-:n(\\d+)/",
       "destination": "/oh/:n/",
       "permanent": true
+    },
+    {
+      "source": "/:sec(oh|yd)/:n(\\d+)/:lvl(base|lamdan|synthese|daat-harav|halakha)/:file([^/]+\\.html)",
+      "destination": "/:sec/:n/:file",
+      "permanent": true
+    },
+    {
+      "source": "/:sec(oh|yd)/:n(\\d+)/siman-:m(\\d+)/:file([^/]+\\.html)",
+      "destination": "/:sec/:m/:file",
+      "permanent": true
+    },
+    {
+      "source": "/yd/siman-:m(\\d+)/:file(niveau-[^/]+\\.html)",
+      "destination": "/yd/:m/:file",
+      "permanent": true
+    },
+    {
+      "source": "/:dir(about|chat|faq|communaute|chitah-admour-hazaken)/:file([a-z-]+\\.html)",
+      "destination": "/:file",
+      "permanent": true
     }
   ],
   "functions": {

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
+import { pageLecture, lectureAssets } from './render-daat-yomi-lecture.mjs';
 
 const site = 'https://daattorah.com';
 const archivePath = '/limoud/editions/';
@@ -97,7 +98,20 @@ export async function generePartage(root) {
     const nom = 'og-'+e.day+'-'+hash+'.jpg';
     await writeFile(join(dir,nom),image);
     const url = site + archivePath + nom;
-    await writeFile(join(dir,e.date+'.html'),pageArchive(modele,e,url));
+    // New editions use a dedicated static reading view. Older editions retain their archive layout.
+    let lecture;
+    try { lecture = await fromJson(join(dir,e.day+'-lecture.json')); }
+    catch (error) { if (error.code !== 'ENOENT') throw error; }
+    if (e.day >= 138 && !lecture) throw new Error('Lecture interactive manquante pour le jour '+e.day);
+    if (lecture) {
+      for (const file of lectureAssets(e,lecture)) {
+        const data = await readFile(join(dir,file));
+        await sharp(data).raw().toBuffer(); // verify actual image decode before publication
+      }
+      await writeFile(join(dir,e.date+'.html'),pageLecture(e,lecture,url));
+    } else {
+      await writeFile(join(dir,e.date+'.html'),pageArchive(modele,e,url));
+    }
     for (const suffix of ['','-en','-he']) {
       const chemin = join(root,'limoud','jour-'+String(e.day).padStart(3,'0')+suffix+'.html');
       await writeFile(chemin,pageEtude(await readFile(chemin,'utf8'),url));
@@ -110,3 +124,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const n = await generePartage(fileURLToPath(new URL('../',import.meta.url)));
   console.log(n+' édition(s) Daat Yomi : aperçus de partage générés.');
 }
+
