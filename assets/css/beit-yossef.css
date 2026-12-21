@@ -110,6 +110,11 @@ details.by-tur .by-he { border-top: 1px dashed var(--border); border-bottom: non
 .by-table th { background: var(--navy); color: var(--gold-light); font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding: 10px 14px; text-align: start; font-weight: 600; }
 html[lang="he"] .by-table th { font-size: 14px; letter-spacing: 0; }
 .by-table td { padding: 14px; border-top: 1px solid var(--border); vertical-align: top; color: var(--text-mid); font-size: 17.5px; }
+/* Pages française et anglaise : l'hébreu à DROITE, l'explication à gauche. L'ordre du document ne change pas
+   (le Choul'han Aroukh d'abord) ; seul le sens du tableau est inversé, chaque cellule gardant le sien. */
+html:not([lang="he"]) .by-table { direction: rtl; }
+html:not([lang="he"]) .by-table th, html:not([lang="he"]) .by-table td:not(.by-td-he) { direction: ltr; text-align: left; }
+html:not([lang="he"]) .by-table th:first-child { text-align: right; }
 .by-table td.by-td-he { font-family: 'Frank Ruhl Libre', serif; direction: rtl; text-align: right; font-size: 19px; color: var(--navy); min-width: 200px; line-height: 1.8; }
 .by-psak { background: #FFFDF6; border: 2px solid var(--gold); padding: 6px 0 0; margin-top: 18px; }
 .by-psak .by-he { background: transparent; }
