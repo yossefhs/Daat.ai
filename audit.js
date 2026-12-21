@@ -52,9 +52,15 @@ function sslDaysLeft(host) {
 }
 
 const pick = (re, html) => (html.match(re) || [])[1]?.trim() || '';
-const meta = (html, attr, name) =>
-  pick(new RegExp(`<meta[^>]+${attr}=["']${name}["'][^>]*content=["']([^"']*)["']`, 'i'), html) ||
-  pick(new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]*${attr}=["']${name}["']`, 'i'), html);
+const meta = (html, attr, name) => {
+  for (const tag of html.match(/<meta\b[^>]*>/gi) || []) {
+    const a = tag.match(new RegExp(`\\b${attr}\\s*=\\s*(["'])(.*?)\\1`, 'i'));
+    if (!a || a[2].toLowerCase() !== name.toLowerCase()) continue;
+    const c = tag.match(/\bcontent\s*=\s*(["'])([\s\S]*?)\1/i);
+    return c ? c[2].trim() : '';
+  }
+  return '';
+};
 
 function checkPage(url, html) {
   const issues = [];
@@ -86,6 +92,79 @@ function checkPage(url, html) {
   if (/<script[^>]*>\s*\{\s*"@context"/i.test(html) === false && /application\/ld\+json/i.test(html) === false)
     add('faible', 'schema-org-absent');
   return issues;
+}
+
+
+// ───────────── SEO : extraction par page, puis contrôles à l'échelle du site ─────────────
+const FR_WORDS = /\b(les|des|du|une|est|dans|pour|avec|sur|niveau|talmudiques|étude|selon)\b/gi;
+const EN_WORDS = /\b(the|and|of|with|level|study|according|in-depth|which|from)\b/gi;
+function langOfUrl(u) { return /\/he(\/|$)|-he\.html$/.test(u) ? 'he' : /\/en(\/|$)|-en\.html$/.test(u) ? 'en' : 'fr'; }
+function extractMeta(url, finalUrl, html, headers) {
+  const head = (html.match(/<head[\s\S]*?<\/head>/i) || [html.slice(0, 20000)])[0];
+  const hreflang = {};
+  for (const m of head.matchAll(/<link[^>]+rel=["']alternate["'][^>]*>/gi)) {
+    const hl = pick(/hreflang=["']([^"']+)["']/i, m[0]); const href = pick(/href=["']([^"']+)["']/i, m[0]);
+    if (hl && href) hreflang[hl.toLowerCase()] = href;
+  }
+  const robots = (meta(head, 'name', 'robots') + ' ' + (headers?.get?.('x-robots-tag') || '')).toLowerCase();
+  let jsonldOk = true, jsonldCount = 0;
+  for (const m of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    jsonldCount++; try { JSON.parse(m[1]); } catch { jsonldOk = false; }
+  }
+  return {
+    url, finalUrl, lang: langOfUrl(url),
+    title: pick(/<title[^>]*>([\s\S]*?)<\/title>/i, head).replace(/\s+/g, ' '),
+    desc: meta(head, 'name', 'description'),
+    canonical: pick(/<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["']/i, head) ||
+               pick(/<link[^>]+href=["']([^"']+)["'][^>]*rel=["']canonical["']/i, head),
+    ogUrl: meta(head, 'property', 'og:url'), ogImage: meta(head, 'property', 'og:image'),
+    twDesc: meta(head, 'name', 'twitter:description'), ogDesc: meta(head, 'property', 'og:description'),
+    hreflang, noindex: /noindex/.test(robots), jsonldOk, jsonldCount,
+  };
+}
+function seoSite(metas, sitemapSet, host, add) {
+  const norm = (u) => { try { const x = new URL(u); return (x.origin + x.pathname).replace(/\/$/, ''); } catch { return u; } };
+  const byUrl = new Map(metas.map((m) => [norm(m.finalUrl || m.url), m]));
+  const dup = (field, code, min) => {
+    const g = new Map();
+    for (const m of metas) if (m[field]) (g.get(m[field]) || g.set(m[field], []).get(m[field])).push(m.url);
+    for (const [v, urls] of g) if (urls.length >= min)
+      add(code === 'twitter-description-generique' ? 'moyen' : 'moyen', code, urls[0], `${urls.length} pages identiques : « ${v.slice(0, 70)} »`);
+  };
+  for (const m of metas) {
+    const self = norm(m.finalUrl || m.url);
+    if (!m.canonical) continue;
+    const can = norm(new URL(m.canonical, m.url).href);
+    if (new URL(can).host !== host) add('eleve', 'canonical-autre-domaine', m.url, m.canonical);
+    else if (can !== self && !m.noindex) add('moyen', 'canonical-ailleurs', m.url, `→ ${m.canonical}`);
+    if (m.ogUrl && norm(m.ogUrl) !== can) add('faible', 'og-url-different-du-canonical', m.url, m.ogUrl);
+    if (m.noindex && sitemapSet.has(m.url)) add('eleve', 'noindex-dans-le-sitemap', m.url, 'page exclue de Google mais listée dans le sitemap');
+    if (!m.jsonldOk) add('eleve', 'json-ld-invalide', m.url, 'JSON-LD illisible par Google');
+    // hreflang : présent, complet, réciproque
+    const hl = m.hreflang, keys = Object.keys(hl);
+    if (keys.length) {
+      if (!hl['x-default']) add('faible', 'hreflang-sans-x-default', m.url);
+      const me = hl[m.lang];
+      if (!me || norm(me) !== self) add('moyen', 'hreflang-sans-autoreference', m.url, `hreflang ${m.lang} → ${me || 'absent'}`);
+      for (const [l, href] of Object.entries(hl)) {
+        if (l === 'x-default' || l === m.lang) continue;
+        const t = byUrl.get(norm(href));
+        if (!t) continue; // page cible non auditée (hors sitemap) : la vérif. de liens s'en charge
+        const back = t.hreflang[m.lang];
+        if (!back || norm(back) !== self) add('moyen', 'hreflang-non-reciproque', m.url, `${l} → ${href} ne renvoie pas vers cette page`);
+      }
+    }
+    // langue de l'entête (lu par Google et les aperçus de partage)
+    const headTxt = `${m.title} ${m.desc}`;
+    const fr = (headTxt.match(FR_WORDS) || []).length, en = (headTxt.match(EN_WORDS) || []).length;
+    if (m.lang === 'en' && fr >= 3 && fr > en) add('moyen', 'entete-en-en-francais', m.url, `title/description : ${fr} mots français`);
+    if (m.lang === 'fr' && en >= 3 && en > fr) add('moyen', 'entete-fr-en-anglais', m.url, `title/description : ${en} mots anglais`);
+    if (m.title && m.title.length < 15) add('moyen', 'title-trop-court', m.url, `${m.title.length} car.`);
+    if (m.desc && m.desc.length < 50) add('moyen', 'meta-description-trop-courte', m.url, `${m.desc.length} car.`);
+  }
+  dup('title', 'title-en-double', 2);
+  dup('desc', 'meta-description-en-double', 2);
+  dup('twDesc', 'twitter-description-generique', 5);
 }
 
 function extractLinks(html, base) {
@@ -127,6 +206,7 @@ async function auditSite(site) {
   if (!pages.length) pages = [site.url, ...extractLinks(home.body, site.url).filter((u) => new URL(u).host === host)];
   pages = [...new Set(pages)].slice(0, cfg.maxPagesPerSite || 300);
 
+  const metas = [];
   const allLinks = new Map(); // lien -> page où il apparaît
   let totalMs = 0;
   await pool(pages, cfg.concurrency || 8, async (p) => {
@@ -137,10 +217,30 @@ async function auditSite(site) {
     if (r.ms > (cfg.slowMs || 3000)) add('moyen', 'page-lente', p, `${r.ms} ms`);
     if (new URL(r.finalUrl).href !== new URL(p).href) add('faible', 'sitemap-redirige', p, `→ ${r.finalUrl}`);
     issues.push(...checkPage(p, r.body));
+    metas.push(extractMeta(p, r.finalUrl, r.body, r.headers));
     for (const l of extractLinks(r.body, p)) if (!allLinks.has(l)) allLinks.set(l, p);
     await sleep(cfg.delayMs ?? 50);
   });
   stats.avgMs = stats.pages ? Math.round(totalMs / stats.pages) : 0;
+  seoSite(metas, new Set(pages), host, add);
+  // og:image : chaque image unique doit répondre (échantillon de 40 par jour, en rotation)
+  const imgs = [...new Set(metas.map((m) => m.ogImage).filter(Boolean))].sort();
+  const iStart = imgs.length ? (dayIndex * 40) % imgs.length : 0;
+  await pool(imgs.slice(iStart, iStart + 40), 6, async (im) => {
+    const r = await get(im, 'HEAD');
+    if (r.status !== 200) add('moyen', 'og-image-cassee', metas.find((m) => m.ogImage === im)?.url, `${im} → HTTP ${r.status}`);
+  });
+  // Vitesse réelle (Google PageSpeed) : 2 pages par jour, si une clé est fournie
+  if (cfg.pagespeedKey) for (const u of [site.url, pages[(dayIndex * 7) % pages.length]]) {
+    const r = await get(`https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${encodeURIComponent(u)}&strategy=mobile&category=performance&category=seo&key=${cfg.pagespeedKey}`);
+    try {
+      const j = JSON.parse(r.body); const c = j.lighthouseResult.categories;
+      const perf = Math.round(c.performance.score * 100), seo = Math.round(c.seo.score * 100);
+      (stats.pagespeed ||= []).push({ url: u, perf, seo });
+      if (perf < 80) add('moyen', 'vitesse-mobile-faible', u, `score ${perf}/100`);
+      if (seo < 95) add('moyen', 'score-seo-lighthouse', u, `score ${seo}/100`);
+    } catch {}
+  }
 
   // Liens cassés : internes tous les jours, externes par rotation (une tranche par jour)
   const seen = new Set(pages);
@@ -150,8 +250,11 @@ async function auditSite(site) {
   const per = cfg.externalLinksPerDay || 300;
   const start = externalL.length ? (dayIndex * per) % externalL.length : 0;
   const extSlice = externalL.slice(start, start + per);
-  stats.links = { internes: internalL.length, externes: externalL.length, externesTestesAujourdhui: extSlice.length };
-  await pool([...internalL, ...extSlice], cfg.concurrency || 8, async (l) => {
+  const perI = cfg.internalLinksPerDay || 3000;
+  const iS = internalL.length > perI ? (dayIndex * perI) % internalL.length : 0;
+  const intSlice = internalL.length > perI ? [...internalL, ...internalL].slice(iS, iS + perI) : internalL;
+  stats.links = { internes: internalL.length, internesTestesAujourdhui: intSlice.length, externes: externalL.length, externesTestesAujourdhui: extSlice.length };
+  await pool([...intSlice, ...extSlice], cfg.concurrency || 8, async (l) => {
     let r = await get(l, 'HEAD');
     if (r.status === 405 || r.status === 403 || r.status === 0) r = await get(l);
     const internal = new URL(l).host === host;
@@ -171,6 +274,7 @@ async function auditSite(site) {
   return { site: site.name, url: site.url, sslDays: days, stats, issues };
 }
 
+const SEO_CODES = new Set(['title-manquant','title-trop-long','title-trop-court','title-en-double','meta-description-manquante','meta-description-trop-longue','meta-description-trop-courte','meta-description-en-double','og-title-manquant','og-image-manquante','og-image-cassee','og-url-different-du-canonical','twitter-description-generique','canonical-manquant','canonical-ailleurs','canonical-autre-domaine','hreflang-sans-x-default','hreflang-sans-autoreference','hreflang-non-reciproque','entete-en-en-francais','entete-fr-en-anglais','noindex-dans-le-sitemap','json-ld-invalide','schema-org-absent','robots-bloque-tout','robots-txt-absent','sitemap-absent','sitemap-redirige','h1-manquant','plusieurs-h1','lang-manquant','page-hebreu-sans-rtl','page-hebreu-lang-incorrect','images-sans-alt','vitesse-mobile-faible','score-seo-lighthouse']);
 const key = (i) => `${i.code}|${i.url}|${i.detail || ''}`;
 const ORDER = { critique: 0, eleve: 1, moyen: 2, faible: 3 };
 
@@ -194,6 +298,11 @@ const ORDER = { critique: 0, eleve: 1, moyen: 2, faible: 3 };
     nouveaux += fresh.length;
     md += `\n## ${r.site} — ${r.stats.pages} pages, ${r.stats.avgMs} ms moy., SSL ${r.sslDays ?? '?'} j\n`;
     md += `Problèmes : ${r.issues.length} (nouveaux : ${fresh.length}, résolus depuis hier : ${fixedCount})\n`;
+    const seoNow = r.issues.filter((i) => SEO_CODES.has(i.code));
+    const seoPrev = (prev?.results.find((x) => x.site === r.site)?.issues || []).filter((i) => SEO_CODES.has(i.code));
+    const bySev = (l) => ['critique','eleve','moyen','faible'].map((s) => l.filter((i) => i.sev === s).length).join(' / ');
+    md += `SEO : ${seoNow.length} points (critique/élevé/moyen/faible : ${bySev(seoNow)})${prev ? ` — hier ${seoPrev.length}` : ''}\n`;
+    if (r.stats.pagespeed) md += `PageSpeed mobile : ${r.stats.pagespeed.map((p) => `${p.url} perf ${p.perf} · seo ${p.seo}`).join(' ; ')}\n`;
     if (fresh.length) {
       md += `\n### Nouveaux\n`;
       for (const i of fresh.slice(0, 40)) md += `- [${i.sev}] ${i.code} — ${i.url}${i.detail ? ' — ' + i.detail : ''}\n`;

@@ -15,13 +15,67 @@ Il vit sur la branche `audit-en-ligne` du dépôt `yossefhs/Daat.ai`, avec `audi
 
 ## Ce que l'agent a le droit de corriger SEUL (et de mettre en ligne)
 
-Seulement du **technique**, jamais du contenu :
+Du **technique** et du **SEO**, jamais le texte d'étude :
 - redirections / réécritures dans `vercel.json` (liens cassés, URL qui ont bougé) ;
 - un lien interne qui pointe vers une page qui existe sous une autre adresse ;
-- balises techniques : `og:image`, `og:title`, `canonical`, `lang`, `dir="rtl"`, `alt` ;
-- sitemap, robots.txt ;
 - une erreur de build ou d'exécution visible dans les logs Vercel, si la cause est
-  évidente et la correction tient en quelques lignes.
+  évidente et la correction tient en quelques lignes ;
+- **tout le SEO de l'entête** (section suivante), sous le garde-fou `verifier-diff-seo.py`.
+
+## SEO — objectif : un SEO parfait sur les deux sites
+
+Yossef veut un SEO irréprochable. C'est donc un chantier **de chaque jour** : tant que la
+ligne « SEO : N points » du rapport n'est pas à 0, chaque passage en corrige une tranche,
+même quand rien de nouveau n'est apparu (exception à la règle de budget de l'étape 2).
+
+### Ordre de priorité (toujours traiter le plus haut niveau non vide)
+1. **Indexation** — `robots-bloque-tout`, `noindex-dans-le-sitemap`, `canonical-autre-domaine`,
+   `canonical-ailleurs`, pages du sitemap en erreur ou redirigées (`sitemap-redirige`),
+   `json-ld-invalide`. Une page que Google ne peut pas indexer ne vaut rien, le reste attend.
+2. **Langue et doublons** — `entete-en-en-francais`, `entete-fr-en-anglais`, `title-en-double`,
+   `meta-description-en-double`, `page-hebreu-sans-rtl`, `page-hebreu-lang-incorrect`.
+   Cas fréquent : la page `/en` porte le titre de la page française. Il faut le traduire.
+3. **Signaux techniques** — `hreflang-*` (les 3 langues + `x-default`, réciproques),
+   `canonical-manquant`, `og-url-different-du-canonical`, `og-title-manquant`,
+   `og-image-manquante` / `og-image-cassee`, `twitter-description-generique` (reprendre la
+   description propre de la page), `schema-org-absent`, `h1-manquant`, `lang-manquant`, `alt`.
+4. **Longueurs** — `title-trop-long` (> 70 car.), `meta-description-trop-longue` (> 170),
+   `-trop-court(e)`. Cible : title ≤ 60 caractères, description entre 120 et 155.
+
+### Règles de rédaction des titles et descriptions
+- Ne dire **que ce que la page dit déjà** (son `<h1>`, son titre, son introduction) :
+  aucune information nouvelle, aucun psak, aucune affirmation halakhique.
+- **Aucune citation** : pas de guillemets, pas d'hébreu recopié d'une source. Le nom
+  hébreu du siman ou du sujet, déjà présent dans la page, est permis.
+- Garder la convention de numérotation des simanim (chiffres arabes et guématria avec ״).
+- La langue est celle de la page : `X.html` français, `X-he.html` hébreu, `X-en.html` anglais.
+  Les trois variantes d'une même page se corrigent **ensemble**.
+- Mots-clés naturels de la recherche francophone (« Choulhan Aroukh », « Chabbat »,
+  « halakha », le sujet en clair), sans bourrage.
+
+### Corriger au niveau du MOTIF, pas page par page
+Les entêtes de daattorah viennent en grande partie de gabarits (`scripts/generate-siman.js`,
+`data/simanim/siman-XXX.json`, scripts de génération des niveaux) et ceux de ravabichid de
+la `metadata` Next.js (`app/**/layout.tsx`, `page.tsx`, `generateMetadata`). Mesurer d'abord
+l'étendue du défaut (règle du `CLAUDE.md` de Daat.ai), puis corriger **la source** qui
+produit le motif, ou écrire un script qui l'applique partout. Ne jamais éditer à la main un
+fichier généré (`sitemap.xml`, `PROGRESS.md`, `data/simanim-disponibles*.json`).
+
+### Garde-fou obligatoire avant toute publication SEO
+`python3 /home/claude/audit/verifier-diff-seo.py origin/main` dans le dépôt corrigé doit
+sortir **0** : il retire de chaque page modifiée les balises SEO de l'entête et exige que tout
+le reste soit identique, octet pour octet. S'il sort 1, ne pas publier.
+Puis, pour Daat.ai, sur les simanim touchés : `scripts/verifier-langues.py` et
+`scripts/verifier-citations.py --path …` (les entêtes sont lus par ces portes) ne doivent
+pas devenir plus rouges qu'avant la correction.
+
+### Volumes autorisés par passage (SEO seulement, garde-fou vert)
+- Corrections mécaniques d'un motif (hreflang, canonical, og, twitter, JSON-LD, sitemap,
+  gabarit de title) : jusqu'à **1 500 fichiers** d'un coup.
+- Titles et descriptions **réécrits** (niveaux 2 et 4 de la priorité, longueurs) : jusqu'à
+  **60 pages** par passage (20 pages × 3 langues), en commençant par les pages d'index des
+  simanim, puis les pages d'accueil des sections, puis les niveaux 1 à 4.
+- Ces volumes remplacent, pour le SEO seulement, la limite générale de 20 fichiers / 200 lignes.
 
 ## Ce que l'agent ne touche JAMAIS (il signale, Yossef ou le Rav décident)
 
@@ -31,13 +85,14 @@ Seulement du **technique**, jamais du contenu :
 - Le plan du Daat Yomi (`generate-limoud-plan.cjs` et ses sorties), les fichiers générés
   (`PROGRESS.md`, `data/simanim-disponibles*.json`, `data/corpus-shabbat.json`,
   `sitemap.xml` de daattorah, `chat-widget.min.js`).
-- Les titles et meta descriptions jugés « trop longs » : c'est du rédactionnel, à proposer.
+- Le corps des pages (tout ce qui est hors des balises SEO de l'entête), même pour le SEO.
 - Les paiements (HelloAsso, Stripe), l'authentification, l'admin, les variables d'environnement.
 - Les branches des autres sessions (`claude/*`, brouillons). Ne jamais les fusionner.
 
 ## Limites dures par passage
 
-- Au plus **une correction par site et par jour** (un commit, éventuellement plusieurs fichiers).
+- Au plus **une correction technique par site et par jour**, plus **une tranche SEO par site**
+  (voir « Volumes autorisés »).
 - Au plus **20 fichiers** modifiés et **200 lignes** de diff. Au-delà : ne pas publier,
   préparer la branche et le signaler.
 - Si la correction ne se vérifie pas proprement sur la préversion : ne pas publier.
@@ -80,6 +135,7 @@ Audit du 21/12 — daattorah.com ✅ · ravabichid.org ⚠️
 • Corrigé et en ligne : <ce qui a été fait, en une ligne, avec le lien du commit>
 • À regarder : <au plus 5 points, du plus grave au moins grave>
 • Contenu (siman du jour N) : <une ligne>
+• SEO : N points (hier M) — corrigé aujourd'hui : <motif, nombre de pages>
 • SSL : expire dans N jours (alerte si < 14)
 ```
 Puis enregistrer l'historique : commit de `reports/` sur la branche `audit-en-ligne`

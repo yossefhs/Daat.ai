@@ -21,6 +21,7 @@
       "endpoints": []
     }
   ],
-  "concurrency": 8,
-  "externalLinksPerDay": 300
+  "concurrency": 16,
+  "externalLinksPerDay": 300,
+  "internalLinksPerDay": 3000
 }
