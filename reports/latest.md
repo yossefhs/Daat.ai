@@ -1,50 +1,51 @@
-# Audit 2026-12-21
+# Audit 2026-12-22
 
-## daattorah.com — 8513 pages, 81 ms moy., SSL 26 j
-Problèmes : 8981 (nouveaux : 8981, résolus depuis hier : 0)
+## daattorah.com — 8513 pages, 88 ms moy., SSL 29 j
+Problèmes : 8981 (nouveaux : 73, résolus depuis hier : 73)
+SEO : 8980 points (critique/élevé/moyen/faible : 0 / 0 / 244 / 8736) — hier 8980
 
 ### Nouveaux
-- [moyen] page-hebreu-sans-rtl — https://daattorah.com/yd/143/he — page en hébreu sans dir="rtl"
-- [moyen] meta-description-manquante — https://daattorah.com/yd/96/synthese/he
-- [moyen] hreflang-sans-autoreference — https://daattorah.com/ — hreflang fr → https://daattorah.com/index.html
-- [moyen] meta-description-trop-courte — https://daattorah.com/oh/324/synthese/he — 48 car.
-- [moyen] meta-description-trop-courte — https://daattorah.com/oh/359/synthese/he — 49 car.
-- [moyen] meta-description-trop-courte — https://daattorah.com/oh/360/synthese/he — 48 car.
-- [moyen] title-en-double — https://daattorah.com/oh-quotidien/101/ — 2 pages identiques : « Siman 101 — כוונה בברכות ולשון התפילה | DAAT »
-- [moyen] title-en-double — https://daattorah.com/oh-quotidien/107/ — 2 pages identiques : « Siman 107 — המסופק אם התפלל ודין תפילת נדבה | DAAT »
-- [moyen] title-en-double — https://daattorah.com/oh-quotidien/108/ — 2 pages identiques : « Siman 108 — מי שלא התפלל ודין תשלומין | DAAT »
-- [moyen] title-en-double — https://daattorah.com/oh-quotidien/112/ — 2 pages identiques : « Siman 112 — שלא להפסיק בג׳ ראשונות ובג׳ אחרונות | DAAT »
-- [moyen] title-en-double — https://daattorah.com/oh-quotidien/124/ — 2 pages identiques : « Siman 124 — הנהגת שליח ציבור ודין עניית אמן | DAAT »
-- [moyen] title-en-double — https://daattorah.com/oh-quotidien/134/ — 2 pages identiques : « Siman 134 — סדר והוא רחום והגבהת התורה | DAAT »
-- [moyen] title-en-double — https://daattorah.com/oh-quotidien/143/ — 2 pages identiques : « Siman 143 — ספר תורה מוטעה ויתר דיני הספר | DAAT »
-- [moyen] title-en-double — https://daattorah.com/oh-quotidien/147/ — 2 pages identiques : « Siman 147 — דיני גלילת ספר תורה (guelila) | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/113/ — 4 pages identiques : « Siman 113 — La cuisson des non-Juifs (בישולי עכו״ם) | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/113/base/en — 4 pages identiques : « Siman 113 — Food Cooked by Non-Jews (בישולי עכו״ם) | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/114/ — 4 pages identiques : « Siman 114 — La bière des non-Juifs (שכר עכו״ם) | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/114/base/en — 3 pages identiques : « Siman 114 — Beer &amp; Beverages of Non-Jews (שכר עכו״ם) | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/114/base/he — 4 pages identiques : « סימן קי״ד — דין שכר ושאר משקין של עכו״ם | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/115/ — 4 pages identiques : « Siman 115 — Le lait des non-Juifs (חלב עכו״ם) | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/115/base/he — 4 pages identiques : « סימן קט״ו — דין חלב וגבינה של עכו״ם | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/115/halakha/en — 3 pages identiques : « Siman 115 — Milk, Cheese &amp; Butter of Non-Jews | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/116/he — 2 pages identiques : « סימן קט״ז — דברים האסורים משום סכנה | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/117/ — 3 pages identiques : « Siman 117 — Commerce d'un aliment interdit (סחורה) | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/117/base/en — 3 pages identiques : « Siman 117 — Trading in Forbidden Food (סחורה) | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/117/base/he — 4 pages identiques : « סימן קי״ז — שלא לעשות סחורה מדבר איסור | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/118/base/he — 4 pages identiques : « סימן קי״ח — חותמות בדבר הנשלח ביד עכו״ם | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/118/halakha — 2 pages identiques : « Siman 118 — Aliments confiés à un non-Juif (חותמות) | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/118/halakha/en — 3 pages identiques : « Siman 118 — Food Entrusted via a Non-Jew (חותמות) | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/119/base/he — 2 pages identiques : « סימן קי״ט · הַחָשׁוּד לִדְבַר אִסּוּר — נֶאֱמָנוּתוֹ בִּדְבָרִים הַנֶּ »
-- [moyen] title-en-double — https://daattorah.com/yd/119/he — 2 pages identiques : « סימן קי״ט — נאמנות החשוד בדברים הנאכלים | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/120/ — 2 pages identiques : « Siman 120 — Tevilat kelim — l'immersion des ustensiles achetés à un no »
-- [moyen] title-en-double — https://daattorah.com/yd/120/en — 2 pages identiques : « Siman 120 — Tevilat kelim — immersing vessels acquired from a non-Jew  »
-- [moyen] title-en-double — https://daattorah.com/yd/120/base/he — 2 pages identiques : « סימן ק״כ — דיני טבילת הכלים | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/120/he — 2 pages identiques : « סימן ק״כ — דִּינֵי טְבִילַת הַכֵּלִים | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/121/ — 3 pages identiques : « Siman 121 — La cachérisation des ustensiles achetés à un non-Juif | DA »
-- [moyen] title-en-double — https://daattorah.com/yd/121/base/he — 2 pages identiques : « סימן קכ״א — סדר הכשר כלים הנקנים מן העובד כוכבים | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/121/halakha/en — 3 pages identiques : « Siman 121 — Kashering vessels bought from a non-Jew | DAAT »
-- [moyen] title-en-double — https://daattorah.com/yd/122/ — 2 pages identiques : « Siman 122 — Notén taam lifgam — le goût qui gâte, dans les ustensiles  »
-- [moyen] title-en-double — https://daattorah.com/yd/122/he — 2 pages identiques : « סימן קכ״ב — דִּין נוֹתֵן טַעַם לִפְגָם בְּכֵלִים | DAAT »
-- … et 8941 autres (voir JSON)
+- [moyen] title-en-double — https://daattorah.com/oh-quotidien/134/en — 2 pages identiques : « Siman 134 — סדר והוא רחום והגבהת התורה | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/113/base — 4 pages identiques : « Siman 113 — La cuisson des non-Juifs (בישולי עכו״ם) | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/115/en — 3 pages identiques : « Siman 115 — Milk, Cheese &amp; Butter of Non-Jews | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/117/base — 3 pages identiques : « Siman 117 — Commerce d'un aliment interdit (סחורה) | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/118/ — 2 pages identiques : « Siman 118 — Aliments confiés à un non-Juif (חותמות) | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/118/en — 3 pages identiques : « Siman 118 — Food Entrusted via a Non-Jew (חותמות) | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/121/en — 3 pages identiques : « Siman 121 — Kashering vessels bought from a non-Jew | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/121/halakha/he — 2 pages identiques : « סימן קכ״א — סדר הכשר כלים הנקנים מן העובד כוכבים | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/125/halakha/he — 3 pages identiques : « סימן קכ״ה — דִּין יַיִן הַבָּא מִכֹּחַ עוֹבֵד כּוֹכָבִים וְכֹחַ כֹּחוֹ »
+- [moyen] title-en-double — https://daattorah.com/yd/125/halakha/en — 3 pages identiques : « Siman 125 — Wine moved by a non-Jew's force — koaḥ and koaḥ koḥo | DAA »
+- [moyen] title-en-double — https://daattorah.com/yd/126/en — 3 pages identiques : « Siman 126 — Mixture with yayin nesekh — and nitzok, the connecting str »
+- [moyen] title-en-double — https://daattorah.com/yd/127/en — 3 pages identiques : « Siman 127 — Is one believed to forbid another's wine? | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/129/halakha/he — 3 pages identiques : « סימן קכ״ט — דִּין הַמַּנִּיחַ יַיִן בְּיַד עוֹבֵד כּוֹכָבִים וְיִשְׂרָ »
+- [moyen] title-en-double — https://daattorah.com/yd/129/synthese/en — 2 pages identiques : « Siman 129 — Wine left in a non-Jew's hands, and the Jew who comes and  »
+- [moyen] title-en-double — https://daattorah.com/yd/130/halakha/he — 3 pages identiques : « סימן ק״ל — דִּינֵי חֲתִימַת הַיַּיִן | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/184/halakha/en — 3 pages identiques : « Siman 184 — Separating Before the Period (Vesatot) | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/187/he — 4 pages identiques : « סימן קפ״ז — דין רואה מחמת תשמיש | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/191/base/en — 4 pages identiques : « Siman 191 — Blood Found While Urinating | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/192/base/en — 4 pages identiques : « Siman 192 — The Bride Before the Chuppah (Kallah) | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/193/en — 3 pages identiques : « Siman 193 — The Blood of the First Union (Dam Betulim) | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/193/base/he — 4 pages identiques : « סימן קצ״ג — דין דם בתולים ובעילת מצוה | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/196/ — 4 pages identiques : « Siman 196 — Hefsek tahara et sept jours propres | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/196/en — 3 pages identiques : « Siman 196 — Hefsek Tahara and the Seven Clean Days | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/196/he — 2 pages identiques : « סימן קצ״ו — הפסק טהרה וז' נקיים | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/197/en — 4 pages identiques : « Siman 197 — The Time of the Tevilah | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/198/base — 4 pages identiques : « Siman 198 — L'immersion et la ḥatsitsa (טבילה וחציצה) | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/198/base/he — 4 pages identiques : « סימן קצ״ח — דיני טבילה וחציצה | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/200/base — 4 pages identiques : « Siman 200 — La bénédiction de l'immersion (ברכת הטבילה) | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/206/ — 2 pages identiques : « Siman 206 — La parole commencée qui lie (דיני ידות הנדרים) | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/207/base — 2 pages identiques : « Siman 207 — Les mots déformés qui lient : כינויי נדרים | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/208/base/he — 2 pages identiques : « סימן ר״ח — דיני סתם נדרים והנודר בחרם | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/212/base/en — 5 pages identiques : « Siman 212 — Vowing “by the Torah” (דין הנודר בתורה) | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/212/base/he — 5 pages identiques : « סימן רי״ב — דין הנודר בתורה | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/213/base/en — 5 pages identiques : « Siman 213 — What a vow does not take hold of (דבר שאין בו ממש) | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/213/base/he — 5 pages identiques : « סימן רי״ג — שאין הנדרים חלים על דבר שאין בו ממש | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/214/base/en — 5 pages identiques : « Siman 214 — The custom that becomes a prohibition (לעבור על מנהג צריך  »
+- [moyen] title-en-double — https://daattorah.com/yd/214/base/he — 5 pages identiques : « סימן רי״ד — לעבור על מנהג צריך התרה | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/215/base/en — 5 pages identiques : « Siman 215 — A Vow Takes Effect on a Matter of Mitzva | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/218/base/en — 4 pages identiques : « Siman 218 — How the Intention of the One Who Vows Is Followed | DAAT »
+- [moyen] title-en-double — https://daattorah.com/yd/222/base/en — 4 pages identiques : « Siman 222 — Providing for One’s Daughter When the Son-in-Law Is מודר ה »
+- … et 33 autres (voir JSON)
 
 ### Tous les problèmes (groupés)
 - [moyen] page-hebreu-sans-rtl ×1 — ex. https://daattorah.com/yd/143/he
@@ -52,67 +53,31 @@ Problèmes : 8981 (nouveaux : 8981, résolus depuis hier : 0)
 - [moyen] hreflang-sans-autoreference ×1 — ex. https://daattorah.com/
 - [moyen] meta-description-trop-courte ×3 — ex. https://daattorah.com/oh/324/synthese/he, https://daattorah.com/oh/359/synthese/he, https://daattorah.com/oh/360/synthese/he
 - [moyen] title-en-double ×177 — ex. https://daattorah.com/oh-quotidien/101/, https://daattorah.com/oh-quotidien/107/, https://daattorah.com/oh-quotidien/108/
-- [moyen] meta-description-en-double ×3 — ex. https://daattorah.com/yd/169/, https://daattorah.com/yd/169/en, https://daattorah.com/yd/169/halakha/he
-- [moyen] twitter-description-generique ×58 — ex. https://daattorah.com/oh-quotidien/1/synthese, https://daattorah.com/oh-quotidien/1/synthese/he, https://daattorah.com/oh-quotidien/1/synthese/en
-- [moyen] lien-externe-casse ×1 — ex. https://daattorah.com/yd/172/base
-- [faible] schema-org-absent ×27 — ex. https://daattorah.com/aujourdhui/en, https://daattorah.com/aujourdhui, https://daattorah.com/aujourdhui/he
+- [moyen] meta-description-en-double ×3 — ex. https://daattorah.com/yd/169/, https://daattorah.com/yd/169/base/en, https://daattorah.com/yd/169/base/he
+- [moyen] twitter-description-generique ×58 — ex. https://daattorah.com/oh-quotidien/1/synthese, https://daattorah.com/oh-quotidien/1/synthese/en, https://daattorah.com/oh-quotidien/1/synthese/he
+- [moyen] lien-externe-casse ×1 — ex. https://daattorah.com/yd/227/base/en
+- [faible] title-trop-long ×2124 — ex. https://daattorah.com/blog/association-juif-non-juif-shabbat-en.html, https://daattorah.com/blog/allumer-feu-avant-shabbat-en.html, https://daattorah.com/blog/association-juif-non-juif-shabbat.html
+- [faible] schema-org-absent ×27 — ex. https://daattorah.com/aujourdhui/he, https://daattorah.com/aujourdhui/en, https://daattorah.com/aujourdhui
 - [faible] meta-description-trop-longue ×6477 — ex. https://daattorah.com/aujourdhui, https://daattorah.com/blog/hatmana-envelopper-plats-chauds-shabbat.html, https://daattorah.com/blog/hatmana-envelopper-plats-chauds-shabbat-en.html
-- [faible] title-trop-long ×2124 — ex. https://daattorah.com/blog/association-juif-non-juif-shabbat.html, https://daattorah.com/blog/association-juif-non-juif-shabbat-en.html, https://daattorah.com/blog/allumer-feu-avant-shabbat-en.html
-- [faible] og-image-manquante ×72 — ex. https://daattorah.com/oh/302/synthese/he, https://daattorah.com/oh/313/daat-harav/he, https://daattorah.com/oh/313/daat-harav/en
+- [faible] og-image-manquante ×72 — ex. https://daattorah.com/oh/302/synthese/he, https://daattorah.com/oh/313/daat-harav/en, https://daattorah.com/oh/313/daat-harav/he
 - [faible] og-title-manquant ×31 — ex. https://daattorah.com/oh/356/daat-harav/en, https://daattorah.com/oh/356/daat-harav/he, https://daattorah.com/oh/356/synthese/en
-- [faible] h1-manquant ×3 — ex. https://daattorah.com/yd/124/halakha, https://daattorah.com/yd/124/halakha/he, https://daattorah.com/yd/124/halakha/en
-- [faible] hreflang-sans-x-default ×2 — ex. https://daattorah.com/blog/index-en.html, https://daattorah.com/blog/index-he.html
+- [faible] h1-manquant ×3 — ex. https://daattorah.com/yd/124/halakha, https://daattorah.com/yd/124/halakha/en, https://daattorah.com/yd/124/halakha/he
+- [faible] hreflang-sans-x-default ×2 — ex. https://daattorah.com/blog/index-he.html, https://daattorah.com/blog/index-en.html
 
-## ravabichid.org — 700 pages, 231 ms moy., SSL 26 j
-Problèmes : 516 (nouveaux : 516, résolus depuis hier : 0)
+## ravabichid.org — 700 pages, 654 ms moy., SSL 29 j
+Problèmes : 517 (nouveaux : 3, résolus depuis hier : 2)
+SEO : 515 points (critique/élevé/moyen/faible : 0 / 0 / 2 / 513) — hier 515
 
 ### Nouveaux
-- [moyen] meta-description-en-double — https://www.ravabichid.org/chiour/IIYvCed5rjg — 34 pages identiques : « שיעור בעברית מפי הרב מיכאל אבישיד שליט״א, בגישה חופשית. »
-- [moyen] twitter-description-generique — https://www.ravabichid.org/ — 290 pages identiques : « Un groupe privé Hommes &amp; Femmes pour poser vos questions de Halakh »
-- [moyen] lien-externe-casse — https://www.ravabichid.org/etudier/hassidout/48 — https://www.sefaria.org/Torah_Or%2C_Bereshit?lang=he → HTTP 404 
-- [faible] title-trop-long — https://www.ravabichid.org/ — 73 car.
-- [faible] meta-description-trop-longue — https://www.ravabichid.org/ — 180 car.
-- [faible] og-image-manquante — https://www.ravabichid.org/mentions-legales
-- [faible] meta-description-trop-longue — https://www.ravabichid.org/le-service — 225 car.
-- [faible] meta-description-trop-longue — https://www.ravabichid.org/le-rav — 213 car.
-- [faible] meta-description-trop-longue — https://www.ravabichid.org/etudier/issour-veheter — 218 car.
-- [faible] title-trop-long — https://www.ravabichid.org/etudier/matin — 80 car.
-- [faible] title-trop-long — https://www.ravabichid.org/halakha/theme/divers — 111 car.
-- [faible] title-trop-long — https://www.ravabichid.org/halakha/theme/cacheroute — 93 car.
-- [faible] title-trop-long — https://www.ravabichid.org/halakha/theme/fetes-et-calendrier — 112 car.
-- [faible] title-trop-long — https://www.ravabichid.org/halakha/theme/chabbat — 84 car.
-- [faible] meta-description-trop-longue — https://www.ravabichid.org/etudier/chabbat — 183 car.
-- [faible] title-trop-long — https://www.ravabichid.org/halakha/theme/argent-et-tsedaka — 87 car.
-- [faible] title-trop-long — https://www.ravabichid.org/halakha/theme/priere — 88 car.
-- [faible] title-trop-long — https://www.ravabichid.org/halakha/theme/berakhot — 77 car.
-- [faible] meta-description-trop-longue — https://www.ravabichid.org/etudier/avelout — 173 car.
-- [faible] title-trop-long — https://www.ravabichid.org/halakha/theme/synagogue-et-torah — 87 car.
-- [faible] title-trop-long — https://www.ravabichid.org/halakha/theme/purete-familiale — 77 car.
-- [faible] title-trop-long — https://www.ravabichid.org/halakha/theme/tefilines-et-tsitsit — 89 car.
-- [faible] title-trop-long — https://www.ravabichid.org/halakha/theme/vie-de-famille — 83 car.
-- [faible] title-trop-long — https://www.ravabichid.org/halakha/theme/deuil-et-consolation — 80 car.
-- [faible] title-trop-long — https://www.ravabichid.org/halakha/theme/statut-personnel — 85 car.
-- [faible] title-trop-long — https://www.ravabichid.org/halakha/theme/techouva-et-morale — 87 car.
-- [faible] title-trop-long — https://www.ravabichid.org/etudier/fetes/580 — 132 car.
-- [faible] meta-description-trop-longue — https://www.ravabichid.org/etudier/fetes/580 — 275 car.
-- [faible] title-trop-long — https://www.ravabichid.org/etudier/fetes/535 — 203 car.
-- [faible] meta-description-trop-longue — https://www.ravabichid.org/etudier/fetes/535 — 303 car.
-- [faible] title-trop-long — https://www.ravabichid.org/etudier/hanouka/549 — 195 car.
-- [faible] meta-description-trop-longue — https://www.ravabichid.org/etudier/hanouka/549 — 301 car.
-- [faible] meta-description-trop-longue — https://www.ravabichid.org/etudier/tarifs — 198 car.
-- [faible] og-image-manquante — https://www.ravabichid.org/etudier/tarifs
-- [faible] meta-description-trop-longue — https://www.ravabichid.org/etudier/divers/486 — 171 car.
-- [faible] title-trop-long — https://www.ravabichid.org/etudier/fetes/533 — 195 car.
-- [faible] meta-description-trop-longue — https://www.ravabichid.org/etudier/fetes/533 — 303 car.
-- [faible] title-trop-long — https://www.ravabichid.org/etudier/fetes/477 — 74 car.
-- [faible] title-trop-long — https://www.ravabichid.org/etudier/fetes/563 — 235 car.
-- [faible] meta-description-trop-longue — https://www.ravabichid.org/etudier/fetes/563 — 305 car.
-- … et 476 autres (voir JSON)
+- [moyen] page-lente — https://www.ravabichid.org/halakha/theme/cacheroute — 3355 ms
+- [moyen] meta-description-en-double — https://www.ravabichid.org/chiour/IIYvCed5rjg — 36 pages identiques : « שיעור בעברית מפי הרב מיכאל אבישיד שליט״א, בגישה חופשית. »
+- [moyen] twitter-description-generique — https://www.ravabichid.org/ — 292 pages identiques : « Un groupe privé Hommes &amp; Femmes pour poser vos questions de Halakh »
 
 ### Tous les problèmes (groupés)
+- [moyen] page-lente ×1 — ex. https://www.ravabichid.org/halakha/theme/cacheroute
 - [moyen] meta-description-en-double ×1 — ex. https://www.ravabichid.org/chiour/IIYvCed5rjg
 - [moyen] twitter-description-generique ×1 — ex. https://www.ravabichid.org/
 - [moyen] lien-externe-casse ×1 — ex. https://www.ravabichid.org/etudier/hassidout/48
-- [faible] title-trop-long ×342 — ex. https://www.ravabichid.org/, https://www.ravabichid.org/etudier/matin, https://www.ravabichid.org/halakha/theme/divers
+- [faible] title-trop-long ×342 — ex. https://www.ravabichid.org/, https://www.ravabichid.org/etudier/matin, https://www.ravabichid.org/halakha/theme/chabbat
 - [faible] meta-description-trop-longue ×169 — ex. https://www.ravabichid.org/, https://www.ravabichid.org/le-service, https://www.ravabichid.org/le-rav
 - [faible] og-image-manquante ×2 — ex. https://www.ravabichid.org/mentions-legales, https://www.ravabichid.org/etudier/tarifs
