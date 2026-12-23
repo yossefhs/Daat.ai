@@ -826,6 +826,8 @@ const SHABBAT_PENALTY = parseFloat(process.env.CORPUS_SHABBAT_PENALTY || '0.35')
 // répondent (« eruv » et « tehoum » n'étaient pas des marqueurs ; « tefila » est une
 // famille du quotidien). D'où les graphies ajoutées à SHABBAT_MARKERS et תחום à
 // SHABBAT_MARKERS_HE, dans le même changement.
+// Roch 'Hodech (section « rosh-chodesh », 417-428, servie elle aussi sous /oh/) n'est PAS du domaine
+// Chabbat : la borne reste à 416 (décidé le 10 décembre 2026).
 const SHABBAT_DOMAIN_MIN = 242;
 const SHABBAT_DOMAIN_MAX = 416;
 

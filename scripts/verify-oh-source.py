@@ -204,8 +204,9 @@ ED_REF = "Vocalized Edition - Kehot Publication Society"
 # porte lit en plus tout siman-N du disque au-delà de cette borne (le TROU qui l'en sépare sort en FICHIER ABSENT,
 # en code 1), et refuse, en code 1, tout répertoire siman-* placé hors des sections connues (PAGE HORS PORTE).
 # Relevé à 416 le 3 décembre 2026 (lot 408-411) : 408 a un séif, 409-416 sont des pages-pont, portées à
-# LACUNES_MESUREES le même jour après une nouvelle mesure ; 417 et au-delà, à mesurer avant de relever encore.
-SECTIONS_CONNUES = (("orah-haim", range(1, 242)), ("shabbat", range(242, 417)))
+# LACUNES_MESUREES le même jour après une nouvelle mesure. Relevé à 428 le 10 décembre 2026 : 417-428 (Roch
+# 'Hodech) vides aux deux API de Sefaria, portés à LACUNES_MESUREES ; 429 et au-delà, à mesurer avant de relever.
+SECTIONS_CONNUES = (("orah-haim", range(1, 242)), ("shabbat", range(242, 429)))
 PUBLIES = {"orah-haim": 241, "shabbat": 365}
 
 
