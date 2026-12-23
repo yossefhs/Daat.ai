@@ -1,4 +1,4 @@
-# Progression — Hilkhot Shabbat et suivants (242-420) (niveaux 1-4)
+# Progression — Hilkhot Shabbat et suivants (242-424) (niveaux 1-4)
 
 Généré par `scripts/audit-simanim.py --write-progress`. Ne pas éditer à la main.
 
@@ -185,3 +185,7 @@ Généré par `scripts/audit-simanim.py --write-progress`. Ne pas éditer à la 
 | 418 | ✅ | ✅ | ✅ | 🌉 |
 | 419 | ✅ | ✅ | ✅ | 🌉 |
 | 420 | ✅ | ✅ | ✅ | 🌉 |
+| 421 | ✅ | ✅ | ✅ | 🌉 |
+| 422 | ✅ | ✅ | ✅ | 🌉 |
+| 423 | ✅ | ✅ | ✅ | 🌉 |
+| 424 | ✅ | ✅ | ✅ | 🌉 |

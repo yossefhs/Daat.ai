@@ -4,8 +4,8 @@
     "description": "Index auto-généré des simanim disponibles sur disque (sections shabbat, eruvin, techumin, eruvei-techumin, rosh-chodesh, oh-quotidien, yoreh-deah, nida). Régénéré au build par scripts/generate-simanim-index.js — les titres existants (title/titleHe/titleEn) sont fusionnés, jamais perdus.",
     "lastUpdated": "2026-12-23",
     "counts": {
-      "total": 568,
-      "complet": 568,
+      "total": 572,
+      "complet": 572,
       "daatHarav": 0,
       "partiel": 0
     },
@@ -36,8 +36,8 @@
       },
       "rosh-chodesh": {
         "counts": {
-          "total": 4,
-          "complet": 4
+          "total": 8,
+          "complet": 8
         }
       },
       "oh-quotidien": {
@@ -2924,6 +2924,70 @@
       },
       "status": "complet",
       "path": "sources/shabbat/siman-420/index.html"
+    },
+    {
+      "num": 421,
+      "numHe": "תכ״א",
+      "title": "La lecture de « Ouvrachei 'Hodcheikhem » dans les Pessoukei deZimra",
+      "titleHe": "קריאת ובראשי חדשיכם בפסוקי דזמרה",
+      "titleEn": "Reading “Uvrashei Chodsheichem” in Pesukei DeZimra",
+      "section": "rosh-chodesh",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-421/index.html"
+    },
+    {
+      "num": 422,
+      "numHe": "תכ״ב",
+      "title": "L'ordre de la prière et du Hallel à Roch 'Hodech",
+      "titleHe": "סדר התפלה וההלל בראש חודש",
+      "titleEn": "The order of prayer and of Hallel on Rosh Chodesh",
+      "section": "rosh-chodesh",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-422/index.html"
+    },
+    {
+      "num": 423,
+      "numHe": "תכ״ג",
+      "title": "L'ordre de la lecture de la Torah à Roch 'Hodech",
+      "titleHe": "סדר קריאת התורה בר״ח",
+      "titleEn": "The order of the Torah reading on Rosh Chodesh",
+      "section": "rosh-chodesh",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-423/index.html"
+    },
+    {
+      "num": 424,
+      "numHe": "תכ״ד",
+      "title": "Ya'alé veyavo dans le birkat hamazon",
+      "titleHe": "הזכרת יעלה ויבא בברכת המזון",
+      "titleEn": "Ya'aleh veYavo in Birkas HaMazon",
+      "section": "rosh-chodesh",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-424/index.html"
     },
     {
       "num": 1,
