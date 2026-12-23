@@ -12,7 +12,7 @@ pourquoi.
 
 Charpente : le niveau 4 publié du siman 407 (CSS figé de 365, empreintes admises par verify-oh-source.py ; en-tête,
 fil d'Ariane, navigation et pied au format des pages /oh/ ; le lien « suivant » reste en nav-spacer, posé à la
-publication par liens-suivant.py). Le sujet est lu dans le <title> de l'index du siman, dans chaque langue : les
+publication par liens-suivant.py — celui que le modèle porte depuis la publication de 408 y est remis en nav-spacer). Le sujet est lu dans le <title> de l'index du siman, dans chaque langue : les
 niveaux 1-3 et l'index doivent donc exister avant la page-pont.
 
 Garde : le siman doit être une lacune MESURÉE — dans LACUNES_MESUREES de verifier-alignement.py — sans quoi rien
@@ -196,8 +196,13 @@ def page(racine, N, suf, date, cle):
     # navigation : précédent N-1, niveaux de N, « suivant » laissé en nav-spacer
     nav = nav.replace(f'/oh/{MODELE_N - 1}/', f'/oh/{N - 1}/').replace(f'/oh/{MODELE_N}/', f'/oh/{N}/')
     nav = nav.replace(f'Siman {MODELE_N - 1}', f'Siman {N - 1}').replace(f'{num_he(MODELE_N - 1)} · {MODELE_N - 1}', f'{num_he(N - 1)} · {N - 1}')
+    # Le modèle publié porte un lien « suivant » vers MODELE_N + 1 depuis la publication de ce siman (liens-suivant.py) :
+    # on le rend à l'état d'avant, un nav-spacer — exactement un remplacement, sinon arrêt.
     if '<span class="nav-spacer"></span>' not in nav:
-        raise SystemExit('nav-spacer absent du modèle')
+        nav, k = re.subn(r'<a href="/oh/' + str(MODELE_N + 1) + r'/[^"]*" class="nav-next">[^<]*</a>(\s*</nav>)',
+                         lambda m: '<span class="nav-spacer"></span>' + m.group(1), nav)
+        if k != 1:
+            raise SystemExit('ni nav-spacer ni lien « suivant » unique dans le modèle')
     html = tete + '<main>\n' + t['main'] + '\n' + nav + queue
     for reste in (str(MODELE_N), MODELE_HE, SECTION_MODELE[suf]):
         if reste in html.replace(f'"{date}"', ''):

@@ -151,10 +151,14 @@ consommateurs. Libellés, à employer partout à l'identique : FR « Hilkhot Ér
 | 409 | 13 | **0** | 74 | 8 | — |
 | 410 | 3 | **0** | 9 | 2 | — |
 | 411 | 1 | **0** | 4 | 1 | — |
-| 412-416 | 1 · 1 · 2 · 4 · 5 | **0** | à mesurer | à mesurer | — |
+| 412 | 1 | **0** | 3 | 0 | — |
+| 413 | 1 | **0** | 10 | 7 | — |
+| 414 | 2 | **0** | 8 | 5 | — |
+| 415 | 4 | **0** | 17 | 3 | — |
+| 416 | 5 | **0** | 31 | 4 | — |
 
 Mishna Beroura : première entrée « (א) » sur 408-411,
-aucune פתיחה non numérotée (mesuré) ; re-mesurer 412-416.
+aucune פתיחה non numérotée (mesuré) ; de même sur 412-416 (mesuré le 9 décembre 2026 : première entrée « (א) » partout ; Biour Halakha absent au 412).
 
 **408 — niveau 4 sur UN séif.** Le chapeau du Rav dit lui-même « וּבוֹ סְעִיף אֶחָד » : le siman du Rav a un séif,
 le Mehaber en a quatre. Le niveau 4 se construit comme 366-407 (CSS figé, un bloc `seif-details`), et la section 2
