@@ -749,7 +749,7 @@ garde son compte de 15 fichiers par siman) :
 - **`/beit-yossef`** — « le mahalakh du Mehaber » : comment le Beit Yossef conduit du Tour à la décision du
   Choul'han Aroukh. `beit-yossef/index{,-he,-en}.html` est l'introduction (Roch → Tour → Beit Yossef →
   Choul'han Aroukh → Rama) et le catalogue ; `beit-yossef/siman-N{,-he,-en}.html` est l'étude d'un siman
-  (`/beit-yossef/242`). Simanim : 242, 243, 244, 253 (un extrait reprend le geresh d'abréviation et le crochet fermant qui suivent son dernier mot ; `psak` et `table` acceptent plusieurs séifim : `psak` en liste, `seif` sur chaque ligne de `table` ; un séif long se donne en plusieurs blocs `psak`, et les gloses du Rama y gardent le `<small>` de Sefaria, pour ne pas se confondre avec le Mehaber). **Ce qui s'écrit à la main** vit dans `data/beit-yossef/`
+  (`/beit-yossef/242`). Simanim : 242 à 250, et 253 (un extrait reprend le geresh d'abréviation et le crochet fermant qui suivent son dernier mot, et la parenthèse ou le crochet ouvrant qui précède son premier mot quand l'extrait le referme — « (אם) העכו״ם », 247:4 ; `psak` et `table` acceptent plusieurs séifim : `psak` en liste, `seif` sur chaque ligne de `table` ; un séif long se donne en plusieurs blocs `psak`, et les gloses du Rama y gardent le `<small>` de Sefaria, pour ne pas se confondre avec le Mehaber). **Ce qui s'écrit à la main** vit dans `data/beit-yossef/`
   (`introduction.json`, `siman-N.json` : traductions, explications, étapes). **L'hébreu source ne s'y écrit
   jamais** : `scripts/gen-beit-yossef.py` le tire de Sefaria à la génération, et une citation dans la prose
   s'écrit `[[BY 5|premiers mots|derniers mots]]` (aussi `TUR`, `SA`) — le générateur rend la sous-chaîne

@@ -136,6 +136,10 @@ class Sources:
         for o, c in (('[', ']'), ('(', ')')):
             if e < len(src) and src[e] == c and src[a:e].count(o) > src[a:e].count(c):
                 e += 1
+        # et, de même, la parenthèse ou le crochet qui précède le premier mot et que l'extrait referme (« (אם) העכו״ם »)
+        for o, c in (('[', ']'), ('(', ')')):
+            if a > 0 and src[a - 1] == o and src[a:e].count(c) > src[a:e].count(o):
+                a -= 1
         s = src[a:e]
         if gloses:
             dans = src[:a].count('<small>') > src[:a].count('</small>')
