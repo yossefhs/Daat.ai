@@ -741,6 +741,44 @@ Study-level pages are **artisanal**: `generate-siman.js` only builds the repetit
 
 `PROGRESS.md` is the generated manifest of per-siman/per-level state (✅ written · 🔴 boilerplate · ❌ absent · 🌉 bridge). Other top-level HTML (homepage `index.html`, `chat.html`, `soutenir.html`, `about/faq/communaute`, `blog/`) follows the same trilingual triple.
 
+## Le parcours Beit Yossef (`/beit-yossef`) et les maîtres (`/maitres`) — décembre 2026
+
+Deux ensembles **générés**, hors de `sources/` (aucune porte de siman ne les lit, et `audit-simanim.py`
+garde son compte de 15 fichiers par siman) :
+
+- **`/beit-yossef`** — « le mahalakh du Mehaber » : comment le Beit Yossef conduit du Tour à la décision du
+  Choul'han Aroukh. `beit-yossef/index{,-he,-en}.html` est l'introduction (Roch → Tour → Beit Yossef →
+  Choul'han Aroukh → Rama) et le catalogue ; `beit-yossef/siman-N{,-he,-en}.html` est l'étude d'un siman
+  (`/beit-yossef/242`). Simanim : 242, 243, 244, 253 (un extrait reprend le geresh d'abréviation et le crochet fermant qui suivent son dernier mot ; `psak` et `table` acceptent plusieurs séifim : `psak` en liste, `seif` sur chaque ligne de `table` ; un séif long se donne en plusieurs blocs `psak`, et les gloses du Rama y gardent le `<small>` de Sefaria, pour ne pas se confondre avec le Mehaber). **Ce qui s'écrit à la main** vit dans `data/beit-yossef/`
+  (`introduction.json`, `siman-N.json` : traductions, explications, étapes). **L'hébreu source ne s'y écrit
+  jamais** : `scripts/gen-beit-yossef.py` le tire de Sefaria à la génération, et une citation dans la prose
+  s'écrit `[[BY 5|premiers mots|derniers mots]]` (aussi `TUR`, `SA`) — le générateur rend la sous-chaîne
+  réelle ou s'arrête. Ordre d'une page, à garder : la question · le mahalakh en étapes · le Tour · le Beit
+  Yossef passage par passage (un passage = un segment de Sefaria, tous, dans l'ordre) · du Beit Yossef au
+  Choul'han Aroukh, proposition par proposition.
+- **`/maitres`** — notices biographiques des Richonim, A'haronim et décisionnaires. Source unique :
+  `data/maitres.json` (notices trilingues + les graphies sous lesquelles chaque maître est nommé sur le site).
+  `scripts/gen-maitres.py` produit `maitres/index{,-he,-en}.html` et `assets/data/maitres-{fr,he,en}.json`.
+  `assets/js/maitres.js`, chargé par `daat-copy.js` (donc présent sur toutes les pages sans en modifier
+  aucune), transforme en lien la première mention d'un maître dans chaque section. **Il ne touche jamais le
+  texte source** (`.sa-he`, `.he-q`, `.text-source`, `blockquote`, tout texte vocalisé), ni les titres, ni
+  les liens existants ; la liste est dans son entête. Ajouter un maître ou une graphie = éditer
+  `data/maitres.json` puis relancer le générateur.
+
+```bash
+python3 scripts/gen-beit-yossef.py [N]        # régénère l'introduction et le(s) siman(im)
+python3 scripts/verify-beit-yossef.py [N]     # PORTE : re-télécharge BY, Tour et SA ; blocs source identiques à
+                                              # Sefaria, passages tous présents et dans l'ordre, extraits = sous-chaînes
+                                              # continues, parité des trois langues. Code 3 si la source n'est pas lue.
+python3 scripts/gen-maitres.py [--verifier]   # régénère /maitres et les données du lieur ; contrôles bloquants
+```
+
+Ces pages ne passent par aucune des portes de siman : les lancer à la main avec `--path beit-yossef` ou
+`--path maitres` (`verifier-balises`, `-classes`, `-langues`, `-liens`, `-liens-langue`, `-url-langue`). La porte de
+source ne juge pas la justesse des traductions ni des explications : c'est la relecture du Rav. Après toute
+modification de `maitres.js`, relancer `verify-oh-source.py N --rendu` sur un siman : le lieur s'exécute sur les
+pages de niveau 4, et la porte doit rester verte.
+
 ## URL scheme (vercel.json)
 
 Public URLs are short and canonical; the physical paths are rewritten:

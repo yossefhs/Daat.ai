@@ -438,3 +438,20 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
   else demarrer();
 })();
+
+/* ===================================================================
+   Les maîtres — liens biographiques. Charge assets/js/maitres.js, qui
+   transforme en lien la mention d'un posek ou d'un Richon dans la prose
+   d'étude (jamais dans le texte source). Logé ici parce que ce script
+   est déjà sur toutes les pages : aucune page n'a à être modifiée.
+   =================================================================== */
+(function () {
+  try {
+    if (window.__daatMaitres || document.querySelector('script[data-maitres]')) return;
+    var s = document.createElement('script');
+    s.src = '/assets/js/maitres.js';
+    s.defer = true;
+    s.setAttribute('data-maitres', '1');
+    document.head.appendChild(s);
+  } catch (e) { /* sans ce script, la page reste telle quelle */ }
+})();

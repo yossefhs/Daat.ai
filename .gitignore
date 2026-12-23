@@ -50,3 +50,7 @@ scripts/.cache-sefaria-alignement/
 
 # cache local du garde-fou d'etiquettes (rejouable, non versionne)
 .cache-etiquettes*.json
+
+# Aperçus Daat Yomi dérivés du manifeste, générés au build.
+limoud/editions/20??-??-??.html
+limoud/editions/og-*.jpg

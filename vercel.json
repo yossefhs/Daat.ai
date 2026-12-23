@@ -3,6 +3,15 @@
   "outputDirectory": ".",
   "headers": [
     {
+      "source": "/limoud/jour-(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
       "source": "/api/((?!admin/).*)",
       "headers": [
         {
@@ -176,6 +185,54 @@
     {
       "source": "/soutenir/en",
       "destination": "/soutenir-en.html"
+    },
+    {
+      "source": "/beit-yossef",
+      "destination": "/beit-yossef/index.html"
+    },
+    {
+      "source": "/beit-yossef/",
+      "destination": "/beit-yossef/index.html"
+    },
+    {
+      "source": "/beit-yossef/he",
+      "destination": "/beit-yossef/index-he.html"
+    },
+    {
+      "source": "/beit-yossef/en",
+      "destination": "/beit-yossef/index-en.html"
+    },
+    {
+      "source": "/maitres",
+      "destination": "/maitres/index.html"
+    },
+    {
+      "source": "/maitres/",
+      "destination": "/maitres/index.html"
+    },
+    {
+      "source": "/maitres/he",
+      "destination": "/maitres/index-he.html"
+    },
+    {
+      "source": "/maitres/en",
+      "destination": "/maitres/index-en.html"
+    },
+    {
+      "source": "/beit-yossef/:n(\\d+)",
+      "destination": "/beit-yossef/siman-:n.html"
+    },
+    {
+      "source": "/beit-yossef/:n(\\d+)/",
+      "destination": "/beit-yossef/siman-:n.html"
+    },
+    {
+      "source": "/beit-yossef/:n(\\d+)/he",
+      "destination": "/beit-yossef/siman-:n-he.html"
+    },
+    {
+      "source": "/beit-yossef/:n(\\d+)/en",
+      "destination": "/beit-yossef/siman-:n-en.html"
     },
     {
       "source": "/chitah-admour-hazaken",
@@ -1192,6 +1249,26 @@
     {
       "source": "/oh/siman-:n(\\d+)/",
       "destination": "/oh/:n/",
+      "permanent": true
+    },
+    {
+      "source": "/:sec(oh|yd)/:n(\\d+)/:lvl(base|lamdan|synthese|daat-harav|halakha)/:file([^/]+\\.html)",
+      "destination": "/:sec/:n/:file",
+      "permanent": true
+    },
+    {
+      "source": "/:sec(oh|yd)/:n(\\d+)/siman-:m(\\d+)/:file([^/]+\\.html)",
+      "destination": "/:sec/:m/:file",
+      "permanent": true
+    },
+    {
+      "source": "/yd/siman-:m(\\d+)/:file(niveau-[^/]+\\.html)",
+      "destination": "/yd/:m/:file",
+      "permanent": true
+    },
+    {
+      "source": "/:dir(about|chat|faq|communaute|chitah-admour-hazaken)/:file([a-z-]+\\.html)",
+      "destination": "/:file",
       "permanent": true
     }
   ],
