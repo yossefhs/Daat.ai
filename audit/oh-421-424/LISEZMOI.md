@@ -40,7 +40,12 @@ du 422 et à la fin de l'unique séif du 424, aucune au 421 ni au 423.
     Moussaf en portant ses tefillin, Michna Beroura 25 ס״ק סא) ; une règle d'un autre jour citée en contraste porte sa restriction (424 :
     Yom Tov, Michna Beroura 188 ס״ק כו) ;
   - **un compte-rendu de vérification dit ce qui a été lu** : un verdict « propre » ne vaut que pour les pages lues.
-- Les portes : voir le message du commit de publication.
+- Les portes : toutes vertes — verify-chabbat-source (IDENTIQUE dans les trois langues, découpe juste), verify-oh-source --rendu
+  (5/5 conformes, dont 5 lacunes confirmées du Choulhan Aroukh HaRav, cinq largeurs), citations fr/he/en (0 référence fausse, 0
+  introuvable), troncatures, encadrés, alignement, étiquettes, ancrage, couverture (15 séifim sur 15), langues, URL, liens, liens de
+  langue, balises, classes, plan d'étude (1 053 séifs sur 1 053), audit (331 conformes). `verifier-apercus.py` sort en 3 (aucun aperçu :
+  pages-ponts) ; `verifier-citations.py` range en candidats faibles « MB 421 ס״ק 2 » et « ס״ק 3 », faux positifs de guématrie. npm test :
+  143. verifier-integrite : 0.
 - Les pages publiées sont les pages vérifiées : les remarques mineures non appliquées sont dans `mineures-reportees.md` (celles de la
   passe 3 du 422 et du 424, et toutes celles de la confirmation c1). Les doutes des rédacteurs, des arbitres et du correcteur sont dans
   `questions-rav.md`, sans tri.
