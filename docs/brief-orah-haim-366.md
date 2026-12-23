@@ -1,4 +1,4 @@
-# Cahier des charges — production d'Orah Haïm 366 et suivants (Hilkhot Érouvin 366-395, Hilkhot Te'houmin 396-407, Hilkhot Érouvei Te'houmin 408-416)
+# Cahier des charges — production d'Orah Haïm 366 et suivants (Hilkhot Érouvin 366-395, Hilkhot Te'houmin 396-407, Hilkhot Érouvei Te'houmin 408-416, Hilkhot Roch 'Hodech 417-428)
 
 Ce fichier est le brief remis à chaque agent qui écrit un siman 366+ de A à Z, sur le modèle
 de Hilkhot Chabbat : 15 fichiers par siman, niveau 4 sur le Choul'han Aroukh HaRav.
@@ -179,6 +179,44 @@ sans Siddour, sans citation reconstruite, sans position prêtée au Rav. Elle es
   à la page-pont (« le Choulhan Aroukh de l'Admour HaZaken ne porte pas ce siman : niveau 4, page-passerelle ») ;
 - le Rav PEUT être cité quand il traite du même sujet AILLEURS (par exemple SAH 408:1 sur l'érouv te'houmin), avec son
   adresse exacte — jamais comme s'il avait écrit ce siman-ci.
+
+## 0-quinquies. HILKHOT ROCH 'HODECH, 417-428 (mesures du 10 décembre 2026)
+
+**Section.** L'index de Sefaria range 417-428 sous הלכות ראש חודש. Section du catalogue : `rosh-chodesh`, déclarée
+dans `generate-simanim-index.js` et chez ses consommateurs avant le premier lot (417-420). Libellés, à employer partout
+à l'identique : FR « Hilkhot Roch 'Hodech » · HE « הלכות ראש חודש » · EN « Hilchos Rosh Chodesh ». Répertoire et URL :
+comme 366-416 (`sources/shabbat/siman-N/`, `/oh/N/`). Roch 'Hodech n'est PAS du domaine Chabbat : la borne
+`SHABBAT_DOMAIN_MAX` de la recherche du chat (`api/_corpus-search.js`) reste à 416, et les pages ne présentent pas
+ces lois comme des lois de Chabbat (le siman 425, Roch 'Hodech qui tombe un Chabbat, excepté pour ce qu'il dit).
+
+**Mesure (Sefaria, 10 décembre 2026 ; les deux API pour le Choul'han Aroukh HaRav).**
+
+| Siman | Mehaber | SA HaRav | MB (ס״ק) | Biour Halakha | Kountress Aharon |
+|---|---|---|---|---|---|
+| 417 | 1 | **0** | 4 | 1 | — |
+| 418 | 5 | **0** | 14 | 2 | — |
+| 419 | 1 | **0** | 2 | 0 | — |
+| 420 | 2 | **0** | 5 | 0 | — |
+| 421 | 1 | **0** | 1 | 0 | — |
+| 422 | 7 | **0** | 28 | 4 | — |
+| 423 | 4 | **0** | 10 | 1 | — |
+| 424 | 1 | **0** | 2 | 0 | — |
+| 425 | 3 | **0** | 15 | 0 | — |
+| 426 | 4 | **0** | 21 | 3 | — |
+| 427 | 1 | **0** | 3 | 1 | — |
+| 428 | 8 | **0** | 26 | 3 | — |
+
+Mishna Beroura : première entrée « (א) » partout, aucune פתיחה non numérotée (mesuré). Choul'han Aroukh HaRav :
+`api/texts` rend `he` vide et la ref juste, `api/v3` (toutes versions hébraïques) « We have no text », pour chacun
+des douze.
+
+**417-428 — niveau 4 = page-pont (🌉)**, selon la règle de la section 0-quater (décision de l'utilisateur du
+3 décembre 2026 : page SOBRE, renvoi aux seuls niveaux 1-3, sans Siddour, sans citation reconstruite, sans position
+prêtée au Rav), générée par `scripts/gen-pont-oh.py --section rosh-chodesh --date AAAA-MM-JJ N`. Portés à
+`LACUNES_MESUREES`, à `NO_LEVELS`, et portée de `verify-oh-source.py` relevée à 428, avant le premier lot. Toutes les
+conséquences de 0-quater valent ici (carte « page-passerelle » de l'index, aucun avis prêté au Rav sur ces simanim,
+niveau 3 sans tableau « Mehaber / SA HaRav »). Le Rav PEUT être cité là où il traite du même sujet AILLEURS, avec son
+adresse exacte vérifiée sur Sefaria — jamais comme s'il avait écrit ces simanim.
 
 ## 0. AVANT DE COMMENCER — ce que le coordinateur doit avoir décidé et fait
 

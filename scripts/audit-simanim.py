@@ -26,7 +26,7 @@ import sys
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "sources", "shabbat")
 # Simanim que l'Admour HaZaken n'a pas rédigés : pas de niveaux 1-4 attendus.
-NO_LEVELS = {304, 322, *range(409, 417)}
+NO_LEVELS = {304, 322, *range(409, 429)}
 
 # ── SECTIONS AUDITÉES ────────────────────────────────────────────────────────
 # L'audit ne couvrait QUE Hilkhot Shabbat : les 750 pages du Yoreh De'ah

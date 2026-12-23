@@ -25,6 +25,7 @@ MODELE_N, MODELE_HE = 407, 'ת״ז'
 
 SECTIONS = {
     'eruvei-techumin': {'': "Hilkhot Érouvei Te'houmin", '-he': 'הלכות עירובי תחומין', '-en': 'Hilchos Eruvei Techumin'},
+    'rosh-chodesh': {'': "Hilkhot Roch 'Hodech", '-he': 'הלכות ראש חודש', '-en': 'Hilchos Rosh Chodesh'},
 }
 SECTION_MODELE = {'': "Hilkhot Te'houmin", '-he': 'הלכות תחומין', '-en': 'Hilchos Techumin'}
 

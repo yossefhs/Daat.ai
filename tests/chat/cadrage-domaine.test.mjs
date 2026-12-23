@@ -43,7 +43,7 @@ test('chat-corpus — le prompt ne recopie aucune plage de simanim, pour tout n 
   }
 });
 
-test('chat-corpus — Érouvin, Te\'houmin et Érouvei Te\'houmin sont cadrés à part, Chabbat et le quotidien inchangés', () => {
+test('chat-corpus — Érouvin, Te\'houmin, Érouvei Te\'houmin et Roch \'Hodech sont cadrés à part, Chabbat et le quotidien inchangés', () => {
   assert.match(buildSystemPrompt('fr', 'orach-chaim', 366), /les hilkhot Érouvin/);
   assert.match(buildSystemPrompt('fr', 'orach-chaim', 395), /les hilkhot Érouvin/);
   assert.match(buildSystemPrompt('fr', 'orach-chaim', 396), /les hilkhot Te'houmin/);
@@ -51,7 +51,9 @@ test('chat-corpus — Érouvin, Te\'houmin et Érouvei Te\'houmin sont cadrés �
   assert.match(buildSystemPrompt('fr', 'orach-chaim', 365), /sur les hilkhot Shabbat et UN EXTRAIT/);
   assert.match(buildSystemPrompt('fr', 'orach-chaim', 408), /les hilkhot Érouvei Te'houmin/);
   assert.match(buildSystemPrompt('fr', 'orach-chaim', 416), /les hilkhot Érouvei Te'houmin/);
-  assert.match(buildSystemPrompt('fr', 'orach-chaim', 417), /journée du juif/);
+  assert.match(buildSystemPrompt('fr', 'orach-chaim', 417), /les hilkhot Roch 'Hodech/);
+  assert.match(buildSystemPrompt('fr', 'orach-chaim', 428), /les hilkhot Roch 'Hodech/);
+  assert.match(buildSystemPrompt('fr', 'orach-chaim', 429), /journée du juif/);
   assert.match(buildSystemPrompt('fr', 'yoreh-deah', 397), /Nidah/);
 });
 
@@ -67,5 +69,7 @@ test('chat.js corpus-first — le cadrage ne recopie aucune plage, pour tout n d
   assert.equal(corpusDom('orach-chaim', 300).d, 'les hilkhot Shabbat');
   assert.match(corpusDom('orach-chaim', 408).d, /Érouvei Te'houmin/);
   assert.match(corpusDom('orach-chaim', 416).d, /Érouvei Te'houmin/);
-  assert.match(corpusDom('orach-chaim', 417).d, /journée du juif/);
+  assert.match(corpusDom('orach-chaim', 417).d, /Roch 'Hodech/);
+  assert.match(corpusDom('orach-chaim', 428).d, /Roch 'Hodech/);
+  assert.match(corpusDom('orach-chaim', 429).d, /journée du juif/);
 });
