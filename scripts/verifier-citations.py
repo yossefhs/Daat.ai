@@ -114,6 +114,42 @@ Et la limite plus générale, qui vaut pour tout ce fichier : `hebrew_versions()
 elle aussi un point de défaillance unique, mais ANCIEN — sa panne rend une liste
 d'éditions vide, et le code de sortie n'en tient pas compte. Ce n'est pas traité ici.
 
+Numéraux de quatre lettres — ce qui n'était pas lu (24 décembre 2026)
+---------------------------------------------------------------------
+`gem()` s'arrêtait à trois lettres, donc à 499, et RE_SIMAN_COLLE à deux lettres avant le
+gershayim : « תקמ״ז », « תרפ״ה » rendaient None, et une adresse écrite en lettres au-delà
+de 499 n'était pas lue — le résolveur retombait sur le siman de la PAGE. Lus désormais, de
+« ת״ק » à « תתקע״ד », le gershayim étant exigé au-delà de trois lettres (תקנה, תקלה,
+תרצה ne sont pas des nombres) ; la lecture d'un à trois caractères est inchangée,
+vérifiée sur les 40 878 chaînes possibles.
+⚠️ Le relevé qui avait motivé le correctif comptait « 0 occurrence » : `grep` en locale
+POSIX lit `[א-ת]` comme une plage d'OCTETS. Compté en Python : 2 210 numéraux de quatre
+lettres ou plus, 124 distincts, dans 1 096 fichiers de 443 simanim.
+MESURE, site entier, trois langues, même cache, rapport complet (OK et « sans référence »
+compris) : 154 830 citations ; 13 changent de verdict ou de référence, 5 de verdict.
+  · gem() seul : 6 changent — 3 gagnées (393, les trois langues : « (שו״ע או״ח תקכ״ח:א) »
+    était « sans référence », sort OK contre SA 528:1) et 1 PERDUE (425, page hébraïque :
+    un Peri Megadim exact, OK contre son siman 425, cherché au 549 d'une glose de la
+    page et sorti non confronté), plus 2 OK dont une des trois références passait à 674
+    ou 684. Cause de la perte : le siman de FENÊTRE lu dans une glose entre crochets —
+    défaut antérieur, qui touchait déjà 10 citations à trois lettres (voir
+    `_sans_gloses`).
+  · gem() et la glose écartée (état de ce fichier) : 13 changent, AUCUNE n'est perdue —
+    5 passent de « sans référence » à OK (393 ×3, 425 niveau-2-lamdan-he l. 376, Yoré Déa
+    106 niveau-4-halakha-he l. 531), 8 gardent leur verdict avec la bonne adresse (243
+    index ×6, le Beit Yossef lu au 245 d'une glose « [ב"י סי' רמ"ה …] » ; 252 niveau-1-
+    base-he, un Tour lu au 130 d'une responsa « [מהר״י וייל סימן ק״ל] » ; 425 l. 455). Les trois
+    citations de 425 touchées par gem() seul retrouvent leur adresse d'avant.
+  · RE_SIMAN_COLLE élargi : 0 citation changée.
+Jetons lus autrement, journal de la passe : 17, tous des adresses réelles dans leur contexte
+— renvois d'Orah Haïm (« סי׳ תקפ״ב », « לקמן סי' תרפ״ה ») et numéros de responsa
+(« הריב״ש סי׳ תקי״ג », « הרשב״א סימן תתל״ט ») ; aucun mot, aucune année (תשפ״ו paraît
+513 fois et n'est jamais lu en position d'adresse). Cette mesure n'a pas pu départager
+REF_FAUSSE et INTROUVABLE : la recherche plein-texte a répondu 403 tout du long (pare-feu
+de Sefaria contre l'User-Agent de urllib, depuis la session de mesure) : 346 citations
+absentes de leur source sont sorties NON_RESOLU dans les trois passes, à l'identique, à côté
+de 65 adresses sans texte.
+
 Ce que la seconde passe NE juge PAS — limite assumée et chiffrée
 ---------------------------------------------------------------
 Dans un champ d'entête, seuls les guillemets TYPOGRAPHIQUES « … » / „ … ” délimitent
@@ -530,6 +566,14 @@ GEMATRIA = {'א': 1, 'ב': 2, 'ג': 3, 'ד': 4, 'ה': 5, 'ו': 6, 'ז': 7, 'ח':
             'ש': 300, 'ת': 400}
 
 
+# Un numéral de QUATRE LETTRES OU PLUS ne peut s'écrire que d'une seule façon : la
+# centaine en tête est un ת (une ou deux fois), éventuellement complété d'un ק, ר ou ש,
+# puis au plus une dizaine et au plus une unité — ou ט״ו / ט״ז à leur place.
+#   תקמ״ז = ת־ק־מ־ז = 400+100+40+7 = 547 · תרצ״ז = 697 · תקט״ו = 515 · תתקע״ד = 974
+# (Les dizaines vont de י à צ dans l'alphabet, les unités de א à ט, finales comprises.)
+_RE_GEM_LONG = re.compile(r'ת{1,2}[קרש]?(?:ט[וז]|[י-צ]?[א-ט]?)')
+
+
 def gem(s):
     """Valeur d'un nombre écrit en lettres hébraïques, ou None si ce n'en est pas un.
 
@@ -537,10 +581,33 @@ def gem(s):
     « Berakhot » + gematria(להקל)=165, et l'outil part chercher un folio 165 dans un
     traité qui en compte 64. Un numéral hébreu s'écrit par valeurs décroissantes
     (ק־י־ז), ce que « להקל » (30-5-100-30) ne respecte pas.
+
+    ⚠️ JUSQU'AU 24 DÉCEMBRE 2026, CETTE FONCTION S'ARRÊTAIT À TROIS LETTRES, donc à 499 :
+    « תקמ״ז » rendait None, et toute adresse écrite en lettres au-delà de 499 — un siman
+    d'Orah Haïm entre 500 et 697 — n'était pas lue. Le résolveur retombait alors sur le
+    siman de la PAGE. Mesure avant/après : voir « Numéraux de quatre lettres » dans
+    l'entête de ce fichier.
+
+    Quatre lettres et plus : deux exigences, et aucune ne vaut pour trois lettres ou
+    moins, dont la lecture n'a pas changé.
+      · LE GERSHAYIM AVANT LA DERNIÈRE LETTRE. Sans lui, la seule forme ne suffit pas :
+        des mots ordinaires de quatre lettres décroissent comme un numéral — תקנה (555),
+        תקלה (535), תרצה (695), תשכח (728), תשלח (738). Un numéral porte son gershayim,
+        un mot non : c'est le garde-fou de RE_SK_NU et de RE_SIMAN_COLLE.
+      · LA FORME `_RE_GEM_LONG` (ת en tête, une lettre par ordre de grandeur). La simple
+        décroissance admettrait deux dizaines à la suite — « תקלי״ז » (400-100-30-10-7)
+        — comme elle admet, à trois lettres, « ששה » (300-300-5 = 605).
+    La valeur est rendue telle quelle, même au-delà de 697 (תתקע״ד = 974) : dire si une
+    adresse existe revient à l'appelant et à Sefaria, pas au lecteur de nombres.
     """
+    brut = s
     s = re.sub(r'["\'״׳]', '', s)
-    if not s or len(s) > 3 or any(c not in GEMATRIA for c in s):
+    if not s or any(c not in GEMATRIA for c in s):
         return None
+    if len(s) > 3:
+        if not re.fullmatch(r'[א-ת]+["״][א-ת]', brut) or not _RE_GEM_LONG.fullmatch(s):
+            return None
+        return sum(GEMATRIA[c] for c in s)
     vals = [GEMATRIA[c] for c in s]
     if vals in ([10, 6], [10, 7]):        # ט״ו / ט״ז s'écrivent ainsi par convention
         return sum(vals)
@@ -2125,10 +2192,23 @@ def _plus_proche(rx, ctx, rejeter=None):
 # doit porter son GERSHAYIM, et il doit être IMMÉDIATEMENT SUIVI du marqueur de ס״ק. Sans
 # la seconde, « (ט״ז יו״ד קפ״ז ס״ק ב) » ferait lire « יו״ד » comme le siman 20 ; sans la
 # première, n'importe quel mot hébreu court deviendrait un numéro de siman.
+# Jusqu'au 24 décembre 2026 le motif s'arrêtait à DEUX lettres avant le gershayim, donc
+# à 499, comme gem() : « (מגן אברהם תקמ״ז ס״ק ח) » n'était pas lu. Il en admet quatre
+# (תתקע״ד) ; c'est gem() qui écarte ce qui n'est pas un numéral (« רמב״ם ס״ק » → None).
+# Effet mesuré le même jour sur les 154 830 citations du site : nul — aucune page
+# n'emploie encore cette forme compacte au-delà de 499.
 RE_SIMAN_COLLE = re.compile(
     r'^[\s(\[]*(?!ס["״]?ק(?![א-ת])|סעיף)'
-    r'(?P<s>[א-ת]{1,2}["״][א-ת](?![א-ת]))'
+    r'(?P<s>[א-ת]{1,4}["״][א-ת](?![א-ת]))'
     r'\s*(?=ס["״]?ק|סעיף\s*קטן)')
+
+
+def _sans_gloses(ctx):
+    """La fenêtre, gloses entre crochets blanchies à longueur égale (les positions, donc
+    la distance à la citation, ne bougent pas). Un crochet qui contient la citation
+    elle-même est laissé tel quel."""
+    return re.sub(r'\[[^\[\]]*\]', lambda g: g.group(0) if SENTINELLE in g.group(0)
+                  else ' ' * len(g.group(0)), ctx)
 
 
 def candidats_ouvrages(path, ctx):
@@ -2148,7 +2228,22 @@ def candidats_ouvrages(path, ctx):
     # qu'un numéro. À proximité égale la seconde forme l'emportait, et la citation
     # partait chercher le Chakh du siman 38. La forme complète prime donc, où
     # qu'elle soit dans la fenêtre.
-    m = _plus_proche(RE_TOUR_SIMAN, ctx) or _plus_proche(RE_SIMAN_NOMME, ctx)
+    #
+    # ⚠️ ET JAMAIS DANS UNE GLOSE ENTRE CROCHETS. Les pages expliquent entre [ ] le
+    # renvoi intérieur d'une citation — « … ובתקמ״ט כתב … » (פרי מגדים אשל אברהם תכ״ה
+    # ס״ק ב) [סימן תקמ״ט · 549] — et ce renvoi n'est pas l'adresse de la citation. Tant
+    # que gem() ne lisait pas quatre lettres, la glose au-delà de 499 était muette et la
+    # page de 425 retombait par chance sur son siman ; dès qu'il les a lues, ce Peri
+    # Megadim a été cherché au siman 549 et la citation, exacte, est sortie non confrontée.
+    # Le défaut existait déjà à trois lettres. Mesuré le 24 décembre 2026, site entier,
+    # trois langues : 10 citations prenaient leur siman dans une glose (243 index ×6 → Beit
+    # Yossef 245 ; 252 → Tour 130 ; 425 ×2 → 422, 428 ; Yoré Déa 106 → Taz 92). La glose
+    # écartée, 2 passent de « sans référence » à OK (425 l. 376, Yoré Déa 106 l. 531), les
+    # 8 autres gardent leur verdict avec la bonne adresse, et aucune n'en perd. La lecture
+    # LOCALE, après la sigle, n'est pas touchée : une référence écrite entre crochets
+    # juste après son ouvrage reste lue.
+    nu = _sans_gloses(ctx)
+    m = _plus_proche(RE_TOUR_SIMAN, nu) or _plus_proche(RE_SIMAN_NOMME, nu)
     siman = (_num(m.group('s')) if m else None) or siman_page
     if not siman:
         return []
