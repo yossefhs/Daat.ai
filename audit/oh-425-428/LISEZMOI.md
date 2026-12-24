@@ -36,7 +36,13 @@ mnémoniques du 428 sont recopiés tels qu'imprimés, sans compte, date ni calcu
   page-pont hébraïque du 428) ; à la dernière confirmation de chaque siman (c3 pour 425 et 427, c6 pour 428, c7 pour 426, mesurée sur
   les pages publiées, inchangées depuis), chaque page a été reçue à 75 % au moins par l'un des trois (le plus bas : la page-pont
   hébraïque du 427), la mesure restant imparfaite (balises, tableaux, nikoud).
-- Les portes : PORTES.
+- Les portes, sur 424 (dont le lien « suivant » change) et 425-428 : toutes vertes — verify-chabbat-source (IDENTIQUE, 15 pages, dans
+  les trois langues, découpe juste), verify-oh-source --rendu (5/5 conformes, dont 5 lacunes confirmées du Choulhan Aroukh HaRav, cinq
+  largeurs), citations fr/he/en (1 413 citations confrontées à leur source sur les cinq simanim, 0 référence fausse, 0 introuvable),
+  troncatures, encadrés, alignement, étiquettes, ancrage, couverture (17 séifim sur 17), langues, URL (2 808 pages), liens (163 790),
+  liens de langue, balises (8 652 pages), classes, plan d'étude (1 053 séifs sur 1 053), audit (335 conformes). `verifier-apercus.py`
+  sort en 3 (aucun aperçu : pages-ponts) ; `verifier-citations.py` range en candidats faibles « MB 426 ס״ק 40 » et « MB 427 ס״ק 17 »,
+  faux positifs de guématrie. npm test : 143. verifier-integrite : 0.
 - Les pages publiées sont les pages vérifiées : les remarques non appliquées sont dans `mineures-reportees.md` — celles que les correcteurs
   ont déclarées non faites (surtout des remarques facultatives, une source de plus sans que rien ne devienne faux) et les mineures de la
   dernière confirmation de chaque siman. Deux relèvent du **gabarit commun**, hors du lot : les titres hébreux en « | דעת » des niveaux 1,
