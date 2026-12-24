@@ -2,10 +2,10 @@
   "meta": {
     "version": "2.1",
     "description": "Index auto-généré des simanim disponibles sur disque (sections shabbat, eruvin, techumin, eruvei-techumin, rosh-chodesh, oh-quotidien, yoreh-deah, nida). Régénéré au build par scripts/generate-simanim-index.js — les titres existants (title/titleHe/titleEn) sont fusionnés, jamais perdus.",
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-24",
     "counts": {
-      "total": 572,
-      "complet": 572,
+      "total": 576,
+      "complet": 576,
       "daatHarav": 0,
       "partiel": 0
     },
@@ -36,8 +36,8 @@
       },
       "rosh-chodesh": {
         "counts": {
-          "total": 8,
-          "complet": 8
+          "total": 12,
+          "complet": 12
         }
       },
       "oh-quotidien": {
@@ -2988,6 +2988,70 @@
       },
       "status": "complet",
       "path": "sources/shabbat/siman-424/index.html"
+    },
+    {
+      "num": 425,
+      "numHe": "תכ״ה",
+      "title": "Roch 'Hodech qui tombe un Chabbat",
+      "titleHe": "ראש חודש שחל להיות בשבת",
+      "titleEn": "Rosh Chodesh that falls on Shabbos",
+      "section": "rosh-chodesh",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-425/index.html"
+    },
+    {
+      "num": 426,
+      "numHe": "תכ״ו",
+      "title": "La bénédiction de la lune et son temps",
+      "titleHe": "ברכת הלבנה וזמנה",
+      "titleEn": "The blessing of the moon and its time",
+      "section": "rosh-chodesh",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-426/index.html"
+    },
+    {
+      "num": 427,
+      "numHe": "תכ״ז",
+      "title": "Dater les actes quand Roch 'Hodech dure deux jours, et le nom des deux Adar",
+      "titleHe": "היאך כותבין בשטרות כשראש חודש שני ימים, ושם שני האדרים",
+      "titleEn": "Dating documents when Rosh Chodesh is two days, and the names of the two Adars",
+      "section": "rosh-chodesh",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-427/index.html"
+    },
+    {
+      "num": 428,
+      "numHe": "תכ״ח",
+      "title": "L'ordre de la fixation des fêtes et de la lecture des sections",
+      "titleHe": "סדר קביעת המועדים וקריאת הפרשיות",
+      "titleEn": "The order of the fixing of the festivals and of the reading of the parshiyos",
+      "section": "rosh-chodesh",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-428/index.html"
     },
     {
       "num": 1,
