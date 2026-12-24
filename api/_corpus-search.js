@@ -827,7 +827,11 @@ const SHABBAT_PENALTY = parseFloat(process.env.CORPUS_SHABBAT_PENALTY || '0.35')
 // famille du quotidien). D'où les graphies ajoutées à SHABBAT_MARKERS et תחום à
 // SHABBAT_MARKERS_HE, dans le même changement.
 // Roch 'Hodech (section « rosh-chodesh », 417-428, servie elle aussi sous /oh/) n'est PAS du domaine
-// Chabbat : la borne reste à 416 (décidé le 10 décembre 2026).
+// Chabbat : la borne reste à 416 (décidé le 10 décembre 2026). Pessa'h (section « pesach », 429-494, servie
+// elle aussi sous /oh/) n'en est pas non plus : la borne reste à 416 (24 décembre 2026). Choix consigné, non
+// mesuré sur le banc : « pessah », « fete » et « yomtov » restent dans SHABBAT_MARKERS ci-dessous, si bien qu'une
+// question sur Pessa'h lève la pénalité des simanim 242-416, qui concourent alors à plein score avec 429-494. À
+// mesurer sur le banc quand des pages de Pessa'h seront publiées, avant de retirer ces marqueurs.
 const SHABBAT_DOMAIN_MIN = 242;
 const SHABBAT_DOMAIN_MAX = 416;
 

@@ -3,8 +3,8 @@
 DAAT — Générateur de représentations Markdown des simanim, pour indexation LLM.
 
 Pour chaque siman de sources/shabbat/ (242-365, puis la suite d'Orah Haïm servie
-sous /oh/N : sections « eruvin » 366-395, « techumin » 396-407, « eruvei-techumin » 408-416 et « rosh-chodesh »
-417-428 du catalogue), produit :
+sous /oh/N : sections « eruvin » 366-395, « techumin » 396-407, « eruvei-techumin » 408-416, « rosh-chodesh »
+417-428 et « pesach » 429-494 du catalogue), produit :
   sources/shabbat/siman-N/index.md
 
 Ce fichier est une représentation Markdown compacte de la page index du siman :
@@ -66,6 +66,7 @@ SECTION_LABELS = {
     "techumin": "Hilkhot Te'houmin",
     "eruvei-techumin": "Hilkhot Érouvei Te'houmin",
     "rosh-chodesh": "Hilkhot Roch 'Hodech",
+    "pesach": "Hilkhot Pessa'h",
 }
 SECTIONS_OH = set(SECTION_LABELS)
 

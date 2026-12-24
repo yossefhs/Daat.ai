@@ -3,7 +3,7 @@
 // les deux fichiers instancient le client Anthropic à l'import.
 //
 // Ce que ce test verrouille : le prompt nomme un DOMAINE (Shabbat, Érouvin, Te'houmin,
-// quotidien, Issour ve-Heter, Nidah), jamais une plage de simanim — les bornes restent
+// Roch 'Hodech, Pessa'h, quotidien, Issour ve-Heter, Nidah), jamais une plage de simanim — les bornes restent
 // dans le code. corpus-nature.test.mjs ne contrôle que les descriptions d'outils.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -43,7 +43,7 @@ test('chat-corpus — le prompt ne recopie aucune plage de simanim, pour tout n 
   }
 });
 
-test('chat-corpus — Érouvin, Te\'houmin, Érouvei Te\'houmin et Roch \'Hodech sont cadrés à part, Chabbat et le quotidien inchangés', () => {
+test('chat-corpus — Érouvin, Te\'houmin, Érouvei Te\'houmin, Roch \'Hodech et Pessa\'h sont cadrés à part, Chabbat et le quotidien inchangés', () => {
   assert.match(buildSystemPrompt('fr', 'orach-chaim', 366), /les hilkhot Érouvin/);
   assert.match(buildSystemPrompt('fr', 'orach-chaim', 395), /les hilkhot Érouvin/);
   assert.match(buildSystemPrompt('fr', 'orach-chaim', 396), /les hilkhot Te'houmin/);
@@ -53,7 +53,11 @@ test('chat-corpus — Érouvin, Te\'houmin, Érouvei Te\'houmin et Roch \'Hodech
   assert.match(buildSystemPrompt('fr', 'orach-chaim', 416), /les hilkhot Érouvei Te'houmin/);
   assert.match(buildSystemPrompt('fr', 'orach-chaim', 417), /les hilkhot Roch 'Hodech/);
   assert.match(buildSystemPrompt('fr', 'orach-chaim', 428), /les hilkhot Roch 'Hodech/);
-  assert.match(buildSystemPrompt('fr', 'orach-chaim', 429), /journée du juif/);
+  assert.match(buildSystemPrompt('fr', 'orach-chaim', 429), /les hilkhot Pessa'h/);
+  assert.match(buildSystemPrompt('fr', 'orach-chaim', 494), /les hilkhot Pessa'h/);
+  // 495 (הלכות יום טוב chez Sefaria) n'est éprouvé ici que comme REPLI par défaut : le libellé « journée du juif »
+  // ne convient pas à Yom Tov, et cette assertion se remplace par le domaine Yom Tov quand la section sera déclarée.
+  assert.match(buildSystemPrompt('fr', 'orach-chaim', 495), /journée du juif/);
   assert.match(buildSystemPrompt('fr', 'yoreh-deah', 397), /Nidah/);
 });
 
@@ -71,5 +75,8 @@ test('chat.js corpus-first — le cadrage ne recopie aucune plage, pour tout n d
   assert.match(corpusDom('orach-chaim', 416).d, /Érouvei Te'houmin/);
   assert.match(corpusDom('orach-chaim', 417).d, /Roch 'Hodech/);
   assert.match(corpusDom('orach-chaim', 428).d, /Roch 'Hodech/);
-  assert.match(corpusDom('orach-chaim', 429).d, /journée du juif/);
+  assert.match(corpusDom('orach-chaim', 429).d, /Pessa'h/);
+  assert.match(corpusDom('orach-chaim', 494).d, /Pessa'h/);
+  // 495 : repli par défaut seulement (voir plus haut) ; à remplacer par le domaine Yom Tov quand il sera déclaré.
+  assert.match(corpusDom('orach-chaim', 495).d, /journée du juif/);
 });
