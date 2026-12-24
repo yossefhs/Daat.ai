@@ -4,8 +4,8 @@
     "description": "Index auto-généré des simanim disponibles sur disque (sections shabbat, eruvin, techumin, eruvei-techumin, rosh-chodesh, pesach, oh-quotidien, yoreh-deah, nida). Régénéré au build par scripts/generate-simanim-index.js — les titres existants (title/titleHe/titleEn) sont fusionnés, jamais perdus.",
     "lastUpdated": "2026-12-24",
     "counts": {
-      "total": 576,
-      "complet": 576,
+      "total": 580,
+      "complet": 580,
       "daatHarav": 0,
       "partiel": 0
     },
@@ -38,6 +38,12 @@
         "counts": {
           "total": 12,
           "complet": 12
+        }
+      },
+      "pesach": {
+        "counts": {
+          "total": 4,
+          "complet": 4
         }
       },
       "oh-quotidien": {
@@ -3052,6 +3058,70 @@
       },
       "status": "complet",
       "path": "sources/shabbat/siman-428/index.html"
+    },
+    {
+      "num": 429,
+      "numHe": "תכ״ט",
+      "title": "Qu'on ne tombe pas sur sa face de tout Nissan",
+      "titleHe": "שאין נופלים על פניהם כל ניסן",
+      "titleEn": "That one does not fall on one's face all of Nissan",
+      "section": "pesach",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-429/index.html"
+    },
+    {
+      "num": 430,
+      "numHe": "ת״ל",
+      "title": "Chabbat HaGadol",
+      "titleHe": "שבת הגדול",
+      "titleEn": "Shabbos HaGadol",
+      "section": "pesach",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-430/index.html"
+    },
+    {
+      "num": 431,
+      "numHe": "תל״א",
+      "title": "Le temps de la recherche du 'hamets",
+      "titleHe": "זמן בדיקת החמץ",
+      "titleEn": "The time of the search for chametz",
+      "section": "pesach",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-431/index.html"
+    },
+    {
+      "num": 432,
+      "numHe": "תל״ב",
+      "title": "La bénédiction de la recherche du 'hamets",
+      "titleHe": "ברכת בדיקת חמץ",
+      "titleEn": "The blessing over the search for chametz",
+      "section": "pesach",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-432/index.html"
     },
     {
       "num": 1,
