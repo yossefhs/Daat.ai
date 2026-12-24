@@ -8,7 +8,9 @@ page SOBRE qui renvoie aux seuls niveaux 1-3 — aucune citation reconstruite, a
 de renvoi au Siddour (gen-bridge.py, écrit pour Orah Haïm quotidien, y renvoie « où sa pratique sur la tefila est
 consignée », ce qui ne vaut pas ici). La page dit que le siman ne figure pas dans le Choul'han Aroukh de l'Admour
 HaZaken tel qu'il nous est parvenu : c'est ce qui se MESURE (Sefaria ne sert aucun séif) ; la page ne dit pas
-pourquoi.
+pourquoi. Cette réserve est dans CHAQUE entête qui énonce l'absence — description, og:description ET
+twitter:description, dans les trois langues : jusqu'au 24 décembre 2026, le texte Twitter (champ tw) l'omettait et
+énonçait l'absence sans réserve (relevé par les trois vérificateurs du lot 425-428).
 
 Charpente : le niveau 4 publié du siman 407 (CSS figé de 365, empreintes admises par verify-oh-source.py ; en-tête,
 fil d'Ariane, navigation et pied au format des pages /oh/ ; le lien « suivant » reste en nav-spacer, posé à la
@@ -61,7 +63,7 @@ def textes(suf, N, he, suj):
             desc=(f"Niveau 4 (Daat HaRav) du Siman {he} — page-passerelle : ce siman ne figure pas dans le Choulhan Aroukh de "
                   f"l'Admour HaZaken tel qu'il nous est parvenu. Pour l'étudier : niveaux 1 à 3 (Choulhan Aroukh, Orah Haïm {N}). Sujet : {suj}."),
             og=f"Siman {he} · Niveau 4 — page-passerelle",
-            tw=f"Siman {he} : ce siman ne figure pas dans le Choulhan Aroukh de l'Admour HaZaken ; l'étudier aux niveaux 1 à 3.",
+            tw=f"Siman {he} : ce siman ne figure pas dans le Choulhan Aroukh de l'Admour HaZaken tel qu'il nous est parvenu ; l'étudier aux niveaux 1 à 3.",
             lrt='Page-passerelle (niveau 4)',
             h1=f"Daat HaRav — page-passerelle pour le Siman {he}",
             sub=(f"Ce siman — {suj} — ne figure pas dans le Choulhan Aroukh de l'Admour HaZaken tel qu'il nous est parvenu. "
@@ -91,7 +93,7 @@ def textes(suf, N, he, suj):
             desc=(f"רמה 4 (דעת הרב) של סימן {he} — דף מעבר: סימן זה אינו מופיע בשולחן ערוך אדמו״ר הזקן כפי שהגיע לידינו. "
                   f"ללימודו: רמות 1 עד 3 (שולחן ערוך אורח חיים סימן {he}). הנושא: {suj}."),
             og=f"סימן {he} · רמה 4 — דף מעבר",
-            tw=f"סימן {he}: סימן זה אינו מופיע בשולחן ערוך אדמו״ר הזקן; ללמוד אותו ברמות 1 עד 3.",
+            tw=f"סימן {he}: סימן זה אינו מופיע בשולחן ערוך אדמו״ר הזקן כפי שהגיע לידינו; ללמוד אותו ברמות 1 עד 3.",
             lrt='דף מעבר (רמה 4)',
             h1=f"דעת הרב — דף מעבר לסימן {he}",
             sub=f"סימן זה — {suj} — אינו מופיע בשולחן ערוך אדמו״ר הזקן כפי שהגיע לידינו. עמוד זה אינו משחזר שום טקסט: הוא מפנה לרמות 1 עד 3.",
@@ -119,7 +121,7 @@ def textes(suf, N, he, suj):
         desc=(f"Level 4 (Daat HaRav) of Siman {he} — bridge page: this siman does not appear in the Shulchan Aruch HaRav as it "
               f"has come down to us. To study it: Levels 1 to 3 (Shulchan Aruch, Orach Chayim {N}). Subject: {suj}."),
         og=f"Siman {he} · Level 4 — bridge page",
-        tw=f"Siman {he}: this siman does not appear in the Shulchan Aruch HaRav; study it at Levels 1 to 3.",
+        tw=f"Siman {he}: this siman does not appear in the Shulchan Aruch HaRav as it has come down to us; study it at Levels 1 to 3.",
         lrt='Bridge page (Level 4)',
         h1=f"Daat HaRav — bridge page for Siman {N}",
         sub=(f"This siman — {suj} — does not appear in the Shulchan Aruch HaRav as it has come down to us. "
