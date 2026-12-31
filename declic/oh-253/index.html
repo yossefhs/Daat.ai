@@ -1,16 +1,17 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!doctype html>
+<html lang="fr" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DAAT : le déclic — Siman 253 (רנ״ג · Chéhiya) | daattorah.com</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <!-- Chemins absolus : la page reste entière qu'on l'ouvre par /declic/oh-253/ ou par /declic/oh-253 -->
-  <link rel="stylesheet" href="/declic/oh-253/declic.css?v=5" />
+  <title>DAAT : le déclic — Siman 253 (רנ״ג · Chéhiya) | daattorah.com</title>
+  <!-- Chemins absolus : la page reste entière qu'on l'ouvre par /declic/oh-253/ ou par /declic/oh-253.
+       Le ?v= change à chaque modification : le service worker du site garde css et js par adresse complète. -->
+  <link rel="stylesheet" href="/declic/oh-253/styles.css?v=6" />
 </head>
 <body>
-  <div class="shell" id="app-shell">
-    <div id="root">
+  <div class="app-wrap">
+    <div id="app">
       <p>Chargement… · Loading… · <span lang="he" dir="rtl">טוען…</span></p>
       <noscript>
         <p>Ce pilote interactif a besoin de JavaScript. Le Siman 253 (<span lang="he" dir="rtl">רנ״ג</span>) se lit sans lui : <a href="/oh/253/">ouvrir le Siman 253</a>.</p>
@@ -18,8 +19,19 @@
         <p lang="he" dir="rtl">פיילוט אינטראקטיבי זה דורש JavaScript. את סימן רנ״ג אפשר ללמוד בלעדיו: <a href="/oh/253/he">לסימן רנ״ג</a>.</p>
       </noscript>
     </div>
-    <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   </div>
-  <script type="module" src="/declic/oh-253/app.js?v=5"></script>
+
+  <dialog id="app-dialog" class="modal-dlg" aria-labelledby="dlg-title" tabindex="-1">
+    <div class="dlg-top">
+      <strong id="dlg-title">DAAT</strong>
+      <form method="dialog"><button type="submit" class="btn btn-sm btn-ghost" id="dlg-close" aria-label="Fermer">✕</button></form>
+    </div>
+    <div id="dlg-content" class="dlg-body"></div>
+  </dialog>
+
+  <script src="/declic/oh-253/data-253.js?v=6"></script>
+  <script src="/declic/oh-253/schemas-253.js?v=6"></script>
+  <script src="/declic/oh-253/app.js?v=6"></script>
 </body>
 </html>

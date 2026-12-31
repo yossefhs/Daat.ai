@@ -1,5 +1,7 @@
 # « DAAT : le déclic » — siman 253 (רנ״ג), séif 1 : textes et schémas à faire relire par le Rav
 
+> ⚠️ **Dossier périmé depuis le 31 décembre 2026.** Il décrit le premier pilote (commit `724d8d040`), remplacé ce jour-là dans `declic/oh-253/` par la version unifiée issue de « DAAT V5 ». Les textes, les étapes et les schémas affichés ne sont plus ceux relevés ci-dessous : ne pas le remettre au Rav tel quel. Le dossier de relecture de la nouvelle version reste à établir.
+
 Pilote d’étude interactif, non publié, état du 17 décembre 2026. Il fait lire à un débutant une ligne d’Orah Haïm 253 (רנ״ג), séif 1, en quatre étapes, en français, en hébreu et en anglais. Il ne tranche pas la halakha et l’écrit sur chaque écran.
 
 Ce qui a été contrôlé par machine : chaque passage hébreu donné comme texte du Choul’han Aroukh est copié mot pour mot du séif, dans l’édition Maginei Eretz (Lemberg, 1893) que sert Sefaria. Les citations extérieures au séif viennent de Chabbat 18b, du siman 254 (רנ״ד), séif 2, et de la Michna Beroura du siman 253 (רנ״ג), aux ס״ק ל״ז et ל״ח. 71 citations confrontées, aucun écart.
