@@ -1,11 +1,11 @@
 {
   "meta": {
     "version": "2.1",
-    "description": "Index auto-généré des simanim disponibles sur disque (sections shabbat, eruvin, techumin, eruvei-techumin, rosh-chodesh, oh-quotidien, yoreh-deah, nida). Régénéré au build par scripts/generate-simanim-index.js — les titres existants (title/titleHe/titleEn) sont fusionnés, jamais perdus.",
-    "lastUpdated": "2026-12-24",
+    "description": "Index auto-généré des simanim disponibles sur disque (sections shabbat, eruvin, techumin, eruvei-techumin, rosh-chodesh, pesach, oh-quotidien, yoreh-deah, nida). Régénéré au build par scripts/generate-simanim-index.js — les titres existants (title/titleHe/titleEn) sont fusionnés, jamais perdus.",
+    "lastUpdated": "2026-12-25",
     "counts": {
-      "total": 576,
-      "complet": 576,
+      "total": 583,
+      "complet": 583,
       "daatHarav": 0,
       "partiel": 0
     },
@@ -38,6 +38,12 @@
         "counts": {
           "total": 12,
           "complet": 12
+        }
+      },
+      "pesach": {
+        "counts": {
+          "total": 7,
+          "complet": 7
         }
       },
       "oh-quotidien": {
@@ -3052,6 +3058,118 @@
       },
       "status": "complet",
       "path": "sources/shabbat/siman-428/index.html"
+    },
+    {
+      "num": 429,
+      "numHe": "תכ״ט",
+      "title": "Qu'on ne tombe pas sur sa face de tout Nissan",
+      "titleHe": "שאין נופלים על פניהם כל ניסן",
+      "titleEn": "That one does not fall on one's face all of Nissan",
+      "section": "pesach",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-429/index.html"
+    },
+    {
+      "num": 430,
+      "numHe": "ת״ל",
+      "title": "Chabbat HaGadol",
+      "titleHe": "שבת הגדול",
+      "titleEn": "Shabbos HaGadol",
+      "section": "pesach",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-430/index.html"
+    },
+    {
+      "num": 431,
+      "numHe": "תל״א",
+      "title": "Le temps de la recherche du 'hamets",
+      "titleHe": "זמן בדיקת החמץ",
+      "titleEn": "The time of the search for chametz",
+      "section": "pesach",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-431/index.html"
+    },
+    {
+      "num": 432,
+      "numHe": "תל״ב",
+      "title": "La bénédiction de la recherche du 'hamets",
+      "titleHe": "ברכת בדיקת חמץ",
+      "titleEn": "The blessing over the search for chametz",
+      "section": "pesach",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-432/index.html"
+    },
+    {
+      "num": 433,
+      "numHe": "תל״ג",
+      "title": "Les règles de la recherche du 'hamets",
+      "titleHe": "דיני בדיקת חמץ",
+      "titleEn": "The laws of the search for chametz",
+      "section": "pesach",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-433/index.html"
+    },
+    {
+      "num": 434,
+      "numHe": "תל״ד",
+      "title": "Aussitôt après la recherche : ranger le 'hamets à l'abri et l'annuler",
+      "titleHe": "תיכף אחר הבדיקה: הצנעת החמץ וביטולו",
+      "titleEn": "Right after the search: putting the chametz away and annulling it",
+      "section": "pesach",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-434/index.html"
+    },
+    {
+      "num": 435,
+      "numHe": "תל״ה",
+      "title": "Celui qui n'a pas cherché le 'hamets la nuit qui ouvre le 14",
+      "titleHe": "מי שלא בדק בליל י״ד",
+      "titleEn": "One who did not search for chametz on the night that begins the fourteenth",
+      "section": "pesach",
+      "levels": {
+        "n1": true,
+        "n2": true,
+        "n3": true,
+        "n4": true
+      },
+      "status": "complet",
+      "path": "sources/shabbat/siman-435/index.html"
     },
     {
       "num": 1,

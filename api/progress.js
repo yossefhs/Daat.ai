@@ -27,9 +27,10 @@ import { getUserFromRequest, setCorsHeaders } from './_auth.js';
 const RL_WRITES_PER_HOUR = 600;
 
 const VALID_LEVELS = new Set(['base', 'lamdan', 'synthese', 'daat-harav']);
-// 242-365 Hilkhot Shabbat, puis Érouvin, Te'houmin (366-416) et Roch 'Hodech (417-428), publiés lot par lot sous /oh/.
+// 242-365 Hilkhot Shabbat, puis Érouvin, Te'houmin (366-416), Roch 'Hodech (417-428) et Pessa'h (429-494),
+// publiés lot par lot sous /oh/.
 // Une borne au-delà du dernier siman publié ne coûte rien : le client n'envoie que ce qu'il a lu.
-const MAX_SIMAN = 428;
+const MAX_SIMAN = 494;
 const MIN_SIMAN = 242;
 
 async function isWriteRateLimited(email) {

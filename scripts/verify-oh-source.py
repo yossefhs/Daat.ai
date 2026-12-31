@@ -205,8 +205,10 @@ ED_REF = "Vocalized Edition - Kehot Publication Society"
 # en code 1), et refuse, en code 1, tout répertoire siman-* placé hors des sections connues (PAGE HORS PORTE).
 # Relevé à 416 le 3 décembre 2026 (lot 408-411) : 408 a un séif, 409-416 sont des pages-pont, portées à
 # LACUNES_MESUREES le même jour après une nouvelle mesure. Relevé à 428 le 10 décembre 2026 : 417-428 (Roch
-# 'Hodech) vides aux deux API de Sefaria, portés à LACUNES_MESUREES ; 429 et au-delà, à mesurer avant de relever.
-SECTIONS_CONNUES = (("orah-haim", range(1, 242)), ("shabbat", range(242, 429)))
+# 'Hodech) vides aux deux API de Sefaria, portés à LACUNES_MESUREES. Relevé à 494 le 24 décembre 2026 (avant le lot
+# 429-432) : 429-494 (Pessa'h) SERVIS par le Choul'han Aroukh HaRav aux 66 simanim (api/texts : de 2 à 78 segments ; 451:74 et 459:19 sont des séifs vides, non des lacunes de siman),
+# aucune lacune, rien porté à LACUNES_MESUREES ; 495 et au-delà, à mesurer avant de relever.
+SECTIONS_CONNUES = (("orah-haim", range(1, 242)), ("shabbat", range(242, 495)))
 PUBLIES = {"orah-haim": 241, "shabbat": 365}
 
 

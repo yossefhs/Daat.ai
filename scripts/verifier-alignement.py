@@ -327,7 +327,10 @@ RAISONS: dict[tuple[str, int], str] = {}
 # (4 au Mehaber), 409-416 vides, 417 vide aussi (hors de cette liste tant qu'aucune
 # page 417 n'existe). 409-416 sont ajoutes ci-dessous. REMESURE LE 10 DECEMBRE
 # 2026 (avant le lot 417) : 417-428 (Roch Hodech) vides aux deux API (api/texts et
-# api/v3, toutes versions hebraiques), ajoutes ci-dessous.
+# api/v3, toutes versions hebraiques), ajoutes ci-dessous. MESURE LE 24 DECEMBRE
+# 2026 (avant le lot 429) : 429-494 (Pessah) SERVIS par le Choul'han Aroukh HaRav,
+# les 66 simanim (api/texts : de 2 a 78 segments) ; aucun siman vide (451:74 et
+# 459:19 sont des seifs vides, non des lacunes de siman) : rien a ajouter ici.
 _HARAV = "Shulchan Arukh HaRav, Orach Chayim"
 LACUNES_MESUREES = (
     {(_HARAV, n) for n in [*range(132, 155), 157, *range(169, 174), 175, 176,

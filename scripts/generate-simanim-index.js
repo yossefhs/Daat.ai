@@ -4,7 +4,7 @@
  *
  * Scanne sources/{shabbat,orah-haim,yoreh-deah} et produit l'index complet
  * avec sections : shabbat · eruvin (366-395) · techumin (396-407) · eruvei-techumin (408-416) ·
- * rosh-chodesh (417-428) · oh-quotidien ·
+ * rosh-chodesh (417-428) · pesach (429-494) · oh-quotidien ·
  * yoreh-deah · nida (183-200).
  *
  * IMPORTANT : fusionne avec le JSON existant — les champs title/titleHe/titleEn/numHe
@@ -23,11 +23,12 @@ const OUTPUT = path.join(ROOT, 'data', 'simanim-disponibles.json');
 
 const HORS_SECTION = [];
 function sectionOh(num) {
+  if (num >= 429 && num <= 494) return 'pesach';
   if (num >= 417 && num <= 428) return 'rosh-chodesh';
   if (num >= 408 && num <= 416) return 'eruvei-techumin';
   if (num >= 396 && num <= 407) return 'techumin';
   if (num >= 366 && num <= 395) return 'eruvin';
-  if (num < 242 || num > 428) HORS_SECTION.push(num);
+  if (num < 242 || num > 494) HORS_SECTION.push(num);
   return 'shabbat';
 }
 
@@ -39,7 +40,9 @@ const SOURCES = [
   // (l'index de Sefaria : הלכות עירובי תחומין 408-416 ; le Choul'han Aroukh HaRav n'y a qu'un séif, au 408,
   // et 409-416 y sont des pages-pont, mesuré le 3 décembre 2026), « rosh-chodesh » pour 417-428
   // (l'index de Sefaria : הלכות ראש חודש 417-428 ; le Choul'han Aroukh HaRav n'y a aucun séif, mesuré le
-  // 10 décembre 2026 : ses douze simanim sont des pages-pont), « shabbat » pour le
+  // 10 décembre 2026 : ses douze simanim sont des pages-pont), « pesach » pour 429-494 (l'index de
+  // Sefaria : « Laws of Passover », 429-494 ; le Choul'han Aroukh HaRav sert des séifs aux 66 simanim, mesuré
+  // le 24 décembre 2026 : leur niveau 4 est un vrai niveau 4, sans page-pont), « shabbat » pour le
   // reste (242-365). Ce sont des libellés de section du site, non une découpe affirmée
   // des הלכות : l'index de Sefaria range déjà les simanim 345-365 sous הלכות ערובין.
   // Une clé distincte garde justes les compteurs de Hilkhot Shabbat (bySection.shabbat)
@@ -51,7 +54,7 @@ const SOURCES = [
   // Restent à adapter avant la première page 366 : api/progress.js (bornes 242-365),
   // data/simanim-disponibles-he/-en.json (régénérés par rien), la clé de repli de titre
   // d'extract-corpus.js, et le listing statique sources/shabbat/index*.html.
-  // Au-delà de 428 aucune section n'est déclarée : le siman serait rangé sous « shabbat »
+  // Au-delà de 494 aucune section n'est déclarée : le siman serait rangé sous « shabbat »
   // (libellé « Hilkhot Shabbat » dans l'index.md et le widget, et absorbé par le plan limoud
   // à sa prochaine régénération). Le catalogue est écrit quand même, mais le BUILD ÉCHOUE
   // (code 1, voir HORS_SECTION) : déclarer la section ici avant de publier le siman.
@@ -205,7 +208,7 @@ function main() {
     meta: {
       version: '2.1',
       description:
-        "Index auto-généré des simanim disponibles sur disque (sections shabbat, eruvin, techumin, eruvei-techumin, rosh-chodesh, oh-quotidien, yoreh-deah, nida). Régénéré au build par scripts/generate-simanim-index.js — les titres existants (title/titleHe/titleEn) sont fusionnés, jamais perdus.",
+        "Index auto-généré des simanim disponibles sur disque (sections shabbat, eruvin, techumin, eruvei-techumin, rosh-chodesh, pesach, oh-quotidien, yoreh-deah, nida). Régénéré au build par scripts/generate-simanim-index.js — les titres existants (title/titleHe/titleEn) sont fusionnés, jamais perdus.",
       lastUpdated: new Date().toISOString().slice(0, 10),
       counts: {
         total: simanim.length,
@@ -224,7 +227,7 @@ function main() {
     .join(' · ');
   console.log(`simanim-disponibles.json : ${simanim.length} simanim (${secSummary})${skipped ? ` — ${skipped} sans index.html ignorés` : ''}`);
   if (HORS_SECTION.length) {
-    console.error(`❌ sources/shabbat/ : ${HORS_SECTION.length} siman(im) hors des bornes déclarées (242-428), rangés sous « shabbat » faute de mieux : ${HORS_SECTION.join(', ')} — déclarer leur section dans sectionOh() avant de les publier.`);
+    console.error(`❌ sources/shabbat/ : ${HORS_SECTION.length} siman(im) hors des bornes déclarées (242-494), rangés sous « shabbat » faute de mieux : ${HORS_SECTION.join(', ')} — déclarer leur section dans sectionOh() avant de les publier.`);
     process.exitCode = 1;
   }
 }

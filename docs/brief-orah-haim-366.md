@@ -1,4 +1,4 @@
-# Cahier des charges — production d'Orah Haïm 366 et suivants (Hilkhot Érouvin 366-395, Hilkhot Te'houmin 396-407, Hilkhot Érouvei Te'houmin 408-416, Hilkhot Roch 'Hodech 417-428)
+# Cahier des charges — production d'Orah Haïm 366 et suivants (Hilkhot Érouvin 366-395, Hilkhot Te'houmin 396-407, Hilkhot Érouvei Te'houmin 408-416, Hilkhot Roch 'Hodech 417-428, Hilkhot Pessa'h 429-494)
 
 Ce fichier est le brief remis à chaque agent qui écrit un siman 366+ de A à Z, sur le modèle
 de Hilkhot Chabbat : 15 fichiers par siman, niveau 4 sur le Choul'han Aroukh HaRav.
@@ -217,6 +217,64 @@ prêtée au Rav), générée par `scripts/gen-pont-oh.py --section rosh-chodesh 
 conséquences de 0-quater valent ici (carte « page-passerelle » de l'index, aucun avis prêté au Rav sur ces simanim,
 niveau 3 sans tableau « Mehaber / SA HaRav »). Le Rav PEUT être cité là où il traite du même sujet AILLEURS, avec son
 adresse exacte vérifiée sur Sefaria — jamais comme s'il avait écrit ces simanim.
+
+## 0-sexies. HILKHOT PESSA'H, 429-494 (mesures du 24 décembre 2026)
+
+**Section.** L'index de Sefaria (`alt_structs` « Topic » de `Shulchan_Arukh,_Orach_Chayim`) range 429-494 sous
+הלכות פסח (« Laws of Passover »), puis הלכות יום טוב (« Laws of the Festivals ») à partir du 495. Section du catalogue :
+`pesach`, déclarée dans `generate-simanim-index.js` et chez ses consommateurs avant le premier lot (429-432). Libellés,
+à employer partout à l'identique : FR « Hilkhot Pessa'h » · HE « הלכות פסח » · EN « Hilchos Pesach ». Répertoire et
+URL : comme 366-428 (`sources/shabbat/siman-N/`, `/oh/N/`). Pessa'h n'est PAS du domaine Chabbat : la borne
+`SHABBAT_DOMAIN_MAX` de la recherche du chat (`api/_corpus-search.js`) reste à 416, le cadrage du chat lui donne son
+domaine propre (`api/chat.js`, `api/chat-corpus.js`), et les pages ne présentent pas ces lois comme des lois de
+Chabbat (le siman 444, la veille de Pessa'h qui tombe un Chabbat, excepté pour ce qu'il dit).
+
+**Mesure (Sefaria, 24 décembre 2026 ; `api/texts`, et `api/v3` pour le Kountress Aharon et le séif 1 du Rav).**
+
+| Siman | Mehaber | SA HaRav | MB (ס״ק) | Biour Halakha | Kountress Aharon |
+|---|---|---|---|---|---|
+| 429 | 2 | 19 | 14 | 2 (les deux au séif 1) | aucune entrée (v3 : « We have no text ») |
+| 430 | 1 | 3 | 2 | 1 | aucune entrée (v3 : « We have no text ») |
+| 431 | 2 | 11 | 12 | 1 | **2** |
+| 432 | 2 | 12 | 13 | 0 | **2** |
+
+Mishna Beroura : première entrée « (א) » sur 429-432, aucune פתיחה non numérotée (mesuré) ; « (א) » de même sur
+433-493 ; au 494, la première entrée s'ouvre sur « {א} » (accolades, non une פתיחה : à re-mesurer quand le 494 sera
+produit). Kountress Aharon servi, sur la plage, de 431 à 447 seulement (431:2 432:2 433:17 434:4 435:2 436:11 437:4
+438:3 439:1 440:14 441:6 442:18 443:3 444:2 445:6 446:3 447:3 ; aucune entrée à 429, 430 et de 448 à 494) : là où il
+en a, suivre la forme de 8.3 (`siman-345`) ; ailleurs, la phrase de 8.3 (« Sefaria ne donne aucune entrée de
+Kountress Aharon pour ce siman »), jamais « il n'y en a pas ».
+
+**Nombre de séifim, Mehaber / Choul'han Aroukh HaRav (`api/texts`, 24 décembre 2026), les 66 simanim :**
+429:2/19 430:1/3 431:2/11 432:2/12 433:11/43 434:4/16 435:1/4 436:3/23 437:4/7 438:2/12 439:4/9 440:4/17 441:2/16 442:11/34 443:3/13 444:8/20 445:3/12 446:4/8 447:12/63 448:7/31 449:1/3 450:7/27 451:27/78 452:7/30 453:9/33 454:4/15 455:6/34 456:3/9 457:2/21 458:1/17 459:6/32 460:7/12 461:5/29 462:7/22 463:3/5 464:1/2 465:3/6 466:6/16 467:16/65 468:10/23 469:1/5 470:3/9 471:3/14 472:16/31 473:7/53 474:1/3 475:7/33 476:2/7 477:2/11 478:2/6 479:1/9 480:1/5 481:2/2 482:1/7 483:1/6 484:1/6 485:1/3 486:1/2 487:4/8 488:3/8 489:10/30 490:9/18 491:2/4 492:1/5 493:4/9 494:3/20.
+
+Ces comptes sont ceux des segments que sert `api/texts`, segments vides compris : **SAH 451:74 et 459:19 sont
+VIDES** chez Sefaria, dans les deux éditions (api/v3 : « We have no text »), et la porte imprime « 78 séifim » et
+« 32 séifim ». Comme 305:33, leur bloc `seif-details` porte son numéro et reste vide de texte source — aucun `.sa-he`
+n'y est écrit ni reconstruit —, et la porte les signale sans les juger.
+
+**Aucune lacune du Choul'han Aroukh HaRav de 429 à 494** : les 66 simanim ont des séifs. Rien n'entre dans
+`LACUNES_MESUREES` ni dans `NO_LEVELS`, il n'y a **aucune page-pont**, et `gen-pont-oh.py` ne s'applique pas. **Le
+niveau 4 est un vrai niveau 4** (section 8), comme pour 366-408 : texte intégral du Rav, un bloc `seif-details` par
+segment Kehot, traduction, sections 2 à 4. La portée de `verify-oh-source.py` est relevée à 494 (`SECTIONS_CONNUES`) ;
+sans page sur disque, `verify-oh-source.py 429` lit bien « SA HaRav : 19 séifim » et sort en FICHIER ABSENT (mesuré).
+Les deux comptes diffèrent partout (429 : 2 séifim au Choul'han Aroukh, 19 au Choul'han Aroukh HaRav) : nommer
+l'ouvrage à côté du compte (1, point 2).
+
+**Le préambule de SAH 429:1.** Le premier segment du Rav au siman 429 ne commence pas par le séif : il s'ouvre sur
+le titre « הִלְכוֹת פֶּסַח » et la liste des huit mitsvot (« יֵשׁ בִּכְלָלָן שְׁמוֹנֶה מִצְוֹת, שָׁלֹשׁ מִצְוֹת עֲשֵׂה וְחָמֵשׁ מִצְוֹת לֹא
+תַעֲשֶׂה, וְזֶהוּ פְּרָטָן: » puis א à ח), suivi du chapeau en gras « מִנְהַג יְמֵי נִיסָן וּבוֹ י״ט סְעִיפִים: » et seulement
+alors du séif א (« חֲכָמִים הָרִאשׁוֹנִים תִּקְּנוּ… »). Le tout est UN segment chez Sefaria (édition vocalisée de Kehot ;
+l'édition non vocalisée titre « מצות פסח ») : il se recopie TEL QUEL, en entier et dans cet ordre (à ceci près que les guillemets et apostrophes ASCII de Kehot à
+l'intérieur d'un mot hébreu s'écrivent ״ et ׳ : י״ד, י״ט), dans le premier bloc
+`seif-details` du niveau 4, avec ses `<br>` et le `<b>` du chapeau — il ne devient ni un bloc à part, ni un texte hors
+bloc, et n'est pas abrégé. L'aperçu du premier bloc (`span.seif-preview`) en est le début verbatim
+(« הִלְכוֹת פֶּסַח יֵשׁ בִּכְלָלָן שְׁמוֹנֶה מִצְוֹת… »), dans les trois langues. Deux faits mesurés sur la porte, à connaître :
+`chapeau()` de `verify-oh-source.py` ne reconnaît pas de chapeau à retirer au 429 (le premier « : » ferme la phrase du
+préambule, qui ne finit pas sur « סעיפים ») — la page doit donc porter tout le segment, préambule et chapeau compris,
+faute de quoi le début manque ; et `compte_annonce()` ne lit que les 400 premiers caractères du segment, si bien que le
+contrôle « chapeau = nombre de séifs servis » ne s'exerce pas au 429 (vérifié à la main : י״ט = 19 segments). Les
+appels de note de Kehot (30 dans ce segment, dont 21 dans le préambule) se retirent sans espace (1, point 5).
 
 ## 0. AVANT DE COMMENCER — ce que le coordinateur doit avoir décidé et fait
 

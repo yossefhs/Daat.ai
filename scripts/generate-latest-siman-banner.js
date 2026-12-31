@@ -15,8 +15,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'simanim-disponibles.json'), 'utf8'));
 
-// Sections Orah Haïm (242-428)
-const OH_SECTIONS = ['shabbat', 'eruvin', 'techumin', 'eruvei-techumin', 'rosh-chodesh'];
+// Sections Orah Haïm (242-494)
+const OH_SECTIONS = ['shabbat', 'eruvin', 'techumin', 'eruvei-techumin', 'rosh-chodesh', 'pesach'];
 
 // Trouver le dernier siman publié
 const latestSiman = DATA.simanim
@@ -37,7 +37,8 @@ const SECTION_NAMES = {
   'eruvin': { fr: 'Hilkhot Érouvin', he: 'הלכות עירובין', en: 'Hilchos Eruvin' },
   'techumin': { fr: 'Hilkhot Techoumin', he: 'הלכות תחומין', en: 'Hilchos Techumin' },
   'eruvei-techumin': { fr: 'Hilkhot Érouvei Te\'houmin', he: 'הלכות עירובי תחומין', en: 'Hilchos Eruvei Techumin' },
-  'rosh-chodesh': { fr: 'Hilkhot Roch \'Hodech', he: 'הלכות ראש חודש', en: 'Hilchos Rosh Chodesh' }
+  'rosh-chodesh': { fr: 'Hilkhot Roch \'Hodech', he: 'הלכות ראש חודש', en: 'Hilchos Rosh Chodesh' },
+  'pesach': { fr: 'Hilkhot Pessa\'h', he: 'הלכות פסח', en: 'Hilchos Pesach' }
 };
 
 function generateBanner(lang) {
