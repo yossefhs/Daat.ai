@@ -143,6 +143,18 @@ python3 scripts/verifier-citations.py --path sources/shabbat/siman-297
 #     folio Shabbat 268b (RE_DAF_LAT) : « . » ou « : » suivi d'un chiffre n'est plus pris pour un amoud. Mesuré
 #     le 20 octobre 2026 sur tout le site, trois langues, avant/après sur les mêmes pages : deux verdicts changent
 #     — les deux NON_RESOLU faux des simanim 268 et 279 —, tous les autres sont identiques.
+#   · Les numéraux de QUATRE LETTRES n'étaient pas lus : gem() s'arrêtait à trois lettres, donc à 499
+#     (« תקמ״ז » → None), et une adresse en lettres au-delà de 499 retombait sur le siman de la PAGE. Lus
+#     depuis le 24 décembre 2026, gershayim exigé au-delà de trois lettres (תקנה, תקלה, תרצה sont des mots).
+#     Le relevé qui disait « 0 occurrence » était faux : grep en locale POSIX lit [א-ת] comme une plage
+#     d'octets — 2 210 numéraux de quatre lettres dans 1 096 fichiers. Mesuré sur tout le site, trois
+#     langues, 154 830 citations : 13 changent, AUCUNE n'est perdue — 5 « sans référence » → OK (393 ×3,
+#     425, Yoré Déa 106), 8 même verdict à la bonne adresse ; 17 jetons lus autrement, tous des adresses
+#     réelles. gem() seul en PERDAIT une (425, un Peri Megadim cherché au 549 d'une glose « [סימן תקמ״ט] ») :
+#     le siman de fenêtre n'est plus lu dans une glose entre crochets (`_sans_gloses`), défaut qui touchait
+#     déjà 10 citations à trois lettres (243, 252, 425). La recherche plein-texte a répondu 403 pendant
+#     toute la mesure : REF_FAUSSE et INTROUVABLE n'y sont pas départagés (346 NON_RESOLU, identiques
+#     avant et après). verifier-apercus.py levait IndexError à partir du siman 500 (gematria()) : corrigé.
 #   · Elle tourne en FRANÇAIS par défaut : son CSV ne couvre qu'UNE langue sur trois. Sur les onze
 #     verdicts graves de Chabbat, dix existaient à l'identique en -he et -en. --langues fr,he,en.
 #   · La פתיחה non numérotée décale la Michna Beroura aux simanim 69, 178, 211 (Orah Haïm) et

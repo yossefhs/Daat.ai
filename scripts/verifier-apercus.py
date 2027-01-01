@@ -105,9 +105,15 @@ ONES, TENS, HUNS = " אבגדהוזחט", " יכלמנסעפצ", " קרשת"
 
 
 def gematria(n):
-    """242 → « רמ״ב », 1 → « א׳ » (la convention de heb-nums.py)."""
+    """242 → « רמ״ב », 1 → « א׳ » (la convention de heb-nums.py), 547 → « תקמ״ז ».
+
+    Jusqu'au 24 décembre 2026, `HUNS[n // 100]` s'arrêtait à ת : à partir de 500 la
+    fonction levait IndexError, et le rapport d'un aperçu non conforme sur un siman ≥ 500
+    aurait arrêté la porte (et fix-apercus.py). Au-delà de 400, la centaine se répète en ת.
+    """
     r = n % 100
-    s = (HUNS[n // 100] + ("טו" if r == 15 else "טז" if r == 16 else TENS[r // 10] + ONES[r % 10])).replace(" ", "")
+    s = ("ת" * (n // 400) + HUNS[n % 400 // 100]
+         + ("טו" if r == 15 else "טז" if r == 16 else TENS[r // 10] + ONES[r % 10])).replace(" ", "")
     return s + "׳" if len(s) == 1 else s[:-1] + "״" + s[-1]
 
 
@@ -426,10 +432,7 @@ def main(argv):
         if not n:                               # un répertoire hors porte, sans siman confrontable
             print(f"⛔ {e}")
             continue
-        try:
-            heb = gematria(n)
-        except IndexError:                      # à partir de 500, la table HUNS s'arrête à ת : le siman reste nommé
-            heb = "—"
+        heb = gematria(n)
         print(f"⛔ siman {n} ({heb}) {lang} : page illisible — {e}")
 
     if illisibles or not confrontes:
